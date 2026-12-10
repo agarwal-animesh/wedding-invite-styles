@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonakshi &amp; Divyansh — 10 style directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Jost:wght@300;400;500&family=Lora:ital,wght@0,400;0,600;1,400&family=Marcellus&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Rozha+One&family=Yatra+One&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{ --stage:#2B2622; --panel:#363029; --ink:#EFE6D2; --mute:#A89F8D; --gold:#D4A64A; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--stage);color:var(--ink);font:15px/1.55 "Jost",system-ui,sans-serif;padding:0 0 80px}
+header.top{max-width:1240px;margin:0 auto;padding:44px 28px 10px}
+header.top h1{font:600 34px/1.15 "Cormorant Garamond",serif;margin:0 0 8px;letter-spacing:.01em}
+header.top p{margin:0 0 6px;color:var(--mute);max-width:62em}
+header.top b{color:var(--ink);font-weight:500}
+.bar{position:sticky;top:0;z-index:20;background:rgba(43,38,34,.94);backdrop-filter:blur(6px);border-bottom:1px solid #4a4238}
+.bar div{max-width:1240px;margin:0 auto;padding:9px 28px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.bar a{color:var(--ink);text-decoration:none;font-size:12.5px;padding:3px 9px;border:1px solid #5a5043;border-radius:20px;white-space:nowrap}
+.bar a:hover{border-color:var(--gold)}
+.bar a.on{background:var(--gold);color:#2B2622;border-color:var(--gold)}
+.bar .cnt{margin-left:auto;font-size:12.5px;color:var(--mute)}
+section.style{max-width:1240px;margin:0 auto;padding:46px 28px 6px;display:grid;grid-template-columns:270px 1fr;gap:34px;border-bottom:1px solid #433b32}
+.info .no{font:500 12px/1 "Jost";letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+.info h2{font:600 28px/1.15 "Cormorant Garamond",serif;margin:8px 0 8px}
+.info p{margin:0 0 10px;font-size:14px;color:#D8CFBC}
+.info .meta{font-size:12.5px;color:var(--mute);margin:0 0 7px}
+.info .meta b{color:#CFC5AF;font-weight:500}
+.sw{display:flex;gap:5px;margin:10px 0 12px}
+.sw i{width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.22);display:block}
+.pick{margin-top:10px;font:500 12.5px "Jost";background:none;color:var(--ink);border:1px solid #6b5f4e;border-radius:20px;padding:6px 14px;cursor:pointer}
+.pick:hover{border-color:var(--gold)}
+.pick.on{background:var(--gold);color:#2B2622;border-color:var(--gold)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.pair figure{margin:0}
+.pair figcaption{font-size:12px;color:var(--mute);margin-top:8px;letter-spacing:.04em}
+@media (max-width:980px){section.style{grid-template-columns:1fr}}
+@media (max-width:620px){.pair{grid-template-columns:1fr}}
+
+/* ---------- card base ---------- */
+.card{position:relative;container-type:inline-size;aspect-ratio:2/3;background:var(--paper);overflow:hidden;
+  box-shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px rgba(0,0,0,.35);cursor:zoom-in;color:var(--ink2)}
+.card .deco{position:absolute;inset:0;width:100%;height:100%}
+.card .grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.55;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .30  0 0 0 0 .18  0 0 0 .5 -.08'/></filter><rect width='220' height='220' filter='url(%23g)'/></svg>")}
+.card .t{position:absolute;left:var(--px);right:var(--px);top:var(--pt);bottom:var(--pb);display:flex;flex-direction:column;
+  justify-content:center;align-items:center;text-align:center;color:var(--ink2);font-family:var(--fb);
+  font-size:calc(var(--fs)*1cqw);line-height:1.32}
+.card .t p{margin:0}
+.t .host{font-weight:600;font-size:1.14em;line-height:1.25}
+.t .host i{font-weight:400}
+.t .req{margin-top:.55em}
+.t .nm{font-family:var(--fh);font-weight:400;font-size:calc(var(--nm)*1cqw);line-height:1.05;color:var(--accent);margin:.28em 0 .2em;letter-spacing:var(--nmls,0)}
+.t .gp{font-size:.82em;color:var(--soft);line-height:1.28}
+.t .gp+.gp{margin-top:.2em}
+.t .with{font-style:italic;margin:.5em 0 0}
+.t .venue{font-weight:600;margin-top:.85em}
+.t .look{font-style:italic;margin-top:.6em}
+.t .dress{font-size:.9em;margin-top:.55em}
+.t .rsvp{font-size:.9em;margin-top:.55em}
+.t .comp{font-size:.74em;letter-spacing:.14em;text-transform:uppercase;margin-top:.8em;color:var(--soft)}
+.t .date{font-family:var(--fh);font-size:calc(var(--nm)*.92cqw);line-height:1.1;color:var(--accent);font-weight:400}
+.t .day{letter-spacing:.34em;text-transform:uppercase;font-size:.82em;margin-top:.45em;color:var(--soft)}
+.t .evs{width:100%;margin-top:1.3em}
+.t .ev{display:flex;align-items:baseline;gap:.5em;font-weight:700;font-size:1.16em;margin-top:1.15em;text-align:left}
+.t .ev .dots{flex:1;border-bottom:.14em dotted currentColor;opacity:.55;transform:translateY(-.22em)}
+.t .ds{font-size:.9em;text-align:left;margin-top:.25em;color:var(--soft)}
+.t .vl{letter-spacing:.34em;text-transform:uppercase;font-size:.72em;margin-top:2.1em;color:var(--accent)}
+.t .vn{font-weight:600;margin-top:.15em}
+.rough{filter:url(#ink)}
+.card .t.cv{font-size:calc(var(--fs)*1.1cqw)}
+.card .t.dy{font-size:calc(var(--fs)*1.22cqw)}
+.s1 .t,.s3 .t,.s7 .t{filter:url(#ink)}
+
+/* ---------- per-style variables ---------- */
+.s1{--paper:#F1DFB1;--ink2:#4A1A12;--accent:#B3261E;--soft:#6E3B2C;--fh:"Rozha One",serif;--fb:"Old Standard TT",serif;--fs:2.7;--nm:10.5;--px:12%;--pt:15.5%;--pb:14%}
+.s2{--paper:#B01E23;--ink2:#5A1418;--accent:#B01E23;--soft:#7A4034;--fh:"Yatra One",serif;--fb:"Lora",serif;--fs:2.5;--nm:9.2;--px:15%;--pt:15%;--pb:16%}
+.s3{--paper:#EFE3C8;--ink2:#1F3557;--accent:#A63A2B;--soft:#41567A;--fh:"Playfair Display",serif;--fb:"Crimson Pro",serif;--fs:2.8;--nm:10;--px:13%;--pt:22%;--pb:15%}
+.s4{--paper:#F7F3EA;--ink2:#26332D;--accent:#A93B2A;--soft:#55605A;--fh:"Cormorant Garamond",serif;--fb:"Jost",sans-serif;--fs:2.5;--nm:11.5;--px:13%;--pt:25%;--pb:13%}
+.s5{--paper:#4A0F1A;--ink2:#F2E3C0;--accent:#E0B25A;--soft:#CDB88A;--fh:"Cinzel",serif;--fb:"EB Garamond",serif;--fs:2.85;--nm:9.2;--px:15%;--pt:23%;--pb:13%}
+.s6{--paper:#153D31;--ink2:#F1E6C8;--accent:#E6B965;--soft:#C9BE9B;--fh:"Marcellus",serif;--fb:"EB Garamond",serif;--fs:2.65;--nm:9.6;--px:13%;--pt:22%;--pb:19%}
+.s7{--paper:#F4EAD2;--ink2:#1B1B1B;--accent:#C0392B;--soft:#4a4a4a;--fh:"Abril Fatface",serif;--fb:"Old Standard TT",serif;--fs:2.65;--nm:11;--px:12%;--pt:12.5%;--pb:12%}
+.s8{--paper:#FBF7EE;--ink2:#5A1A26;--accent:#7A1F2B;--soft:#8a6c55;--fh:"Cormorant Garamond",serif;--fb:"Jost",sans-serif;--fs:2.55;--nm:12.5;--px:13%;--pt:14%;--pb:12%}
+.s9{--paper:#E8B232;--ink2:#4A0F14;--accent:#7B1B22;--soft:#5E2A1C;--fh:"Yeseva One",serif;--fb:"Lora",serif;--fs:2.6;--nm:9.4;--px:17%;--pt:17%;--pb:17%}
+.s10{--paper:#F7EBD0;--ink2:#2A3A33;--accent:#A32A22;--soft:#566057;--fh:"Fraunces",serif;--fb:"Jost",sans-serif;--fs:2.55;--nm:10.5;--px:13%;--pt:21%;--pb:21%}
+
+/* style-specific type moments */
+.s1 .nm{letter-spacing:.02em}
+.s1 .host,.s1 .venue{color:var(--accent)}
+.s2 .host,.s2 .venue{color:var(--accent)}
+.s2 .t{--soft:#6B3A30}
+.s3 .nm{font-style:italic;font-weight:700}
+.s3 .host,.s3 .venue{color:var(--accent)}
+.s4 .host{font-family:var(--fh);font-size:1.5em;font-weight:500}
+.s4 .nm{font-style:italic;font-weight:500}
+.s4 .comp,.s4 .vl,.s4 .day{font-family:var(--fb)}
+.s5 .nm{letter-spacing:.18em;font-weight:600}
+.s5 .host{letter-spacing:.04em}
+.s6 .nm{letter-spacing:.14em}
+.s6 .host,.s6 .venue{color:var(--accent)}
+.s7 .t{--soft:#3b3b3b}
+.s7 .nm{letter-spacing:.01em}
+.s7 .host,.s7 .venue,.s7 .rsvp b{font-family:"Playfair Display",serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:1em}
+.s7 .host{font-size:1.02em}
+.s7 .names{border-top:3px double #1B1B1B;border-bottom:3px double #1B1B1B;padding:.45em 0 .5em;margin:.7em 0 .5em;width:100%}
+.s7 .names .with{margin:0}
+.s7 .names .nm{margin:.05em 0}
+.s7 .gp{font-size:.8em}
+.s8 .nm{font-style:italic;font-weight:500}
+.s8 .host{font-family:var(--fh);font-size:1.62em;font-weight:500;line-height:1.1}
+.s8 .host i{font-size:.62em;display:block;margin:.1em 0;color:var(--soft)}
+.s8 .comp,.s8 .vl,.s8 .day{color:#9a7a4b}
+.s8 .t{text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.s9 .host,.s9 .venue{color:var(--accent)}
+.s9 .nm{color:var(--accent)}
+.s10 .nm{font-weight:600}
+.s10 .host{font-weight:500}
+
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(15,12,10,.88);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:20px}
+#lb.on{display:flex}
+#lb .card{width:min(92vw,calc((100vh - 40px)*2/3),620px);cursor:zoom-out}
+
+footer{max-width:1240px;margin:0 auto;padding:36px 28px 0;color:var(--mute);font-size:13px}
+footer h3{font:600 22px "Cormorant Garamond",serif;color:var(--ink);margin:0 0 8px}
+footer ul{margin:0 0 18px;padding-left:18px}
+footer a{color:#CFB27A}
+</style>
+</head>
+<body>
+
+<!-- shared SVG defs -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="ink" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <symbol id="swk" viewBox="0 0 100 100"><path d="M50 12V88M12 50H88M50 12H80M88 50V80M50 88H20M12 50V20" fill="none" stroke="currentColor" stroke-width="10"/></symbol>
+    <symbol id="pais" viewBox="0 0 30 46"><path d="M15 1C28 9 31 27 21 39C14 47 3 43 2 34C1 26 10 24 12 18C14 12 8 8 15 1Z" fill="currentColor"/><circle cx="14" cy="32" r="3.2" fill="var(--c2,#fff)"/><path d="M12 24C16 24 19 27 18 31" fill="none" stroke="var(--c2,#fff)" stroke-width="1.3"/></symbol>
+    <symbol id="f5" viewBox="-20 -20 40 40"><g fill="currentColor"><ellipse cx="0" cy="-10" rx="5.4" ry="9.5"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(72)"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(144)"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(216)"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(288)"/></g><circle r="4.2" fill="var(--c2,#fff)"/></symbol>
+    <symbol id="lotus" viewBox="-44 -52 88 56"><g fill="var(--pf,#E58AA6)" stroke="var(--ps,#E6B965)" stroke-width="1.6" stroke-linejoin="round"><path id="pt" d="M0 0C-10-12-10-36 0-48C10-36 10-12 0 0Z" transform="rotate(-62) scale(.8)"/><path d="M0 0C-10-12-10-36 0-48C10-36 10-12 0 0Z" transform="rotate(62) scale(.8)"/><path d="M0 0C-10-12-10-36 0-48C10-36 10-12 0 0Z" transform="rotate(-32) scale(.92)"/><path d="M0 0C-10-12-10-36 0-48C10-36 10-12 0 0Z" transform="rotate(32) scale(.92)"/><path d="M0 0C-10-12-10-36 0-48C10-36 10-12 0 0Z"/></g></symbol>
+    <symbol id="chik" viewBox="-30 -34 60 70"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle r="2.4"/><path d="M0-4C-5-9-5-16 0-20C5-16 5-9 0-4Z"/><path d="M0-4C-5-9-5-16 0-20C5-16 5-9 0-4Z" transform="rotate(60)"/><path d="M0-4C-5-9-5-16 0-20C5-16 5-9 0-4Z" transform="rotate(120)"/><path d="M0-4C-5-9-5-16 0-20C5-16 5-9 0-4Z" transform="rotate(180)"/><path d="M0-4C-5-9-5-16 0-20C5-16 5-9 0-4Z" transform="rotate(240)"/><path d="M0-4C-5-9-5-16 0-20C5-16 5-9 0-4Z" transform="rotate(300)"/><path d="M0 22V32M0 26C-6 24-9 27-10 31C-5 32-1 31 0 26M0 26C6 24 9 27 10 31C5 32 1 31 0 26"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <h1>Sonakshi &amp; Divyansh — ten style directions</h1>
+  <p>Invitation is from the bride’s parents; bride’s family is from Agra / Fatehgarh (U.P.), wedding in Udaipur. Each direction shows the <b>cover</b> and <b>Haldi &amp; Sangeet</b> page with the wireframe text exactly as written — only the arrangement, type and ornament change. Directions are ideas, not mandates: mix a palette from one with a border from another.</p>
+  <p>Click any card to enlarge. Use <b>☆ Shortlist</b> to mark favourites (saved in this browser). Ornament marks (swastik, lotus etc.) are drawings, not extra text. Grain/rough-edge effects imitate block printing on card stock.</p>
+</header>
+<div class="bar"><div id="nav"></div></div>
+<main id="main"></main>
+
+<footer>
+  <h3>What the research said</h3>
+  <ul>
+    <li><b>Old-card conventions</b> — Ganesh, swastik and OM are the usual auspicious marks; deep red/maroon with gold is the classic palette. <a href="https://wikipedia.com/wiki/Indian_wedding_card">Wikipedia: Indian wedding card</a>, <a href="https://www.zazzle.co.uk/hindu_ganesh_red_gold_scrolls_wedding_invite-161466488125861684">red-gold Ganesh listing</a>. A 1989 folded card in the V&amp;A has its programme inside a cusped arch printed in red (<a href="https://collections.vam.ac.uk/item/O195563">V&amp;A O195563</a>).</li>
+    <li><b>Farrukhabad / Fatehgarh block printing</b> — buti sprigs, Tree of Life, keri (mango) motifs; madder red, indigo, turmeric yellow; shisham and brass blocks. <a href="https://handicrafts.nic.in/crafts/All_Crafts/Craft_Categories/Textile/Hand_Block_Printing/Farrukhabad_Prints/FarrukhabadPrintsWebPage.html">Handicrafts.nic.in</a>, <a href="https://yourstory.com/2026/03/farrukhabad-vastra-chhapai-textile-block-printing-craft">YourStory (2026)</a>, <a href="https://incredibleindia.gov.in/en/uttar-pradesh/farrukhabad-prints">Incredible India</a>.</li>
+    <li><b>Agra parchin kari</b> — Mughal “driven-in” inlay of semi-precious stones in floral and geometric patterns. <a href="https://en.wikipedia.com/wiki/Parchinkari">Wikipedia: Pietra dura</a>.</li>
+    <li><b>Rajasthan / Udaipur detailing</b> — jharokhas, cusped arches, palace skylines; gold-and-maroon for “royal”. <a href="https://www.weddingsutra.com/planning/royal-designs-to-up-your-wedding-invitation-game">WeddingSutra</a>. Pichwai pairs lotus and peacock with temple art (<a href="https://www.zazzle.com.au/pichwai_inspired_indian_wedding_invitation-256298596173277138">example</a>).</li>
+    <li><b>Trends</b> — typography-led layouts, hand-drawn illustration, tactile finishes, multi-event suites. <a href="https://thewed.com/magazine/major-wedding-stationery-signage-trends-for-2026">The Wed 2026</a>, <a href="https://paperlust.co/blog/indian-wedding-traditions/">Paperlust</a>, <a href="https://www.venuelook.com/blog/what-to-include-in-your-wedding-invitation-suite-in-2026">VenueLook</a>.</li>
+    <li><b>Legibility</b> — keep ornate display faces for names only, plain faces for details; two typefaces max. <a href="https://indiafont.com/blog/wedding-card-fonts-guide">IndiaFont guide</a>. Most sources are vendor blogs; treat as direction, not data. Sanjhi (Mathura stencil paper-cut), chikankari (Lucknow) and Banarasi brocade (Varanasi) come from general knowledge, not from the searches.</li>
+  </ul>
+  <p>All type here is Latin, matching the English wireframe. Hindi-script versions of any chosen direction would swap in Devanagari faces (e.g. Yatra One, Rozha One, Tiro Devanagari Hindi, Noto Serif Devanagari).</p>
+</footer>
+
+<div id="lb"></div>
+
+<script>
+/* ---------- text templates (wording is the wireframe's, unchanged) ---------- */
+const cover = `
+<p class="host">Brij Kumar Agarwal <i>and</i> Sadhana Agarwal</p>
+<p class="req">request the pleasure of your company at the<br>wedding celebrations of their daughter</p>
+<div class="names">
+<h3 class="nm">Sonakshi</h3>
+<p class="gp">(Granddaughter of Late Shri Krishna Murari Lal &amp; Late Smt. Satyavati Agarwal</p>
+<p class="gp">Late Shri Brij Bihari Lal Garg &amp; Late Smt. Kusum Lata Garg)</p>
+<p class="with">with</p>
+<h3 class="nm">Divyansh</h3>
+<p class="gp">son of Sh. Mahesh Ameta &amp; Smt. Seema Ameta</p>
+<p class="gp">grandson of [Groom’s grandfather] &amp; [Groom’s grandmother]</p>
+</div>
+<p class="venue">at Bamboo Saa Resort &amp; Spa, Udaipur</p>
+<p class="look">We look forward to your gracious presence<br>on this auspicious occasion</p>
+<p class="dress">No dress code. Wear whatever you feel wonderful in.</p>
+<p class="rsvp"><b>R.S.V.P.</b> Animesh Agarwal &amp; Filomena De Riso</p>
+<p class="comp">With best compliments from all our family</p>`;
+const day = `
+<p class="date">28 February 2027</p>
+<p class="day">Sunday</p>
+<div class="evs">
+<div class="ev"><span>Lunch &amp; Haldi</span><span class="dots"></span><span>1:00 pm</span></div>
+<p class="ds">[Two or three lines about this event.]</p>
+<div class="ev"><span>Sangeet &amp; Dinner</span><span class="dots"></span><span>8:00 pm</span></div>
+<p class="ds">[Two or three lines about this event.]</p>
+</div>
+<p class="vl">Venue</p>
+<p class="vn">Bamboo Saa Resort &amp; Spa, Udaipur</p>`;
+
+/* ---------- drawing helpers (card canvas is 420 x 630) ---------- */
+const U=(id,x,y,w,h,style='',rot=0)=>`<use href="#${id}" x="${x}" y="${y}" width="${w}" height="${h}" style="${style}"${rot?` transform="rotate(${rot} ${x+w/2} ${y+h/2})"`:''}/>`;
+const range=(a,b,s)=>{const r=[];for(let v=a;v<=b+0.01;v+=s)r.push(v);return r};
+const SW=(x,y,s,c)=>U('swk',x-s/2,y-s/2,s,s,`color:${c}`);
+
+/* ---------- decorations ---------- */
+const deco={
+/* 1  Lal Chitthi: single-colour block print */
+1:()=>{const c='#B3261E';let g='';
+  g+=`<rect x="14" y="14" width="392" height="602" fill="none" stroke="${c}" stroke-width="3.2"/><rect x="23" y="23" width="374" height="584" fill="none" stroke="${c}" stroke-width="1"/>`;
+  [[30,30],[366,30],[30,566],[366,566]].forEach(([x,y])=>g+=U('f5',x,y,24,24,`color:${c};--c2:#F1DFB1`));
+  g+=SW(210,60,44,c);
+  range(78,160,34).forEach(x=>g+=U(x%2?'pais':'f5',x,38,18,24,`color:${c};--c2:#F1DFB1`,x%2?0:0));
+  range(260,342,34).forEach(x=>g+=U('f5',x,38,24,24,`color:${c};--c2:#F1DFB1`));
+  range(78,342,26).forEach((x,i)=>g+=(i%2?U('pais',x,574,16,24,`color:${c};--c2:#F1DFB1`,180):U('f5',x-3,574,22,22,`color:${c};--c2:#F1DFB1`)));
+  g+=`<path d="M60 106H360" stroke="${c}" stroke-width="1" stroke-dasharray="1 5" stroke-linecap="round"/><path d="M60 566H360" stroke="${c}" stroke-width="1" stroke-dasharray="1 5" stroke-linecap="round"/>`;
+  return `<g class="rough">${g}</g>`},
+
+/* 2  Bandhani dot lattice (from the red gift boxes) */
+2:()=>{
+  const defs=`<defs><pattern id="bd" width="42" height="42" patternUnits="userSpaceOnUse">
+   <g fill="#F4E6C4"><circle cx="21" cy="3" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="30" cy="12" r="2.5"/><circle cx="3" cy="21" r="2.5"/><circle cx="39" cy="21" r="2.5"/><circle cx="12" cy="30" r="2.5"/><circle cx="30" cy="30" r="2.5"/><circle cx="21" cy="39" r="2.5"/></g>
+   <g fill="#2F7048"><circle cx="21" cy="12" r="1.9"/><circle cx="12" cy="21" r="1.9"/><circle cx="30" cy="21" r="1.9"/><circle cx="21" cy="30" r="1.9"/></g>
+   <circle cx="21" cy="21" r="3.2" fill="#EDB93C"/></pattern></defs>`;
+  let g=defs+`<rect width="420" height="630" fill="#B01E23"/><rect width="420" height="630" fill="url(#bd)"/>`;
+  g+=`<rect x="28" y="84" width="364" height="462" rx="10" fill="#FBF1DA"/>`;
+  g+=`<rect x="37" y="93" width="346" height="444" rx="6" fill="none" stroke="#B01E23" stroke-width="3.4" stroke-dasharray="0 7.4" stroke-linecap="round"/>`;
+  g+=`<circle cx="210" cy="42" r="30" fill="#B01E23"/>`+SW(210,42,40,'#F4E6C4');
+  [[196,42],[224,42]].forEach(()=>0);
+  g+=`<circle cx="210" cy="588" r="30" fill="#B01E23"/>`+SW(210,588,40,'#F4E6C4');
+  [[60,42],[360,42],[60,588],[360,588]].forEach(([x,y])=>g+=`<circle cx="${x}" cy="${y}" r="17" fill="#B01E23"/>`+U('f5',x-13,y-13,26,26,'color:#EDB93C;--c2:#B01E23'));
+  return g},
+
+/* 3  Farrukhabad chhapai: madder + indigo on cotton */
+3:()=>{const ind='#1F3557',mad='#A63A2B';let g='';
+  g+=`<defs><pattern id="wv" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H4M0 0V4" stroke="#B9A67E" stroke-width=".4" opacity=".35"/></pattern></defs><rect width="420" height="630" fill="url(#wv)"/>`;
+  let p='';
+  p+=`<rect x="14" y="14" width="392" height="602" fill="none" stroke="${ind}" stroke-width="3"/><rect x="22" y="22" width="376" height="586" fill="none" stroke="${ind}" stroke-width=".9"/>`;
+  p+=`<path d="M22 66H398M22 100H398" stroke="${ind}" stroke-width="1.2"/><path d="M22 530H398M22 564H398" stroke="${ind}" stroke-width="1.2"/>`;
+  range(36,370,28).forEach((x,i)=>{p+=U('pais',x,70,18,26,`color:${i%2?mad:ind};--c2:#EFE3C8`,i%2?8:-8);p+=U('pais',x,534,18,26,`color:${i%2?ind:mad};--c2:#EFE3C8`,i%2?188:172)});
+  p+=`<path d="M210 112V130M210 120C200 117 194 121 192 128C200 131 208 129 210 120M210 120C220 117 226 121 228 128C220 131 212 129 210 120" fill="none" stroke="${ind}" stroke-width="1.8"/>`;
+  p+=U('f5',200,104,20,20,`color:${mad};--c2:#EFE3C8`);
+  [[34,36],[366,36],[34,574],[366,574]].forEach(([x,y])=>p+=U('f5',x-10,y-10,20,20,`color:${mad};--c2:#EFE3C8`));
+  [[84,40],[336,40],[84,584],[336,584]].forEach(([x,y])=>p+=U('f5',x-6,y-6,12,12,`color:${ind};--c2:#EFE3C8`));
+  g+=`<g class="rough">${p}</g>`;return g},
+
+/* 4  Parchin-kari inlay on marble */
+4:()=>{let g='';
+  g+=`<path d="M-10 120C90 90 140 190 260 150S400 120 440 200" fill="none" stroke="#C9C2B0" stroke-width=".9" opacity=".6"/><path d="M-10 420C80 390 170 470 250 430S390 380 440 470" fill="none" stroke="#C9C2B0" stroke-width=".8" opacity=".55"/><path d="M120 -10C150 90 90 200 150 300S110 520 160 640" fill="none" stroke="#D5CEBC" stroke-width=".7" opacity=".5"/>`;
+  g+=`<rect x="14" y="14" width="392" height="602" fill="none" stroke="#222" stroke-width="1.3"/><rect x="40" y="40" width="340" height="550" fill="none" stroke="#222" stroke-width=".8"/>`;
+  const col=['#A93B2A','#2B4C8C','#2F6D4E'];
+  const vine=(pts)=>pts;
+  /* top & bottom vines */
+  [27,603].forEach(y=>{g+=`<path d="M22 ${y}`+range(22,398,28).map((x,i)=>`Q${x+7} ${y+(i%2?-6:6)} ${x+14} ${y}`).join('')+`" fill="none" stroke="#2F6D4E" stroke-width="1.5"/>`;
+    range(44,380,56).forEach((x,i)=>g+=U('f5',x-9,y-9,18,18,`color:${col[i%3]};--c2:#E6C760`))});
+  [27,393].forEach(x=>{g+=`<path d="M${x} 40`+range(40,590,28).map((y,i)=>`Q${x+(i%2?-6:6)} ${y+7} ${x} ${y+14}`).join('')+`" fill="none" stroke="#2F6D4E" stroke-width="1.5"/>`;
+    range(72,560,56).forEach((y,i)=>g+=U('f5',x-9,y-9,18,18,`color:${col[(i+1)%3]};--c2:#E6C760`))});
+  g+=`<path d="M170 160V112C170 88 194 78 210 56C226 78 250 88 250 112V160Z" fill="#EFE9DA" stroke="#222" stroke-width="1.2"/><path d="M178 160V114C178 94 198 86 210 68C222 86 242 94 242 114V160Z" fill="none" stroke="#A93B2A" stroke-width="1"/>`;
+  g+=U('f5',193,98,34,34,'color:#A93B2A;--c2:#2B4C8C');
+  g+=U('f5',182,134,14,14,'color:#2F6D4E;--c2:#E6C760')+U('f5',224,134,14,14,'color:#2F6D4E;--c2:#E6C760');
+  return g},
+
+/* 5  Jharokha & jaali, gold line on maroon */
+5:()=>{const g1='#D6A94E';let g='';
+  g+=`<defs><pattern id="ja" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M18 2L34 18L18 34L2 18Z M6 6H30V30H6Z" fill="none" stroke="${g1}" stroke-width=".9"/><circle cx="18" cy="18" r="1.6" fill="${g1}"/></pattern>
+  <clipPath id="spand"><path clip-rule="evenodd" d="M14 14H406V616H14Z M30 566V176C30 126 150 104 210 40C270 104 390 126 390 176V566Z"/></clipPath></defs>`;
+  g+=`<rect x="14" y="14" width="392" height="602" fill="url(#ja)" clip-path="url(#spand)" opacity=".85"/><rect x="14" y="566" width="392" height="50" fill="url(#ja)" opacity=".85"/>`;
+  g+=`<rect x="10" y="10" width="400" height="610" fill="none" stroke="${g1}" stroke-width="2.4"/>`;
+  g+=`<path d="M30 566V176C30 126 150 104 210 40C270 104 390 126 390 176V566Z" fill="none" stroke="${g1}" stroke-width="2.4"/><path d="M38 566V178C38 134 154 112 210 54C266 112 382 134 382 178V566Z" fill="none" stroke="${g1}" stroke-width=".9"/>`;
+  g+=`<path d="M30 566H390" stroke="${g1}" stroke-width="2.4"/>`;
+  g+=SW(210,86,30,g1)+`<circle cx="210" cy="86" r="22" fill="none" stroke="${g1}" stroke-width="1"/>`;
+  return g},
+
+/* 6  Pichwai lotus */
+6:()=>{const gd='#E6B965';let g='';
+  g+=`<rect x="14" y="14" width="392" height="602" fill="none" stroke="${gd}" stroke-width="2"/><rect x="22" y="22" width="376" height="586" fill="none" stroke="${gd}" stroke-width=".8"/>`;
+  g+=`<path d="M22 142H398" stroke="${gd}" stroke-width=".8"/>`;
+  range(54,366,52).forEach((x,i)=>{g+=U('lotus',x-26,72+(i%2?8:0),52,34,'--pf:#E58AA6;--ps:#E6B965');g+=`<path d="M${x} ${106+(i%2?8:0)}V142" stroke="#5E9A6E" stroke-width="2"/>`});
+  range(80,340,52).forEach(x=>g+=`<circle cx="${x}" cy="124" r="2.2" fill="${gd}"/>`);
+  g+=`<path d="M22 530H398" stroke="${gd}" stroke-width=".8"/>`;
+  for(let k=0;k<3;k++)g+=`<path d="M22 ${582+k*10}`+range(22,398,24).map((x,i)=>`Q${x+6} ${582+k*10+(i%2?-4:4)} ${x+12} ${582+k*10}`).join('')+`" fill="none" stroke="${gd}" stroke-width=".9" opacity="${.9-k*.25}"/>`;
+  [[90,566],[210,574],[330,566]].forEach(([x,y],i)=>{g+=`<ellipse cx="${x}" cy="${y}" rx="38" ry="9" fill="#2F7A57" opacity=".85"/>`;g+=U('lotus',x-18,y-26,36,24,'--pf:#F0A8BB;--ps:#E6B965')});
+  return g},
+
+/* 7  Printer's ornament: jobbing-press border */
+7:()=>{let g='';const r='#C0392B',k='#1B1B1B';
+  g+=`<rect x="12" y="12" width="396" height="606" fill="none" stroke="${r}" stroke-width="5"/><rect x="21" y="21" width="378" height="588" fill="none" stroke="${k}" stroke-width="1"/>`;
+  g+=`<rect x="28" y="28" width="364" height="574" fill="none" stroke="${k}" stroke-width="1"/>`;
+  const dia=(x,y,s,c)=>`<path d="M${x} ${y-s}L${x+s} ${y}L${x} ${y+s}L${x-s} ${y}Z" fill="${c}"/>`;
+  range(44,376,16).forEach((x,i)=>{const c=i%4===0?r:k;g+=dia(x,36,3.4,c)+dia(x,594,3.4,c)});
+  range(52,580,16).forEach((y,i)=>{const c=i%4===0?r:k;g+=dia(36,y,3.4,c)+dia(384,y,3.4,c)});
+  [[36,36],[384,36],[36,594],[384,594]].forEach(([x,y])=>g+=`<rect x="${x-9}" y="${y-9}" width="18" height="18" fill="${r}"/>`+dia(x,y,5,'#F4EAD2'));
+  g+=SW(210,60,34,r);
+  g+=`<path d="M70 82H350" stroke="${k}" stroke-width="2.4"/><path d="M70 87H350" stroke="${k}" stroke-width=".8"/>`;
+  g+=`<path d="M70 543H350" stroke="${k}" stroke-width=".8"/><path d="M70 548H350" stroke="${k}" stroke-width="2.4"/>`;
+  return g},
+
+/* 8  Chikan jaal: tone-on-tone */
+8:()=>{let g='';
+  g+=`<defs><pattern id="ck" width="76" height="86" patternUnits="userSpaceOnUse">
+   <g style="color:#fff">${U('chik',3,4,34,40)}${U('chik',41,47,34,40)}</g>
+   <g style="color:#DDD2BA">${U('chik',2,3,34,40)}${U('chik',40,46,34,40)}</g></pattern></defs>`;
+  g+=`<rect width="420" height="630" fill="url(#ck)"/>`;
+  g+=`<rect x="18" y="18" width="384" height="594" fill="none" stroke="#B98F4D" stroke-width="1.2"/><rect x="25" y="25" width="370" height="580" fill="none" stroke="#B98F4D" stroke-width=".6"/>`;
+  [[18,18],[402,18],[18,612],[402,612]].forEach(([x,y])=>g+=`<circle cx="${x}" cy="${y}" r="5" fill="#FBF7EE" stroke="#B98F4D" stroke-width="1.2"/>`);
+  g+=SW(210,54,22,'#B98F4D');
+  g+=`<path d="M170 54H190M230 54H250" stroke="#B98F4D" stroke-width="1"/>`;
+  g+=`<path d="M170 578H250" stroke="#B98F4D" stroke-width="1"/><circle cx="210" cy="578" r="2.4" fill="#7A1F2B"/>`;
+  return g},
+
+/* 9  Pitambari brocade */
+9:()=>{const mr='#6F1620',gd='#F2CD62',gr='#2F7048';let g='';
+  g+=`<rect x="12" y="12" width="396" height="606" fill="${mr}"/><rect x="58" y="58" width="304" height="514" fill="#E8B232"/>`;
+  g+=`<rect x="20" y="20" width="380" height="590" fill="none" stroke="${gd}" stroke-width="1.2"/><rect x="50" y="50" width="320" height="530" fill="none" stroke="${gd}" stroke-width="1.2"/><rect x="58" y="58" width="304" height="514" fill="none" stroke="${mr}" stroke-width="2"/>`;
+  range(36,372,28).forEach((x,i)=>{g+=U('pais',x-4,24,17,25,`color:${gd};--c2:${mr}`,i%2?180:0);g+=U('pais',x-4,581,17,25,`color:${gd};--c2:${mr}`,i%2?0:180)});
+  range(76,540,28).forEach((y,i)=>{g+=U('pais',24,y,17,25,`color:${gd};--c2:${mr}`,i%2?90:-90);g+=U('pais',379,y,17,25,`color:${gd};--c2:${mr}`,i%2?-90:90)});
+  [[35,35],[385,35],[35,595],[385,595]].forEach(([x,y])=>g+=U('f5',x-12,y-12,24,24,`color:${gd};--c2:${gr}`));
+  g+=SW(210,86,30,mr);
+  return g},
+
+/* 10 Sanjhi paper-cut */
+10:()=>{let g='';
+  g+=`<defs><pattern id="hp" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="4.4" fill="#000"/><circle cx="0" cy="0" r="2.4" fill="#000"/><circle cx="22" cy="0" r="2.4" fill="#000"/><circle cx="0" cy="22" r="2.4" fill="#000"/><circle cx="22" cy="22" r="2.4" fill="#000"/></pattern>
+  <mask id="sj"><rect width="420" height="630" fill="#fff"/>
+    <rect x="34" y="34" width="352" height="70" fill="url(#hp)"/><rect x="34" y="526" width="352" height="70" fill="url(#hp)"/>
+    ${range(30,390,16).map(x=>`<circle cx="${x}" cy="14" r="7.5"/><circle cx="${x}" cy="616" r="7.5"/>`).join('').replace(/<circle/g,'<circle fill="#000"')}
+    <circle cx="210" cy="69" r="40" fill="#fff"/><g style="color:#000">${U('swk',186,45,48,48)}</g>
+    <circle cx="210" cy="561" r="40" fill="#fff"/><g style="color:#000">${U('swk',186,537,48,48)}</g>
+  </mask>
+  <filter id="sh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity=".35"/></filter></defs>`;
+  g+=`<rect width="420" height="315" fill="#A32A22"/><rect y="315" width="420" height="315" fill="#1F5B45"/>`;
+  g+=`<g filter="url(#sh)"><rect x="12" y="12" width="396" height="606" rx="4" fill="#F7EBD0" mask="url(#sj)"/></g>`;
+  return g}
+};
+
+/* ---------- style metadata ---------- */
+const S=[
+{n:1,name:'Lal Chitthi — one-colour block print',
+ idea:'The card as an old print-shop job: a single vermilion block pressed on warm card stock. Heavy serif names, a swastik crown, rows of block-cut flowers and paisleys, ink that’s a little uneven. Closest to your own idea.',
+ pal:['#F1DFB1','#B3261E','#4A1A12'],type:'Rozha One (names) + Old Standard TT',print:'One-colour letterpress or block on 300 gsm cotton/handmade card, slightly rough edge',ref:'Classic Hindi-belt shaadi card; red/maroon + gold is the standard palette'},
+{n:2,name:'Bandhani dot-lattice',
+ idea:'From the red boxes you shared: full-bleed red with diamonds made of cream, yellow and green dots, a swastik in a roundel top and bottom, and a calm cream panel carrying all the text. Joyful but information stays clean.',
+ pal:['#B01E23','#F4E6C4','#EDB93C','#2F7048'],type:'Yatra One (names) + Lora',print:'Offset or block, red stock; dots are small — test at actual size. Could wrap as the envelope liner too',ref:'Your photo (bandhani / Rajasthani-Gujarati dot-resist textile)'},
+{n:3,name:'Farrukhabad chhapai',
+ idea:'The bride’s own hometown craft. Hand-block-printed cotton look: madder red and indigo on unbleached cream, bands of keri (mango) paisleys, a small tree-of-life sprig, buti flowers in the corners. Names in indigo italic.',
+ pal:['#EFE3C8','#1F3557','#A63A2B'],type:'Playfair Display italic + Crimson Pro',print:'Two-colour block on cotton-rag paper, or real printed cotton wrap for the suite',ref:'Farrukhabad prints: butis, Tree of Life, keri; madder, indigo, turmeric'},
+{n:4,name:'Parchin-kari — Agra inlay',
+ idea:'White marble, a thin black frame, and a border vine of tiny inlaid flowers in carnelian, lapis and malachite, with a niche-shaped arch holding a single flower above the names. Quiet, Agra-specific, very legible.',
+ pal:['#F7F3EA','#A93B2A','#2B4C8C','#2F6D4E'],type:'Cormorant Garamond italic + Jost',print:'Ivory card, spot-colour inlay flowers, optional blind emboss on the arch',ref:'Mughal pietra dura / parchin kari — floral + geometric inlay'},
+{n:5,name:'Jharokha & jaali, gold on maroon',
+ idea:'A deep maroon night card: a cusped arch in gold line, lattice screens filling the spandrels and base, text in cream. Nods to Udaipur’s palaces and Agra/Fatehpur Sikri jaali screens.',
+ pal:['#4A0F1A','#D6A94E','#F2E3C0'],type:'Cinzel (names) + EB Garamond',print:'Gold foil on maroon stock (or gold ink); most formal of the ten',ref:'Rajasthan palace detailing, Mughal jaali; gold-and-maroon “royal”'},
+{n:6,name:'Pichwai lotus pond',
+ idea:'Deep green field, a frieze of pink-and-gold lotuses on stems across the top, lily pads and ripples below, names in spaced capitals. Soft, devotional, lake-city appropriate.',
+ pal:['#153D31','#E6B965','#E58AA6','#F1E6C8'],type:'Marcellus (names) + EB Garamond',print:'Dark green stock with gold ink; lotus in pink spot colour',ref:'Pichwai lotus and temple-cloth art (Krishna devotion; Rajasthan)'},
+{n:7,name:'Printer’s ornament — jobbing press',
+ idea:'Typography does the talking. Red-and-black two-colour handbill: thick-thin rules, a border of tiny diamond type-ornaments, fat-face names between double rules, small-cap labels. The “information first” brief taken literally.',
+ pal:['#F4EAD2','#C0392B','#1B1B1B'],type:'Abril Fatface + Playfair SC + Old Standard TT',print:'Two-colour letterpress on cream; easiest and cheapest to make convincing',ref:'Mid-century Indian letterpress shaadi cards / jobbing-press handbills'},
+{n:8,name:'Chikan jaal — tone on tone',
+ idea:'Lucknowi chikankari as paper: ivory card with a pale, embossed-looking floral lattice, a gold hairline frame and a tiny gold swastik; names in deep maroon italic. The lightest and most modern of the set.',
+ pal:['#FBF7EE','#DDD2BA','#B98F4D','#7A1F2B'],type:'Cormorant Garamond italic + Jost',print:'Blind emboss/deboss for the jaal, gold hairline, maroon text',ref:'Lucknow chikankari (U.P.); matches “minimal graphics, text first”'},
+{n:9,name:'Pitambari brocade',
+ idea:'Marigold-yellow card framed by a maroon woven border of gold paisleys (like a Banarasi pitambari saree edge), green accents in the corners, maroon type on the yellow field.',
+ pal:['#E8B232','#6F1620','#F2CD62','#2F7048'],type:'Yeseva One (names) + Lora',print:'Yellow stock, maroon border, gold foil on the paisleys',ref:'Banarasi / U.P. zari borders; haldi-yellow as an auspicious colour'},
+{n:10,name:'Sanjhi paper-cut',
+ idea:'Looks like a stencilled paper sheet laid over colour: a cream card with perforated lace bands and scalloped edge, cut-out swastiks, red showing through the top and green through the bottom.',
+ pal:['#F7EBD0','#A32A22','#1F5B45'],type:'Fraunces (names) + Jost',print:'Die-cut or laser-cut sleeve over a red/green inner card — the most tactile (and costly) option',ref:'Sanjhi stencil paper-cut of Mathura–Vrindavan (Braj)'}
+];
+
+/* ---------- build ---------- */
+const mk=(n,t)=>`<div class="card s${n}"><svg class="deco" viewBox="0 0 420 630" preserveAspectRatio="xMidYMid slice">${deco[n]()}</svg><div class="grain"></div><div class="t ${t==='c'?'cv':'dy'} rough-t">${t==='c'?cover:day}</div></div>`;
+const saved=new Set(JSON.parse(localStorage.getItem('sd-pick')||'[]'));
+const main=document.getElementById('main'),nav=document.getElementById('nav');
+let navHtml='';
+S.forEach(s=>{
+  navHtml+=`<a href="#s${s.n}" data-n="${s.n}">${s.n}</a>`;
+  main.insertAdjacentHTML('beforeend',`<section class="style" id="s${s.n}">
+   <div class="info"><div class="no">Direction ${String(s.n).padStart(2,'0')}</div><h2>${s.name}</h2><p>${s.idea}</p>
+    <div class="sw">${s.pal.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div>
+    <p class="meta"><b>Type:</b> ${s.type}</p><p class="meta"><b>Print:</b> ${s.print}</p><p class="meta"><b>Rooted in:</b> ${s.ref}</p>
+    <button class="pick" data-n="${s.n}">☆ Shortlist</button></div>
+   <div class="pair"><figure>${mk(s.n,'c')}<figcaption>Page 1 · Cover</figcaption></figure><figure>${mk(s.n,'d')}<figcaption>Page 3 · Haldi &amp; Sangeet</figcaption></figure></div>
+  </section>`);
+});
+nav.innerHTML=navHtml+'<span class="cnt" id="cnt"></span>';
+function paint(){
+  document.querySelectorAll('.pick').forEach(b=>{const on=saved.has(+b.dataset.n);b.classList.toggle('on',on);b.textContent=on?'★ Shortlisted':'☆ Shortlist'});
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',saved.has(+a.dataset.n)));
+  document.getElementById('cnt').textContent=saved.size?`Shortlist: ${[...saved].sort((a,b)=>a-b).join(', ')}`:'Nothing shortlisted yet';
+  localStorage.setItem('sd-pick',JSON.stringify([...saved]));
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.pick');
+  if(b){const n=+b.dataset.n;saved.has(n)?saved.delete(n):saved.add(n);paint();return}
+  const c=e.target.closest('.card');const lb=document.getElementById('lb');
+  if(c&&!lb.contains(c)){lb.innerHTML=c.outerHTML;lb.classList.add('on');return}
+  if(lb.classList.contains('on')){lb.classList.remove('on');lb.innerHTML=''}
+});
+paint();
+</script>
+</body>
+</html>
