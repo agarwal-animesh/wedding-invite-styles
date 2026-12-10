@@ -3,22 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sonakshi &amp; Divyansh — style directions, iteration 2</title>
+<title>Sonakshi &amp; Divyansh — iteration 2 (simplified)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&family=Lora:ital,wght@0,400;0,600;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Rozha+One&family=Yatra+One&family=Yeseva+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&family=Lora:ital,wght@0,400;0,600;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Yatra+One&display=swap" rel="stylesheet">
 <style>
 :root{ --stage:#2B2622; --ink:#EFE6D2; --mute:#A89F8D; --gold:#D4A64A; }
 *{box-sizing:border-box}
 body{margin:0;background:var(--stage);color:var(--ink);font:15px/1.55 "Jost",system-ui,sans-serif;padding:0 0 80px}
 header.top{max-width:1240px;margin:0 auto;padding:44px 28px 10px}
 header.top h1{font:600 34px/1.15 "Cormorant Garamond",serif;margin:0 0 8px}
-header.top p{margin:0 0 6px;color:var(--mute);max-width:64em}
+header.top p{margin:0 0 8px;color:var(--mute);max-width:66em}
 header.top b{color:var(--ink);font-weight:500}
 header.top a{color:#CFB27A}
+header.top ul{margin:4px 0 10px;padding-left:18px;color:var(--mute);max-width:66em}
+header.top li{margin-bottom:3px}
 .bar{position:sticky;top:0;z-index:20;background:rgba(43,38,34,.94);backdrop-filter:blur(6px);border-bottom:1px solid #4a4238}
 .bar div{max-width:1240px;margin:0 auto;padding:9px 28px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .bar a{color:var(--ink);text-decoration:none;font-size:12.5px;padding:3px 9px;border:1px solid #5a5043;border-radius:20px;min-width:30px;text-align:center}
+.bar a.o{border-style:dashed}
 .bar a:hover{border-color:var(--gold)}
 .bar a.on{background:var(--gold);color:#2B2622;border-color:var(--gold)}
 .bar .cnt{margin-left:auto;font-size:12.5px;color:var(--mute)}
@@ -27,6 +30,7 @@ header.top a{color:#CFB27A}
 .fam p{margin:8px 0 0;color:var(--mute);font-size:13.5px}
 section.style{max-width:1240px;margin:0 auto;padding:34px 28px 6px;display:grid;grid-template-columns:270px 1fr;gap:34px;border-bottom:1px solid #433b32}
 .info .no{font:500 12px/1 "Jost";letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+.info .tag{display:inline-block;margin-left:8px;font:500 10.5px/1 "Jost";letter-spacing:.14em;border:1px solid var(--gold);border-radius:20px;padding:3px 8px;color:var(--gold)}
 .info h3{font:600 26px/1.15 "Cormorant Garamond",serif;margin:8px 0 8px}
 .info p{margin:0 0 10px;font-size:14px;color:#D8CFBC}
 .info .meta{font-size:12.5px;color:var(--mute);margin:0 0 7px}
@@ -46,7 +50,7 @@ section.style{max-width:1240px;margin:0 auto;padding:34px 28px 6px;display:grid;
 .card{position:relative;container-type:inline-size;aspect-ratio:2/3;background:var(--paper);overflow:hidden;
   box-shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px rgba(0,0,0,.35);cursor:zoom-in;color:var(--ink2)}
 .card .deco{position:absolute;inset:0;width:100%;height:100%}
-.card .grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.5;
+.card .grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.45;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .30  0 0 0 0 .18  0 0 0 .5 -.08'/></filter><rect width='220' height='220' filter='url(%23g)'/></svg>")}
 .card .t{position:absolute;left:var(--pl,var(--px));right:var(--pr,var(--px));top:var(--pt);bottom:var(--pb);display:flex;flex-direction:column;
   justify-content:center;align-items:center;text-align:center;color:var(--ink2);font-family:var(--fb);
@@ -58,14 +62,14 @@ section.style{max-width:1240px;margin:0 auto;padding:34px 28px 6px;display:grid;
 .t .host i{font-weight:400}
 .t .req{margin-top:.55em}
 .t .nm{font-family:var(--fh);font-weight:400;font-size:calc(var(--nm)*1cqw);line-height:1.05;color:var(--accent);margin:.28em 0 .2em}
-.t .gp{font-size:.82em;color:var(--soft);line-height:1.28}
+.t .gp{font-size:.86em;color:var(--soft);line-height:1.28}
 .t .gp+.gp{margin-top:.2em}
 .t .with{font-style:italic;margin:.5em 0 0}
 .t .venue{font-weight:600;margin-top:.85em}
 .t .look{font-style:italic;margin-top:.6em}
 .t .dress{font-size:.9em;margin-top:.55em}
 .t .rsvp{font-size:.9em;margin-top:.55em}
-.t .comp{font-size:.74em;letter-spacing:.14em;text-transform:uppercase;margin-top:.8em;color:var(--soft)}
+.t .comp{font-size:.76em;letter-spacing:.14em;text-transform:uppercase;margin-top:.8em;color:var(--soft)}
 .t .date{font-family:var(--fh);font-size:calc(var(--nm)*.92cqw);line-height:1.1;color:var(--accent);font-weight:400}
 .t .day{letter-spacing:.34em;text-transform:uppercase;font-size:.82em;margin-top:.45em;color:var(--soft)}
 .t .evs{width:100%;margin-top:1.3em}
@@ -76,11 +80,8 @@ section.style{max-width:1240px;margin:0 auto;padding:34px 28px 6px;display:grid;
 .t .vn{font-weight:600;margin-top:.15em}
 .rough{filter:url(#ink)}
 .card.ink .t{filter:url(#ink)}
-
-/* layout / type modifiers */
 .hl .host,.hl .venue{color:var(--accent)}
 .ital .nm{font-style:italic;font-weight:700}
-.spaced .nm{letter-spacing:.1em;text-transform:uppercase}
 .caps .host,.caps .venue,.caps .rsvp b{font-family:"Playfair Display",serif;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:1em}
 .caps .host{font-size:1.02em}
 .rules .names{border-top:3px double currentColor;border-bottom:3px double currentColor;padding:.45em 0 .5em;margin:.7em 0 .5em}
@@ -88,12 +89,10 @@ section.style{max-width:1240px;margin:0 auto;padding:34px 28px 6px;display:grid;
 .rules .names .nm{margin:.05em 0}
 .L .t{align-items:flex-start;text-align:left}
 .L .t .names,.L .t .evs{text-align:left}
-
 #lb{position:fixed;inset:0;background:rgba(15,12,10,.88);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:20px}
 #lb.on{display:flex}
 #lb .card{width:min(92vw,calc((100vh - 40px)*2/3),620px);cursor:zoom-out}
 footer{max-width:1240px;margin:0 auto;padding:36px 28px 0;color:var(--mute);font-size:13px}
-footer a{color:#CFB27A}
 </style>
 </head>
 <body>
@@ -107,14 +106,20 @@ footer a{color:#CFB27A}
     <symbol id="swk" viewBox="0 0 100 100"><path d="M50 12V88M12 50H88M50 12H80M88 50V80M50 88H20M12 50V20" fill="none" stroke="currentColor" stroke-width="10"/></symbol>
     <symbol id="pais" viewBox="0 0 30 46"><path d="M15 1C28 9 31 27 21 39C14 47 3 43 2 34C1 26 10 24 12 18C14 12 8 8 15 1Z" fill="currentColor"/><circle cx="14" cy="32" r="3.2" fill="var(--c2,#fff)"/><path d="M12 24C16 24 19 27 18 31" fill="none" stroke="var(--c2,#fff)" stroke-width="1.3"/></symbol>
     <symbol id="f5" viewBox="-20 -20 40 40"><g fill="currentColor"><ellipse cx="0" cy="-10" rx="5.4" ry="9.5"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(72)"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(144)"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(216)"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(288)"/></g><circle r="4.2" fill="var(--c2,#fff)"/></symbol>
-    <symbol id="leaf" viewBox="0 0 14 30"><path d="M7 0C14 8 14 22 7 30C0 22 0 8 7 0Z" fill="currentColor"/><path d="M7 4V26" stroke="var(--c2,#fff)" stroke-width="1" opacity=".7"/></symbol>
   </defs>
 </svg>
 
 <header class="top">
-  <h1>Sonakshi &amp; Divyansh — iteration 2</h1>
-  <p>Twenty new directions built only from the three you picked — <b>bandhani dot-lattice</b>, <b>Farrukhabad chhapai</b> and <b>printer’s ornament</b> — recombined: their colours swapped across each other, their type pairings crossed, their borders and layouts mixed, plus a few new motifs (kalash, diya, marigold, mor-pankh feather, mango-leaf toran, tree of life, surya). Text is the wireframe’s, unchanged.</p>
-  <p>Groups: <b>1–7</b> lead with bandhani · <b>8–13</b> lead with chhapai · <b>14–18</b> lead with the jobbing press · <b>19–20</b> blends. Click a card to enlarge; ☆ Shortlist saves picks in this browser. <a href="./">← Iteration 1</a></p>
+  <h1>Sonakshi &amp; Divyansh — iteration 2, simplified</h1>
+  <p>Your three picks, each shown first as the <b>original</b>, followed by four calmer variations of that <i>same</i> design. No mixing between designs: each variation keeps its own palette, type pair and motifs (swastik, dot, paisley, diamond — nothing new), and only changes the layout, the ground colour or how much ornament there is.</p>
+  <p><b>What changed after review of the first 20</b></p>
+  <ul>
+    <li><b>Crowding:</b> dropped every extra motif (kalash, diya, marigold, feather, toran, sun, tree of life), the all-over patterns behind text, and the borders that stacked three ornaments.</li>
+    <li><b>Colour:</b> no cross-family colours any more. All text pairs checked at ≥ 4.5:1 contrast (small grey lines were darkened or lightened where needed).</li>
+    <li><b>Visibility:</b> the small grandparent lines are about 5% larger. Text is centred in the clear area of each card; left-aligned layouts use one fixed left edge.</li>
+    <li><b>Count:</b> twelve new variations rather than twenty. Staying inside three designs, more than four calm variations each would mostly be the same card recoloured. I can add more if you want.</li>
+  </ul>
+  <p>Click a card to enlarge; ☆ Shortlist saves picks in this browser. <a href="./">← Iteration 1</a></p>
 </header>
 <div class="bar"><div id="nav"></div></div>
 <main id="main"></main>
@@ -156,207 +161,122 @@ const U=(id,x,y,w,h,style='',rot=0)=>`<use href="#${id}" x="${x}" y="${y}" width
 const range=(a,b,s)=>{const r=[];for(let v=a;v<=b+0.01;v+=s)r.push(v);return r};
 const SW=(x,y,s,c)=>U('swk',x-s/2,y-s/2,s,s,`color:${c}`);
 const dia=(x,y,s,c)=>`<path d="M${x} ${y-s}L${x+s} ${y}L${x} ${y+s}L${x-s} ${y}Z" fill="${c}"/>`;
-const R='#B01E23',CREAM='#F4E6C4',PANEL='#FBF1DA',YEL='#EDB93C',GRN='#2F7048',IND='#1F3557',MAD='#A63A2B',COT='#EFE3C8',BLK='#1B1B1B',PRT='#F4EAD2',MAR='#6F1620';
+const R='#B01E23',CREAM='#F4E6C4',PANEL='#FBF1DA',YEL='#EDB93C',GRN='#2F7048',IND='#1F3557',MAD='#A63A2B',COT='#EFE3C8',BLK='#1B1B1B',PRT='#F4EAD2',MAR='#6F1620',CARD='#F6EBD0',TUR='#E3B04B';
 const dotPat=(id,c1,c2,c3,s=42)=>`<pattern id="${id}" width="${s}" height="${s}" viewBox="0 0 42 42" patternUnits="userSpaceOnUse"><g fill="${c1}"><circle cx="21" cy="3" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="30" cy="12" r="2.5"/><circle cx="3" cy="21" r="2.5"/><circle cx="39" cy="21" r="2.5"/><circle cx="12" cy="30" r="2.5"/><circle cx="30" cy="30" r="2.5"/><circle cx="21" cy="39" r="2.5"/></g><g fill="${c2}"><circle cx="21" cy="12" r="1.9"/><circle cx="12" cy="21" r="1.9"/><circle cx="30" cy="21" r="1.9"/><circle cx="21" cy="30" r="1.9"/></g><circle cx="21" cy="21" r="3.2" fill="${c3}"/></pattern>`;
-const mari=(x,y,r,c1,c2,c3)=>{let a='',b='';for(let i=0;i<12;i++)a+=`<ellipse cx="0" cy="${-r*.68}" rx="${r*.2}" ry="${r*.3}" transform="rotate(${i*30})"/>`;for(let i=0;i<8;i++)b+=`<ellipse cx="0" cy="${-r*.42}" rx="${r*.17}" ry="${r*.24}" transform="rotate(${i*45+22})"/>`;return `<g transform="translate(${x} ${y})"><g fill="${c1}">${a}</g><g fill="${c3||c1}" opacity=".9">${b}</g><circle r="${r*.17}" fill="${c2}"/></g>`};
-const diya=(x,y,w,c1,c2)=>`<g transform="translate(${x} ${y}) scale(${w/40})"><path d="M2 14C2 24 12 28 20 28C28 28 38 24 38 14Z" fill="${c1}"/><path d="M20 12C14 8 16 3 20 0C24 3 26 8 20 12Z" fill="${c2}"/></g>`;
-const kalash=(x,y,h,c1,c2)=>`<g transform="translate(${x} ${y}) scale(${h/60})"><path d="M10 22C2 28 2 44 10 52H30C38 44 38 28 30 22Z" fill="${c1}"/><rect x="12" y="15" width="16" height="7" fill="${c1}"/><rect x="5" y="32" width="30" height="4" fill="${c2}"/><circle cx="20" cy="9" r="6" fill="${c2}"/><path d="M20 13C10 12 6 6 8 1C14 3 18 8 20 13ZM20 13C30 12 34 6 32 1C26 3 22 8 20 13Z" fill="${c1}"/></g>`;
-const feather=(x,y,h,c1,c2,c3)=>`<g transform="translate(${x} ${y}) scale(${h/56})"><path d="M15 56V34" stroke="${c1}" stroke-width="1.6"/><path d="M15 1C29 11 29 33 15 46C1 33 1 11 15 1Z" fill="${c1}"/><ellipse cx="15" cy="20" rx="8.5" ry="12" fill="${c2}"/><circle cx="15" cy="20" r="4.4" fill="${c3}"/></g>`;
-const sun=(cx,cy,Rr,c1,c2,c3,c4)=>{let g=`<g transform="translate(${cx} ${cy})">`;for(let i=0;i<24;i++){const a=i*15*Math.PI/180,b=(i*15+6)*Math.PI/180,m=(i*15+3)*Math.PI/180;g+=`<path d="M${Math.sin(a)*Rr*.66} ${-Math.cos(a)*Rr*.66}L${Math.sin(m)*Rr} ${-Math.cos(m)*Rr}L${Math.sin(b)*Rr*.66} ${-Math.cos(b)*Rr*.66}Z" fill="${c1}"/>`}
- for(let i=0;i<16;i++){const a=i*22.5*Math.PI/180;g+=`<circle cx="${Math.sin(a)*Rr*.56}" cy="${-Math.cos(a)*Rr*.56}" r="${Rr*.04}" fill="${c3}"/>`}
- g+=`<circle r="${Rr*.46}" fill="${c2}"/><circle r="${Rr*.3}" fill="none" stroke="${c1}" stroke-width="1.2"/><circle r="${Rr*.14}" fill="${c4}"/></g>`;return g};
 const dots=(x,y,w,h,rx,c,sw,gap)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-dasharray="0 ${gap}" stroke-linecap="round"/>`;
-/* bandhani field + cream panel (shared by 1,2,4,5,6) */
-const bp=(n,o)=>{let g=`<defs>${dotPat('bd'+n,...o.dots)}</defs><rect width="420" height="630" fill="${o.field}"/><rect width="420" height="630" fill="url(#bd${n})"/>`;
-  g+=`<rect x="28" y="84" width="364" height="462" rx="${o.rx??10}" fill="${o.panel}"/>`;
-  g+=dots(37,93,346,444,6,o.field,3.4,7.4);
-  g+=`<circle cx="210" cy="42" r="30" fill="${o.rf}"/><circle cx="210" cy="588" r="30" fill="${o.rf}"/>`;
-  [[60,42],[360,42],[60,588],[360,588]].forEach(([x,y])=>g+=`<circle cx="${x}" cy="${y}" r="17" fill="${o.rf}"/>`+o.corner(x,y));
-  g+=o.top(210,42)+o.bot(210,588);return g};
-
-/* printer frame (red/black diamonds), 396x606 */
 const pFrame=(r,k,pc)=>{let g=`<rect x="12" y="12" width="396" height="606" fill="none" stroke="${r}" stroke-width="5"/><rect x="21" y="21" width="378" height="588" fill="none" stroke="${k}" stroke-width="1"/><rect x="28" y="28" width="364" height="574" fill="none" stroke="${k}" stroke-width="1"/>`;
   range(44,376,16).forEach((x,i)=>{const c=i%4===0?r:k;g+=dia(x,36,3.4,c)+dia(x,594,3.4,c)});
   range(52,580,16).forEach((y,i)=>{const c=i%4===0?r:k;g+=dia(36,y,3.4,c)+dia(384,y,3.4,c)});
   [[36,36],[384,36],[36,594],[384,594]].forEach(([x,y])=>g+=`<rect x="${x-9}" y="${y-9}" width="18" height="18" fill="${r}"/>`+dia(x,y,5,pc));return g};
-const hrules=(k,y1,y2)=>`<path d="M70 ${y1}H350" stroke="${k}" stroke-width="2.4"/><path d="M70 ${y1+5}H350" stroke="${k}" stroke-width=".8"/><path d="M70 ${y2}H350" stroke="${k}" stroke-width=".8"/><path d="M70 ${y2+5}H350" stroke="${k}" stroke-width="2.4"/>`;
-const buti=(id,c1,c2,bg,op)=>`<pattern id="${id}" width="64" height="64" patternUnits="userSpaceOnUse"><g opacity="${op}">${U('f5',8,8,20,20,`color:${c1};--c2:${bg}`)}${U('pais',38,32,16,24,`color:${c2};--c2:${bg}`,20)}<circle cx="46" cy="12" r="2" fill="${c1}"/><circle cx="14" cy="46" r="2" fill="${c2}"/></g></pattern>`;
+const hrules=(k,y1,y2,x1=70,x2=350)=>`<path d="M${x1} ${y1}H${x2}" stroke="${k}" stroke-width="2.4"/><path d="M${x1} ${y1+5}H${x2}" stroke="${k}" stroke-width=".8"/><path d="M${x1} ${y2}H${x2}" stroke="${k}" stroke-width=".8"/><path d="M${x1} ${y2+5}H${x2}" stroke="${k}" stroke-width="2.4"/>`;
+/* bandhani field + panel */
+const bp=(n,o)=>{let g=`<defs>${dotPat('bd'+n,...o.dots)}</defs><rect width="420" height="630" fill="${o.field}"/><rect width="420" height="630" fill="url(#bd${n})"/>`;
+  g+=`<rect x="28" y="84" width="364" height="462" rx="10" fill="${o.panel}"/>`+dots(37,93,346,444,6,o.edge,3.4,7.4);
+  g+=`<circle cx="210" cy="42" r="30" fill="${o.rf}"/><circle cx="210" cy="588" r="30" fill="${o.rf}"/>`;
+  [[60,42],[360,42],[60,588],[360,588]].forEach(([x,y])=>g+=`<circle cx="${x}" cy="${y}" r="17" fill="${o.rf}"/>`+U('f5',x-13,y-13,26,26,o.cs));
+  g+=SW(210,42,40,o.sw)+SW(210,588,40,o.sw);return g};
+const paisRow=(y1,y2,c1,c2,bg,x0=36,x1=370,step=28)=>{let p='';range(x0,x1,step).forEach((x,i)=>{p+=U('pais',x,y1,18,26,`color:${i%2?c2:c1};--c2:${bg}`,i%2?8:-8);p+=U('pais',x,y2,18,26,`color:${i%2?c1:c2};--c2:${bg}`,i%2?188:172)});return p};
 
 const deco={
-/* 1 Bandhani x jobbing press */
-1:()=>{let g=bp(1,{field:R,dots:[CREAM,GRN,YEL],panel:PRT,rf:BLK,rx:2,corner:(x,y)=>dia(x,y,9,YEL),top:(x,y)=>SW(x,y,38,CREAM),bot:(x,y)=>SW(x,y,38,CREAM)});
-  g+=`<rect x="40" y="96" width="340" height="438" fill="none" stroke="${BLK}" stroke-width="2.4"/><rect x="46" y="102" width="328" height="426" fill="none" stroke="${BLK}" stroke-width=".8"/>`;
-  [[40,96],[380,96],[40,534],[380,534]].forEach(([x,y])=>g+=`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="${R}"/>`+dia(x,y,3.4,PRT));
-  return `<g class="rough">${g}</g>`},
+/* ===== BANDHANI ===== */
+b0:()=>bp('o',{field:R,dots:[CREAM,GRN,YEL],panel:PANEL,edge:R,rf:R,cs:`color:${YEL};--c2:${R}`,sw:CREAM}),
 
-/* 2 Indigo bandhani */
-2:()=>bp(2,{field:IND,dots:[CREAM,MAD,'#E0A93A'],panel:COT,rf:MAD,corner:(x,y)=>U('f5',x-13,y-13,26,26,`color:#E0A93A;--c2:${IND}`),top:(x,y)=>SW(x,y,40,CREAM),bot:(x,y)=>SW(x,y,40,CREAM)}),
+/* bands: lattice top and bottom only */
+b1:()=>{let g=`<defs>${dotPat('bd1',CREAM,GRN,YEL)}</defs>`;
+  [[0],[546]].forEach(([y])=>g+=`<rect x="0" y="${y}" width="420" height="84" fill="${R}"/><rect x="0" y="${y}" width="420" height="84" fill="url(#bd1)"/>`);
+  g+=`<circle cx="210" cy="42" r="30" fill="${R}"/><circle cx="210" cy="588" r="30" fill="${R}"/>`+SW(210,42,40,CREAM)+SW(210,588,40,CREAM);
+  g+=`<path d="M0 84H420M0 546H420" stroke="${R}" stroke-width="3"/><path d="M0 92H420M0 538H420" stroke="${R}" stroke-width=".8"/>`;return g},
 
-/* 3 Bandhani rail: border only on cream */
-3:()=>{let g=`<defs>${dotPat('bd3',CREAM,YEL,CREAM,30)}</defs><path fill-rule="evenodd" d="M14 14H406V616H14ZM44 44V586H376V44Z" fill="${R}"/><path fill-rule="evenodd" d="M14 14H406V616H14ZM44 44V586H376V44Z" fill="url(#bd3)"/>`;
-  g+=`<rect x="44" y="44" width="332" height="542" fill="none" stroke="${BLK}" stroke-width="1"/><rect x="50" y="50" width="320" height="530" fill="none" stroke="${R}" stroke-width=".8"/>`;
-  g+=SW(210,74,26,R)+`<path d="M150 74H184M236 74H270" stroke="${R}" stroke-width="1"/>`;
-  g+=`<path d="M150 556H270" stroke="${R}" stroke-width="1"/>`;return g},
+/* rail: dotted border only */
+b2:()=>{let g=`<defs>${dotPat('bd2',CREAM,YEL,CREAM,30)}</defs><path fill-rule="evenodd" d="M14 14H406V616H14ZM44 44V586H376V44Z" fill="${R}"/><path fill-rule="evenodd" d="M14 14H406V616H14ZM44 44V586H376V44Z" fill="url(#bd2)"/>`;
+  g+=`<rect x="44" y="44" width="332" height="542" fill="none" stroke="${R}" stroke-width="1.6"/>`;
+  g+=SW(210,78,28,R)+SW(210,552,28,R);return g},
 
-/* 4 Bandhani + kalash & diya */
-4:()=>bp(4,{field:R,dots:[CREAM,GRN,YEL],panel:PANEL,rf:R,corner:(x,y)=>U('f5',x-13,y-13,26,26,`color:${YEL};--c2:${R}`),top:(x,y)=>kalash(x-13,y-26,52,CREAM,YEL),bot:(x,y)=>diya(x-17,y-12,34,CREAM,YEL)}),
+/* pallu: sash on the left, left-aligned text */
+b3:()=>{let g=`<defs>${dotPat('bd3',CREAM,GRN,YEL)}</defs><rect width="100" height="630" fill="${R}"/><rect width="100" height="630" fill="url(#bd3)"/>`;
+  g+=`<rect x="100" width="3" height="630" fill="${R}"/><rect x="107" width="1" height="630" fill="${R}"/>`;
+  g+=`<circle cx="50" cy="52" r="30" fill="${R}"/>`+SW(50,52,40,CREAM)+`<circle cx="50" cy="578" r="30" fill="${R}"/>`+SW(50,578,40,CREAM);return g},
 
-/* 5 Marigold bandhani */
-5:()=>bp(5,{field:'#E8B232',dots:[MAR,GRN,CREAM],panel:PANEL,rf:MAR,corner:(x,y)=>mari(x,y,15,'#F08A24',MAR,'#F6B93B'),top:(x,y)=>mari(x,y,25,'#F08A24','#F8D56B','#F6B93B'),bot:(x,y)=>mari(x,y,25,'#F08A24','#F8D56B','#F6B93B')}),
+/* inverse: cream field, red dots, red panel */
+b4:()=>bp('i',{field:CARD,dots:[R,GRN,YEL],panel:R,edge:CARD,rf:CARD,cs:`color:${R};--c2:${CARD}`,sw:R}),
 
-/* 6 Green bandhani with feathers */
-6:()=>bp(6,{field:'#153D31',dots:[CREAM,'#E58AA6','#E6B965'],panel:'#F5EBD0',rf:'#153D31',corner:(x,y)=>U('f5',x-13,y-13,26,26,`color:#E6B965;--c2:#153D31`),top:(x,y)=>feather(x-13,y-27,50,'#2F8F7A','#E6B965','#E58AA6'),bot:(x,y)=>feather(x-13,y-27,50,'#2F8F7A','#E6B965','#E58AA6')}),
-
-/* 7 Bandhani pallu sash, left */
-7:()=>{let g=`<defs>${dotPat('bd7',CREAM,GRN,YEL)}</defs><rect width="112" height="630" fill="${R}"/><rect width="112" height="630" fill="url(#bd7)"/>`;
-  g+=`<rect x="112" y="0" width="3" height="630" fill="${BLK}"/><rect x="119" y="0" width="1" height="630" fill="${BLK}"/>`;
-  g+=`<circle cx="56" cy="56" r="32" fill="${R}"/>`+SW(56,56,42,CREAM)+`<circle cx="56" cy="574" r="32" fill="${R}"/>`+SW(56,574,42,CREAM);
-  g+=`<rect x="134" y="20" width="266" height="590" fill="none" stroke="${R}" stroke-width="1"/>`;
-  g+=U('pais',255,28,16,24,`color:${R};--c2:${PRT}`,-10)+U('pais',283,28,16,24,`color:${R};--c2:${PRT}`,10)+U('pais',255,578,16,24,`color:${R};--c2:${PRT}`,190)+U('pais',283,578,16,24,`color:${R};--c2:${PRT}`,170);return g},
-
-/* 8 Chhapai with bandhani corners */
-8:()=>{let g=`<defs>${dotPat('bd8',COT,IND,'#E0A93A',34)}</defs>`;let p='';
-  [[14,14],[310,14],[14,520],[310,520]].forEach(([x,y])=>p+=`<rect x="${x}" y="${y}" width="96" height="96" fill="${MAD}"/><rect x="${x}" y="${y}" width="96" height="96" fill="url(#bd8)"/><rect x="${x+4}" y="${y+4}" width="88" height="88" fill="none" stroke="${COT}" stroke-width="1"/>`);
-  p+=`<rect x="14" y="14" width="392" height="602" fill="none" stroke="${IND}" stroke-width="3"/><rect x="22" y="22" width="376" height="586" fill="none" stroke="${IND}" stroke-width=".9"/>`;
-  range(134,274,28).forEach((x,i)=>{p+=U('pais',x,32,18,26,`color:${i%2?MAD:IND};--c2:${COT}`,i%2?8:-8);p+=U('pais',x,574,18,26,`color:${i%2?IND:MAD};--c2:${COT}`,i%2?188:172)});
-  p+=`<path d="M122 70H298M122 560H298" stroke="${IND}" stroke-width="1"/>`;
+/* ===== CHHAPAI ===== */
+c0:()=>{let g=`<defs><pattern id="wv" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H4M0 0V4" stroke="#B9A67E" stroke-width=".4" opacity=".35"/></pattern></defs><rect width="420" height="630" fill="url(#wv)"/>`;
+  let p=`<rect x="14" y="14" width="392" height="602" fill="none" stroke="${IND}" stroke-width="3"/><rect x="22" y="22" width="376" height="586" fill="none" stroke="${IND}" stroke-width=".9"/>`;
+  p+=`<path d="M22 66H398M22 100H398" stroke="${IND}" stroke-width="1.2"/><path d="M22 530H398M22 564H398" stroke="${IND}" stroke-width="1.2"/>`;
+  range(36,370,28).forEach((x,i)=>{p+=U('pais',x,70,18,26,`color:${i%2?MAD:IND};--c2:#EFE3C8`,i%2?8:-8);p+=U('pais',x,534,18,26,`color:${i%2?IND:MAD};--c2:#EFE3C8`,i%2?188:172)});
+  p+=`<path d="M210 112V130M210 120C200 117 194 121 192 128C200 131 208 129 210 120M210 120C220 117 226 121 228 128C220 131 212 129 210 120" fill="none" stroke="${IND}" stroke-width="1.8"/>`;
+  p+=U('f5',200,104,20,20,`color:${MAD};--c2:#EFE3C8`);
+  [[34,36],[366,36],[34,574],[366,574]].forEach(([x,y])=>p+=U('f5',x-10,y-10,20,20,`color:${MAD};--c2:#EFE3C8`));
+  [[84,40],[336,40],[84,584],[336,584]].forEach(([x,y])=>p+=U('f5',x-6,y-6,12,12,`color:${IND};--c2:#EFE3C8`));
   return g+`<g class="rough">${p}</g>`},
 
-/* 9 Chintz buti bands */
-9:()=>{let g=`<defs>${buti('bu9a',MAD,IND,COT,.22)}${buti('bu9b',MAD,IND,COT,1)}</defs><rect width="420" height="630" fill="url(#bu9a)"/>`;
-  g+=`<rect x="14" y="14" width="392" height="58" fill="${COT}"/><rect x="14" y="14" width="392" height="58" fill="url(#bu9b)"/><rect x="14" y="558" width="392" height="58" fill="${COT}"/><rect x="14" y="558" width="392" height="58" fill="url(#bu9b)"/>`;
-  g+=`<path d="M14 72H406M14 558H406" stroke="${IND}" stroke-width="2.4"/><path d="M14 78H406M14 552H406" stroke="${IND}" stroke-width=".8"/><rect x="14" y="14" width="392" height="602" fill="none" stroke="${IND}" stroke-width="3"/>`;
+/* hairline: frame + one paisley row */
+c1:()=>`<g class="rough"><rect x="14" y="14" width="392" height="602" fill="none" stroke="${IND}" stroke-width="3"/><rect x="22" y="22" width="376" height="586" fill="none" stroke="${IND}" stroke-width=".9"/><path d="M22 90H398M22 540H398" stroke="${IND}" stroke-width="1"/>${paisRow(46,558,IND,MAD,COT)}</g>`,
+
+/* indigo ground */
+c2:()=>`<g class="rough"><rect x="14" y="14" width="392" height="602" fill="none" stroke="${COT}" stroke-width="2"/><rect x="22" y="22" width="376" height="586" fill="none" stroke="${COT}" stroke-width=".8"/><path d="M22 90H398M22 540H398" stroke="${COT}" stroke-width=".8"/>${paisRow(46,558,COT,TUR,IND)}</g>`,
+
+/* madder ground */
+c3:()=>`<g class="rough"><rect x="14" y="14" width="392" height="602" fill="none" stroke="#FBE9D6" stroke-width="2"/><rect x="22" y="22" width="376" height="586" fill="none" stroke="#FBE9D6" stroke-width=".8"/><path d="M22 90H398M22 540H398" stroke="#FBE9D6" stroke-width=".8"/>${paisRow(46,558,'#FBE9D6','#FBE9D6',MAD)}</g>`,
+
+/* selvedge: printed stripe down the left, left-aligned text */
+c4:()=>{let g=`<rect x="0" y="0" width="52" height="630" fill="${IND}"/><rect x="58" y="0" width="2.4" height="630" fill="${MAD}"/><rect x="64" y="0" width="1" height="630" fill="${IND}"/>`;
+  range(24,580,30).forEach((y,i)=>g+=U('pais',17,y,18,26,`color:${i%2?TUR:COT};--c2:${IND}`,i%2?98:82));
   return `<g class="rough">${g}</g>`},
 
-/* 10 Madder-ground chhapai */
-10:()=>{let g=`<defs>${buti('bu10',COT,'#E0A93A',MAD,.6)}</defs><rect width="420" height="630" fill="url(#bu10)"/>`;
-  g+=`<rect x="30" y="64" width="360" height="502" fill="${COT}"/><rect x="38" y="72" width="344" height="486" fill="none" stroke="${IND}" stroke-width="2"/><rect x="43" y="77" width="334" height="476" fill="none" stroke="${IND}" stroke-width=".8"/>`;
-  g+=U('pais',186,16,22,32,`color:${COT};--c2:${MAD}`,-18)+U('pais',212,16,22,32,`color:${COT};--c2:${MAD}`,18)+U('pais',186,582,22,32,`color:${COT};--c2:${MAD}`,198)+U('pais',212,582,22,32,`color:${COT};--c2:${MAD}`,162);
-  g+=SW(210,66,18,IND);return `<g class="rough">${g}</g>`},
+/* ===== PRINTER'S ORNAMENT ===== */
+p0:()=>`<g class="rough">${pFrame('#C0392B',BLK,PRT)}${SW(210,60,34,'#C0392B')}${hrules(BLK,82,543)}</g>`,
 
-/* 11 Chhapai x jobbing press */
-11:()=>`<g class="rough">${pFrame(MAD,IND,COT)}${SW(210,60,34,IND)}${hrules(IND,82,543)}</g>`,
+/* one red mark */
+p1:()=>`<g class="rough"><rect x="16" y="16" width="388" height="598" fill="none" stroke="${BLK}" stroke-width="1"/>${hrules(BLK,92,532,60,360)}${SW(210,56,30,'#C0392B')}</g>`,
 
-/* 12 Mango-leaf toran */
-12:()=>{let g=`<rect x="14" y="14" width="392" height="602" fill="none" stroke="${IND}" stroke-width="1.4"/><rect x="20" y="20" width="380" height="590" fill="none" stroke="${MAD}" stroke-width=".8"/>`;
-  const N=3,W=360/N;
-  for(let s=0;s<N;s++){const x0=30+s*W,x1=x0+W,xm=(x0+x1)/2,y0=28,cy=y0+54;
-    g+=`<path d="M${x0} ${y0}Q${xm} ${cy} ${x1} ${y0}" fill="none" stroke="${IND}" stroke-width="1.6"/>`;
-    for(let k=1;k<=9;k++){const t=k/10;const bx=(1-t)*(1-t)*x0+2*(1-t)*t*xm+t*t*x1,by=(1-t)*(1-t)*y0+2*(1-t)*t*cy+t*t*y0;const dx=2*(1-t)*(xm-x0)+2*t*(x1-xm),dy=2*(1-t)*(cy-y0)+2*t*(y0-cy);const ang=Math.atan2(dy,dx)*180/Math.PI;
-      g+=U('leaf',bx-6,by,12,26,`color:${k%2?IND:'#2F7048'};--c2:${COT}`,ang*.55)}
-    g+=mari(x0,y0,8,MAD,'#E0A93A','#F08A24')}
-  g+=mari(30+360,28,8,MAD,'#E0A93A','#F08A24');
-  g+=`<path d="M60 584H360" stroke="${IND}" stroke-width="1"/>`+SW(210,584,18,MAD);
-  return `<g class="rough">${g}</g>`},
+/* red band */
+p2:()=>`<g class="rough"><rect x="17" y="17" width="386" height="596" fill="none" stroke="#C0392B" stroke-width="16"/><rect x="31" y="31" width="358" height="568" fill="none" stroke="${BLK}" stroke-width="1"/>${SW(210,66,32,'#C0392B')}${hrules(BLK,92,538)}</g>`,
 
-/* 13 Tree-of-life header */
-13:()=>{let g=`<rect x="14" y="14" width="392" height="602" fill="none" stroke="${IND}" stroke-width="3"/><rect x="14" y="14" width="392" height="156" fill="${IND}"/><rect x="22" y="22" width="376" height="140" fill="none" stroke="${COT}" stroke-width=".9"/>`;
-  g+=`<path d="M210 158V64" stroke="${COT}" stroke-width="2.4"/>`;
-  [0,1,2,3].forEach(i=>{const y=150-i*22,w=118-i*22;[-1,1].forEach(sd=>{g+=`<path d="M210 ${y}C${210+sd*w*.4} ${y+2} ${210+sd*w*.8} ${y-6} ${210+sd*w} ${y-24}" fill="none" stroke="${COT}" stroke-width="1.8"/>`;
-    g+=U('leaf',210+sd*w*.5-5,y-8,10,20,`color:${COT};--c2:${IND}`,sd*55);
-    g+=U('f5',210+sd*w-9,y-33,18,18,i%2?`color:${COT};--c2:#E0A93A`:`color:#E0A93A;--c2:${IND}`)})});
-  g+=U('f5',198,40,24,24,`color:#E0A93A;--c2:${IND}`);
-  g+=`<path d="M14 170H406" stroke="${MAD}" stroke-width="3"/><path d="M14 177H406" stroke="${MAD}" stroke-width=".8"/>`;
-  range(60,360,30).forEach((x,i)=>g+=U('pais',x-8,576,16,24,`color:${i%2?MAD:IND};--c2:${COT}`,i%2?8:-8));
-  g+=`<path d="M22 572H398" stroke="${IND}" stroke-width=".9"/>`;
-  return `<g class="rough">${g}</g>`},
+/* peeli chitthi */
+p3:()=>`<g class="rough">${pFrame(MAR,'#3A0A10','#F2D675')}${SW(210,60,34,MAR)}${hrules('#3A0A10',82,543)}</g>`,
 
-/* 14 Jobbing press with bandhani-dot frame */
-14:()=>{let g=`<rect x="17" y="17" width="386" height="596" fill="none" stroke="#C0392B" stroke-width="22"/>${dots(17,17,386,596,0,CREAM,5.5,11)}<rect x="31" y="31" width="358" height="568" fill="none" stroke="${BLK}" stroke-width="1"/><rect x="37" y="37" width="346" height="556" fill="none" stroke="${BLK}" stroke-width=".8"/>`;
-  g+=SW(210,66,32,'#C0392B')+hrules(BLK,92,538);return `<g class="rough">${g}</g>`},
-
-/* 15 Black ink, one red mark */
-15:()=>`<g class="rough"><rect x="16" y="16" width="388" height="598" fill="none" stroke="${BLK}" stroke-width="1"/><path d="M60 92H360" stroke="${BLK}" stroke-width="2.4"/><path d="M60 98H360" stroke="${BLK}" stroke-width=".8"/><path d="M60 532H360" stroke="${BLK}" stroke-width=".8"/><path d="M60 538H360" stroke="${BLK}" stroke-width="2.4"/>${SW(210,56,30,'#C0392B')}</g>`,
-
-/* 16 Peeli chitthi */
-16:()=>`<g class="rough">${pFrame(MAR,'#3A0A10','#F2D675')}${kalash(192,30,54,MAR,'#F2D675')}${hrules('#3A0A10',96,542)}</g>`,
-
-/* 17 Diya row */
-17:()=>{let g=`<rect x="14" y="14" width="392" height="602" fill="none" stroke="${R}" stroke-width="3"/><rect x="21" y="21" width="378" height="588" fill="none" stroke="${BLK}" stroke-width=".9"/>`;
-  range(48,334,34).forEach(x=>{g+=diya(x,34,26,R,YEL)+diya(x,568,26,R,YEL)});
-  g+=`<path d="M30 70H390" stroke="${BLK}" stroke-width="2.4"/><path d="M30 75H390" stroke="${BLK}" stroke-width=".8"/><path d="M30 555H390" stroke="${BLK}" stroke-width=".8"/><path d="M30 560H390" stroke="${BLK}" stroke-width="2.4"/>`;
-  return `<g class="rough">${g}</g>`},
-
-/* 18 Mor-pankh feather border */
-18:()=>{let g=`<rect x="14" y="14" width="392" height="602" fill="none" stroke="${IND}" stroke-width="3"/><rect x="21" y="21" width="378" height="588" fill="none" stroke="${IND}" stroke-width=".9"/>`;
-  range(36,360,30).forEach((x,i)=>{g+=feather(x,28,48,IND,GRN,MAD)+feather(x,552,48,IND,GRN,MAD)});
-  g+=`<path d="M30 84H390" stroke="${IND}" stroke-width="2.4"/><path d="M30 89H390" stroke="${MAD}" stroke-width=".9"/><path d="M30 541H390" stroke="${MAD}" stroke-width=".9"/><path d="M30 546H390" stroke="${IND}" stroke-width="2.4"/>`;
-  return `<g class="rough">${g}</g>`},
-
-/* 19 Triple mix */
-19:()=>{let g=`<rect x="20" y="20" width="380" height="590" fill="none" stroke="${R}" stroke-width="26"/>${dots(20,20,380,590,0,CREAM,6,13)}<rect x="38" y="38" width="344" height="554" fill="none" stroke="${BLK}" stroke-width="1"/>`;
-  range(66,330,30).forEach((x,i)=>{if(Math.abs(x+8-210)<20)return;g+=U('pais',x,50,16,24,`color:${i%2?MAD:IND};--c2:${PRT}`,i%2?8:-8);g+=U('pais',x,556,16,24,`color:${i%2?IND:MAD};--c2:${PRT}`,i%2?188:172)});
-  g+=SW(210,62,28,R)+SW(210,568,28,R);
-  g+=`<path d="M52 84H368" stroke="${BLK}" stroke-width="1"/><path d="M52 546H368" stroke="${BLK}" stroke-width="1"/>`;
-  return `<g class="rough">${g}</g>`},
-
-/* 20 Surya on indigo */
-20:()=>{let g=`<defs>${dotPat('bd20',CREAM,IND,'#E0A93A',34)}</defs><rect x="14" y="14" width="392" height="602" fill="none" stroke="${CREAM}" stroke-width="1"/>`;
-  g+=dots(24,24,372,582,0,CREAM,3,9);
-  g+=sun(210,96,66,'#E0A93A',MAD,CREAM,CREAM);
-  g+=`<rect x="34" y="560" width="352" height="50" fill="${MAD}"/><rect x="34" y="560" width="352" height="50" fill="url(#bd20)"/>`;
-  g+=`<path d="M34 556H386" stroke="#E0A93A" stroke-width="1.4"/>`;return g}
+/* handbill: left-aligned, no frame */
+p4:()=>`<g class="rough"><rect x="0" y="0" width="420" height="22" fill="#C0392B"/><rect x="0" y="608" width="420" height="22" fill="#C0392B"/>${SW(58,62,28,'#C0392B')}${hrules(BLK,92,534,36,384)}</g>`
 };
 
-/* ---------- design list ---------- */
-const V=(n,fam,name,idea,mix,pal,type,vars,cls,sw)=>({n,fam,name,idea,mix,pal,type,vars,cls,sw});
+/* ---------- list ---------- */
+const V=(k,fam,orig,name,idea,change,type,vars,cls,sw)=>({k,fam,orig,name,idea,change,type,vars,cls,sw});
+const BV='--fh:"Yatra One";--fb:"Lora"';
 const D=[
-V(1,'a','Bandhani × jobbing press','Bandhani red field and dot lattice, but the panel is printer’s cream with a black double-rule frame, diamond-and-square corner blocks and a fat-face red name.','Bandhani colour + press layout','',
- 'Abril Fatface + Old Standard TT','--paper:#B01E23;--ink2:#1B1B1B;--accent:#B01E23;--soft:#444;--fh:"Abril Fatface";--fb:"Old Standard TT";--fs:2.45;--nm:10.2;--px:14.5%;--pt:16.5%;--pb:17%','ink rules caps',[R,PRT,BLK,YEL]),
-V(2,'a','Indigo bandhani','Same dot-lattice, recoloured from the chhapai palette: indigo field, cream and madder dots, mustard centres, madder roundels. Cotton panel, indigo italic type.','Bandhani form + chhapai colour','',
- 'Playfair Display italic + Crimson Pro','--paper:#1F3557;--ink2:#1F3557;--accent:#A63A2B;--soft:#41567A;--fh:"Playfair Display";--fb:"Crimson Pro";--fs:2.75;--nm:9.6;--px:15%;--pt:15%;--pb:16%','ital hl',[IND,COT,MAD,'#E0A93A']),
-V(3,'a','Bandhani rail','Quietest bandhani: cream card with a single dotted red rail around the edge and nothing else, so the text leads. Yatra One for names, Old Standard for the rest.','Bandhani border + “text first”','',
- 'Yatra One + Old Standard TT','--paper:#F6EBD0;--ink2:#2A1410;--accent:#B01E23;--soft:#5b4036;--fh:"Yatra One";--fb:"Old Standard TT";--fs:2.65;--nm:9.4;--px:15%;--pt:15%;--pb:14%','hl',[PRT,R,CREAM,YEL]),
-V(4,'a','Bandhani, kalash & diya','Red bandhani with the roundel motifs swapped: a kalash cream-and-yellow at the top, a diya at the foot, yellow flowers at the corners.','Bandhani + new motifs','',
- 'Yatra One + Lora','--paper:#B01E23;--ink2:#5A1418;--accent:#B01E23;--soft:#6B3A30;--fh:"Yatra One";--fb:"Lora";--fs:2.45;--nm:9;--px:15%;--pt:15%;--pb:16%','hl',[R,CREAM,YEL,GRN]),
-V(5,'a','Marigold bandhani','A marigold-yellow field with maroon and green dots; a marigold in each roundel and corner. Haldi-day energy; maroon type on cream.','Bandhani form + marigold motif','',
- 'Yeseva One + Lora','--paper:#E8B232;--ink2:#4A0F14;--accent:#7B1B22;--soft:#5E2A1C;--fh:"Yeseva One";--fb:"Lora";--fs:2.45;--nm:8.8;--px:15%;--pt:15%;--pb:16%','hl',['#E8B232',MAR,'#F08A24',GRN]),
-V(6,'a','Bandhani with mor-pankh','Deep green field with cream, pink and gold dots; peacock-feather roundels. A cooler, lake-city take.','Bandhani form + feather motif','',
- 'Yatra One + Lora','--paper:#153D31;--ink2:#1F3A30;--accent:#1F4A3A;--soft:#4F6B5C;--fh:"Yatra One";--fb:"Lora";--fs:2.45;--nm:9;--px:15%;--pt:15%;--pb:16%','hl',['#153D31',CREAM,'#E58AA6','#E6B965']),
-V(7,'a','Bandhani pallu','A saree-pallu sash down the left in dot-lattice, a black double rule, then left-aligned text on cream. The one layout that isn’t centred.','Bandhani sash + asymmetric layout','',
- 'Yatra One + Old Standard TT','--paper:#F6EBD0;--ink2:#2A1410;--accent:#B01E23;--soft:#5b4036;--fh:"Yatra One";--fb:"Old Standard TT";--fs:2.15;--nm:8.4;--pl:37%;--pr:10.5%;--pt:10%;--pb:9%','L hl',[R,PRT,CREAM,GRN]),
-V(8,'b','Chhapai with bandhani corners','Cotton card, indigo frame and paisley bands, but each corner is a madder square of bandhani dots. Chhapai calm with a bandhani accent.','Chhapai layout + bandhani corners','',
- 'Playfair Display italic + Crimson Pro','--paper:#EFE3C8;--ink2:#1F3557;--accent:#A63A2B;--soft:#41567A;--fh:"Playfair Display";--fb:"Crimson Pro";--fs:2.7;--nm:9.6;--px:14%;--pt:17.5%;--pb:17%','ink ital hl',[COT,IND,MAD,'#E0A93A']),
-V(9,'b','Chintz buti bands','The whole card is faintly strewn with block-printed buti (like a chintz), with full-strength bands top and bottom between indigo rules.','Chhapai all-over print','',
- 'Playfair Display + Crimson Pro','--paper:#EFE3C8;--ink2:#1F3557;--accent:#A63A2B;--soft:#41567A;--fh:"Playfair Display";--fb:"Crimson Pro";--fs:2.8;--nm:10;--px:13%;--pt:17%;--pb:17%','ink ital hl',[COT,MAD,IND]),
-V(10,'b','Madder-ground chhapai','Reverses the print: a madder-red ground with cream and mustard buti, and a cotton panel holding the text in indigo.','Chhapai reversed','',
- 'Playfair Display italic + Crimson Pro','--paper:#A63A2B;--ink2:#1F3557;--accent:#A63A2B;--soft:#41567A;--fh:"Playfair Display";--fb:"Crimson Pro";--fs:2.65;--nm:9.4;--px:14.5%;--pt:16.5%;--pb:16%','ink ital hl',[MAD,COT,IND,'#E0A93A']),
-V(11,'b','Chhapai × jobbing press','The printer’s layout (double-rule names, caps labels, diamond border) printed in chhapai’s indigo and madder on cotton.','Chhapai colour + press layout','',
- 'Abril Fatface + Old Standard TT','--paper:#EFE3C8;--ink2:#1F3557;--accent:#1F3557;--soft:#41567A;--fh:"Abril Fatface";--fb:"Old Standard TT";--fs:2.55;--nm:10.2;--px:12%;--pt:13.5%;--pb:12.5%','ink rules caps',[COT,IND,MAD]),
-V(12,'b','Mango-leaf toran','Three swags of mango leaves (a door toran) hang across the top, strung with marigolds, over a quiet cotton card with indigo/madder rules.','Chhapai + toran motif','',
- 'Playfair Display italic + Crimson Pro','--paper:#EFE3C8;--ink2:#1F3557;--accent:#A63A2B;--soft:#41567A;--fh:"Playfair Display";--fb:"Crimson Pro";--fs:2.65;--nm:9.6;--px:14%;--pt:20%;--pb:14%','ink ital hl',[COT,IND,GRN,MAD]),
-V(13,'b','Tree-of-life header','A solid indigo block across the top carries a cream tree of life with mustard flowers; the text sits below on cotton, madder rule between.','Chhapai tree of life','',
- 'Playfair Display + Crimson Pro','--paper:#EFE3C8;--ink2:#1F3557;--accent:#A63A2B;--soft:#41567A;--fh:"Playfair Display";--fb:"Crimson Pro";--fs:2.45;--nm:9;--px:13%;--pt:30.5%;--pb:15%','ink ital hl',[COT,IND,MAD,'#E0A93A']),
-V(14,'c','Jobbing press with dot frame','The red-and-black handbill, but the diamond border is replaced by a bandhani-style row of cream dots on a thick red band.','Press layout + bandhani border','',
- 'Abril Fatface + Old Standard TT','--paper:#F4EAD2;--ink2:#1B1B1B;--accent:#C0392B;--soft:#444;--fh:"Abril Fatface";--fb:"Old Standard TT";--fs:2.55;--nm:10.2;--px:14%;--pt:17%;--pb:16%','ink rules caps',[PRT,'#C0392B',BLK,CREAM]),
-V(15,'c','Black ink, one red mark','The most restrained: black type, hairline frame, double rules, and a single red swastik as the only colour. Information first.','Press layout, stripped back','',
- 'Abril Fatface + Old Standard TT','--paper:#F7F2E4;--ink2:#1B1B1B;--accent:#1B1B1B;--soft:#4a4a4a;--fh:"Abril Fatface";--fb:"Old Standard TT";--fs:2.65;--nm:10.4;--px:13%;--pt:19%;--pb:19%','ink rules caps',['#F7F2E4',BLK,'#C0392B']),
-V(16,'c','Peeli chitthi','Haldi-yellow paper with maroon and near-black ink, diamond border and a kalash at the top — the “yellow letter” of old invitations.','Press layout + kalash + yellow','',
- 'Abril Fatface + Old Standard TT','--paper:#F2D675;--ink2:#2A0A0E;--accent:#6F1620;--soft:#4a2a24;--fh:"Abril Fatface";--fb:"Old Standard TT";--fs:2.5;--nm:10;--px:12.5%;--pt:17.5%;--pb:17%','ink rules caps',['#F2D675',MAR,'#3A0A10']),
-V(17,'c','Diya row','Rows of tiny red-and-yellow diyas run along the top and bottom between thick-thin rules; red frame, black type, Yatra One names.','Press rules + diya motif','',
- 'Yatra One + Old Standard TT','--paper:#F4EAD2;--ink2:#1B1B1B;--accent:#B01E23;--soft:#444;--fh:"Yatra One";--fb:"Old Standard TT";--fs:2.6;--nm:9.4;--px:12%;--pt:16.5%;--pb:16.5%','ink caps hl',[PRT,R,YEL,BLK]),
-V(18,'c','Mor-pankh border','A fringe of peacock feathers in indigo, green and madder top and bottom; indigo double rules; Playfair italic names.','Press rules + feather motif','',
- 'Playfair Display italic + Old Standard TT','--paper:#F4EAD2;--ink2:#1F3557;--accent:#A63A2B;--soft:#41567A;--fh:"Playfair Display";--fb:"Old Standard TT";--fs:2.6;--nm:9.6;--px:12%;--pt:17.5%;--pb:17.5%','ink ital hl',[PRT,IND,GRN,MAD]),
-V(19,'d','Triple mix','Everything at once: a red bandhani-dot frame, an indigo-and-madder paisley row between black rules, double-ruled fat-face names. The busiest.','Bandhani + chhapai + press','',
- 'Abril Fatface + Old Standard TT','--paper:#F4EAD2;--ink2:#1B1B1B;--accent:#B01E23;--soft:#444;--fh:"Abril Fatface";--fb:"Old Standard TT";--fs:2.5;--nm:10;--px:14%;--pt:15.5%;--pb:15.5%','ink rules caps',[PRT,R,IND,MAD]),
-V(20,'d','Surya on indigo','Dark indigo night: a cream-and-mustard sun mandala rises above the host line, a madder dot-lattice band at the foot, cream type. New motif, three-way palette.','Chhapai colour + bandhani dots + surya','',
- 'Yatra One + Lora','--paper:#1F3557;--ink2:#F1E6C8;--accent:#E0A93A;--soft:#C9BE9B;--fh:"Yatra One";--fb:"Lora";--fs:2.35;--nm:8.6;--px:14%;--pt:30%;--pb:15%','spaced',[IND,'#E0A93A',MAD,CREAM])
-];
-const FAM={a:['Bandhani-led','Dot-lattice, roundels and cream panels, recoloured and recombined'],b:['Chhapai-led','Cotton ground, madder and indigo, block-printed buti, plus toran and tree of life'],c:['Jobbing-press-led','Rules, diamond ornaments and fat-face names, with borrowed colours and motifs'],d:['Blends','All three at once']};
+V('b0','b',1,'Bandhani dot-lattice','Red field of cream, yellow and green dots; a cream panel carries all the text; swastik roundels top and bottom.','—','Yatra One + Lora',`--paper:#B01E23;--ink2:#5A1418;--accent:#B01E23;--soft:#6B3A30;${BV};--fs:2.5;--nm:9.2;--px:15%;--pt:15%;--pb:16%`,'hl',[R,CREAM,YEL,GRN]),
+V('b1','b',0,'Bands','The lattice shrinks to a band at the top and one at the foot. Text sits on open cream — the quietest bandhani.','Removes the side frame and panel',  'Yatra One + Lora',`--paper:${CARD};--ink2:#2A1410;--accent:#B01E23;--soft:#5b4036;${BV};--fs:2.55;--nm:9.4;--px:13%;--pt:16.5%;--pb:16.5%`,'hl',[CARD,R,CREAM,YEL]),
+V('b2','b',0,'Rail','Only a dotted red rail round the edge of a cream card, with a small swastik top and bottom.','Lattice becomes a border only',  'Yatra One + Lora',`--paper:${CARD};--ink2:#2A1410;--accent:#B01E23;--soft:#5b4036;${BV};--fs:2.6;--nm:9.4;--px:15%;--pt:17%;--pb:17%`,'hl',[CARD,R,CREAM,YEL]),
+V('b3','b',0,'Pallu','A bandhani sash down the left edge like a saree pallu, then left-aligned text on cream.','Asymmetric layout',  'Yatra One + Lora',`--paper:${CARD};--ink2:#2A1410;--accent:#B01E23;--soft:#5b4036;${BV};--fs:2.5;--nm:9;--pl:30%;--pr:8%;--pt:10%;--pb:9%`,'L hl',[R,CARD,CREAM,GRN]),
+V('b4','b',0,'Inverse','Colours swapped: cream ground with red dots, and the panel itself is red with cream text.','Panel and field trade colours',  'Yatra One + Lora',`--paper:${CARD};--ink2:#F8ECD0;--accent:#F2CF6B;--soft:#EBD7B0;${BV};--fs:2.5;--nm:9.2;--px:15%;--pt:15%;--pb:16%`,'hl',[CARD,R,'#F2CF6B',GRN]),
 
-const mk=(d,t)=>`<div class="card ${d.cls}" style='${d.vars}'><svg class="deco" viewBox="0 0 420 630" preserveAspectRatio="xMidYMid slice">${deco[d.n]()}</svg><div class="grain"></div><div class="t ${t==='c'?'cv':'dy'}">${t==='c'?cover:day}</div></div>`;
-const saved=new Set(JSON.parse(localStorage.getItem('sd2-pick')||'[]'));
+V('c0','c',1,'Farrukhabad chhapai','Cotton ground, madder and indigo, a band of paisleys top and bottom, small buti flowers.','—','Playfair Display italic + Crimson Pro',`--paper:#EFE3C8;--ink2:#1F3557;--accent:#A63A2B;--soft:#41567A;--fh:"Playfair Display";--fb:"Crimson Pro";--fs:2.8;--nm:10;--px:13%;--pt:22%;--pb:15%`,'ink ital hl',[COT,IND,MAD]),
+V('c1','c',0,'Hairline','The original with the corner flowers and sprig removed: an indigo frame and a single paisley row each end.','Less ornament','Playfair Display italic + Crimson Pro',`--paper:#EFE3C8;--ink2:#1F3557;--accent:#A63A2B;--soft:#41567A;--fh:"Playfair Display";--fb:"Crimson Pro";--fs:2.85;--nm:10.2;--px:13%;--pt:18%;--pb:18%`,'ink ital hl',[COT,IND,MAD]),
+V('c2','c',0,'Indigo ground','Dark indigo card, cream type, turmeric names; the same frame and paisley row in cream and turmeric.','Ground colour: indigo','Playfair Display italic + Crimson Pro',`--paper:#1F3557;--ink2:#F2E8D0;--accent:${TUR};--soft:#C9D0DE;--fh:"Playfair Display";--fb:"Crimson Pro";--fs:2.85;--nm:10.2;--px:13%;--pt:18%;--pb:18%`,'ink ital hl',[IND,COT,TUR]),
+V('c3','c',0,'Madder ground','Madder-red card with everything printed in cream, like the reverse of a printed cotton.','Ground colour: madder','Playfair Display italic + Crimson Pro',`--paper:#A63A2B;--ink2:#FFF4DC;--accent:#FFF4DC;--soft:#FBE9D6;--fh:"Playfair Display";--fb:"Crimson Pro";--fs:2.85;--nm:10.2;--px:13%;--pt:18%;--pb:18%`,'ink ital',[MAD,'#FFF4DC','#FBE9D6']),
+V('c4','c',0,'Selvedge','A printed indigo stripe with paisleys runs down the left, like the edge of a cloth; text is left-aligned.','Asymmetric layout','Playfair Display italic + Crimson Pro',`--paper:#EFE3C8;--ink2:#1F3557;--accent:#A63A2B;--soft:#41567A;--fh:"Playfair Display";--fb:"Crimson Pro";--fs:2.75;--nm:9.8;--pl:19.5%;--pr:8%;--pt:9.5%;--pb:9%`,'ink ital hl L',[COT,IND,MAD,TUR]),
+
+V('p0','p',1,'Printer’s ornament','Red and black two-colour handbill: thick-thin rules, diamond border, fat-face names between double rules.','—','Abril Fatface + Old Standard TT',`--paper:#F4EAD2;--ink2:#1B1B1B;--accent:#C0392B;--soft:#3b3b3b;--fh:"Abril Fatface";--fb:"Old Standard TT";--fs:2.65;--nm:11;--px:12%;--pt:12.5%;--pb:12%`,'ink rules caps',[PRT,'#C0392B',BLK]),
+V('p1','p',0,'One red mark','Black ink only, a hairline frame, double rules, and a single red swastik. Information first.','Removes the diamond border','Abril Fatface + Old Standard TT',`--paper:#F7F2E4;--ink2:#1B1B1B;--accent:#1B1B1B;--soft:#3b3b3b;--fh:"Abril Fatface";--fb:"Old Standard TT";--fs:2.65;--nm:10.4;--px:13%;--pt:19%;--pb:19%`,'ink rules caps',['#F7F2E4',BLK,'#C0392B']),
+V('p2','p',0,'Red band','Same rules and swastik, framed by one plain red band instead of diamonds.','Diamonds become a red band','Abril Fatface + Old Standard TT',`--paper:#F4EAD2;--ink2:#1B1B1B;--accent:#C0392B;--soft:#3b3b3b;--fh:"Abril Fatface";--fb:"Old Standard TT";--fs:2.6;--nm:10.4;--px:13%;--pt:17%;--pb:16.5%`,'ink rules caps',[PRT,'#C0392B',BLK]),
+V('p3','p',0,'Peeli chitthi','The same card on haldi-yellow paper in maroon and near-black ink — the “yellow letter” of old invitations.','Paper and ink colour','Abril Fatface + Old Standard TT',`--paper:#F2D675;--ink2:#2A0A0E;--accent:#6F1620;--soft:#4a2a24;--fh:"Abril Fatface";--fb:"Old Standard TT";--fs:2.65;--nm:11;--px:12%;--pt:12.5%;--pb:12%`,'ink rules caps',['#F2D675',MAR,'#3A0A10']),
+V('p4','p',0,'Handbill','No frame: a red bar at each end, a small swastik, thick-thin rules, and left-aligned text.','Asymmetric layout','Abril Fatface + Old Standard TT',`--paper:#F4EAD2;--ink2:#1B1B1B;--accent:#C0392B;--soft:#3b3b3b;--fh:"Abril Fatface";--fb:"Old Standard TT";--fs:2.5;--nm:10;--pl:9%;--pr:9%;--pt:19%;--pb:14.5%`,'ink rules caps L',[PRT,'#C0392B',BLK])
+];
+const FAM={b:['Bandhani dot-lattice','Palette: red, cream, yellow, green · Yatra One + Lora · swastik roundels and dots only'],c:['Farrukhabad chhapai','Palette: cotton, indigo, madder, turmeric · Playfair italic + Crimson Pro · paisley row and buti only'],p:['Printer’s ornament','Palette: cream, red, black (and haldi yellow) · Abril Fatface + Old Standard TT · rules, diamonds, swastik only']};
+
+const mk=(d,t)=>`<div class="card ${d.cls}" style='${d.vars}'><svg class="deco" viewBox="0 0 420 630" preserveAspectRatio="xMidYMid slice">${deco[d.k]()}</svg><div class="grain"></div><div class="t ${t==='c'?'cv':'dy'}">${t==='c'?cover:day}</div></div>`;
+const saved=new Set(JSON.parse(localStorage.getItem('sd2b-pick')||'[]'));
 const main=document.getElementById('main'),nav=document.getElementById('nav');
 let navHtml='',lastFam='';
-D.forEach(d=>{
-  const pal=d.pal&&d.pal.length?d.pal:d.palx;
-  navHtml+=`<a href="#v${d.n}" data-n="${d.n}">${d.n}</a>`;
+D.forEach((d,i)=>{const n=i+1;d.n=n;
+  navHtml+=`<a href="#v${n}" data-n="${n}" class="${d.orig?'o':''}" title="${d.name}">${n}</a>`;
   if(d.fam!==lastFam){lastFam=d.fam;main.insertAdjacentHTML('beforeend',`<div class="fam"><h2>${FAM[d.fam][0]}</h2><p>${FAM[d.fam][1]}</p></div>`)}
-  main.insertAdjacentHTML('beforeend',`<section class="style" id="v${d.n}">
-   <div class="info"><div class="no">Iteration 2 · ${String(d.n).padStart(2,'0')}</div><h3>${d.name}</h3><p>${d.idea}</p>
-    <div class="sw">${(d.sw||[]).map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div>
-    <p class="meta"><b>Mix:</b> ${d.mix}</p><p class="meta"><b>Type:</b> ${d.type}</p>
-    <button class="pick" data-n="${d.n}">☆ Shortlist</button></div>
+  main.insertAdjacentHTML('beforeend',`<section class="style" id="v${n}">
+   <div class="info"><div class="no">${String(n).padStart(2,'0')}${d.orig?'<span class="tag">ORIGINAL SHORTLIST</span>':''}</div><h3>${d.name}</h3><p>${d.idea}</p>
+    <div class="sw">${d.sw.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div>
+    ${d.orig?'':`<p class="meta"><b>Change:</b> ${d.change}</p>`}<p class="meta"><b>Type:</b> ${d.type}</p>
+    <button class="pick" data-n="${n}">☆ Shortlist</button></div>
    <div class="pair"><figure>${mk(d,'c')}<figcaption>Page 1 · Cover</figcaption></figure><figure>${mk(d,'d')}<figcaption>Page 3 · Haldi &amp; Sangeet</figcaption></figure></div>
   </section>`);
 });
@@ -365,7 +285,7 @@ function paint(){
   document.querySelectorAll('.pick').forEach(b=>{const on=saved.has(+b.dataset.n);b.classList.toggle('on',on);b.textContent=on?'★ Shortlisted':'☆ Shortlist'});
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',saved.has(+a.dataset.n)));
   document.getElementById('cnt').textContent=saved.size?`Shortlist: ${[...saved].sort((a,b)=>a-b).join(', ')}`:'Nothing shortlisted yet';
-  localStorage.setItem('sd2-pick',JSON.stringify([...saved]));
+  localStorage.setItem('sd2b-pick',JSON.stringify([...saved]));
 }
 document.addEventListener('click',e=>{
   const b=e.target.closest('.pick');
