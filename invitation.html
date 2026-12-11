@@ -245,8 +245,8 @@ const HQDEFS=`<defs>${weave}<pattern id="wvc" width="2.6" height="2.6" patternUn
 const SWK_D='M50 50V18Q50 12 56 12H84M50 50H82Q88 50 88 56V84M50 50V82Q50 88 44 88H16M50 50H18Q12 50 12 44V16';
 const SWK_DOTS=[[30,30],[70,30],[70,70],[30,70]];
 const embSwk=`<g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${SWK_D}" stroke="#6E0C12" stroke-width="13.4"/><path d="${SWK_D}" stroke="url(#sat)" stroke-width="10.6"/><path d="${SWK_D}" stroke="#fff" stroke-opacity=".2" stroke-width="2.6" transform="translate(-1.6 -1.8)"/></g>${SWK_DOTS.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7.6" fill="#6E0C12"/><circle cx="${x}" cy="${y}" r="6.4" fill="url(#satD)"/><circle cx="${x-1.8}" cy="${y-2}" r="2.2" fill="#fff" opacity=".2"/>`).join('')}`;
-const PATCH=(()=>{const r=mulberry(99);let m='';for(let i=0;i<120;i++){const a=i/120*Math.PI*2+(r()-.5)*.02,r1=28+r()*1.2,r2=34+r()*1.6;m+=`<path d="M${(Math.cos(a)*r1).toFixed(2)} ${(Math.sin(a)*r1).toFixed(2)}L${(Math.cos(a)*r2).toFixed(2)} ${(Math.sin(a)*r2).toFixed(2)}" stroke="${i%2?'#9E161C':'#6A0B10'}" stroke-width="1.7" stroke-linecap="round"/>`}
-  return `<g filter="url(#patchSh)"><circle r="35.5" fill="#6A0B10"/>${m}<circle r="28.6" fill="#F3E4BF"/><circle r="28.6" fill="url(#wvc)" opacity=".45"/><circle r="28.6" fill="none" stroke="#B8872A" stroke-width=".8"/></g><circle r="39.5" fill="none" stroke="#F3E4BF" stroke-width="1.1" stroke-dasharray="3.4 2.6" opacity=".9" filter="url(#thread)"/><g filter="url(#thread)" transform="scale(.5) translate(-50 -50)">${embSwk}</g>`})();
+const PATCH=(()=>{const r=mulberry(99);let m='';for(let i=0;i<120;i++){const a=i/120*Math.PI*2+(r()-.5)*.02,r1=25.6+r()*.6,r2=28.6+r()*1;m+=`<path d="M${(Math.cos(a)*r1).toFixed(2)} ${(Math.sin(a)*r1).toFixed(2)}L${(Math.cos(a)*r2).toFixed(2)} ${(Math.sin(a)*r2).toFixed(2)}" stroke="${i%2?'#9E161C':'#6A0B10'}" stroke-width="1.5" stroke-linecap="round"/>`}
+  return `<g filter="url(#patchSh)"><circle r="29.6" fill="#7A0F14"/>${m}<circle r="25.4" fill="#F3E4BF"/><circle r="25.4" fill="url(#wvc)" opacity=".45"/><circle r="25.4" fill="none" stroke="#B8872A" stroke-width=".7"/></g><circle r="33.2" fill="none" stroke="#F3E4BF" stroke-width="1" stroke-dasharray="3 2.4" opacity=".9" filter="url(#thread)"/><g filter="url(#thread)" transform="scale(.36) translate(-50 -50)">${embSwk}</g>`})();
 const patch=(cx,cy)=>`<g transform="translate(${cx} ${cy})">${PATCH}</g>`;
 const HQ={};
 function deco(edge){
@@ -255,9 +255,9 @@ function deco(edge){
   if(edge==='a'||edge==='b'){
     const W=edge==='a'?100:88,cx=W/2;
     g+=`<rect width="420" height="630" fill="url(#wvc)" opacity=".8"/>`+redCloth(0,0,W,630);
-    const discs=[[cx,56,40],[cx,574,40]];
+    const discs=[[cx,56,36]];
     tileDots(K,0,0,W,630,(x,y)=>x>W-4||inDisc(discs,x,y));
-    [56,574].forEach(y=>{post+=patch(cx,y)});
+    post+=patch(cx,56);
     g+=K.render()+`<rect x="${W-9}" y="0" width="9" height="630" fill="url(#shade)"/>`+post;
     if(edge==='a'){g+=thread(100,3,R)+thread(107,1,R)}
     else{g+=thread(88,3.5,R)+indigoCloth(96,0,18,630)+thread(100,.9,CREAM,.9)+thread(109.2,.9,CREAM,.9)+thread(118,1,R)}
@@ -268,19 +268,19 @@ function deco(edge){
     g+=`</g>`+thread(58,2.4,MAD)+thread(64,1,IND);
   }else if(edge==='o'){
     g+=redCloth(0,0,420,630);
-    const discs=[[210,42,40],[210,588,40],[60,42,24],[360,42,24],[60,588,24],[360,588,24]];
+    const discs=[[210,42,36],[60,42,24],[360,42,24],[60,588,24],[360,588,24]];
     tileDots(K,0,0,420,630,(x,y)=>(x>22&&x<398&&y>76&&y<554)||inDisc(discs,x,y));
-    [42,588].forEach(y=>{post+=patch(210,y)});
+    post+=patch(210,42);
     [[60,42],[360,42],[60,588],[360,588]].forEach(([x,y])=>{ringDots(K,x,y,18,12,['cream'],1.9);post+=`<g filter="url(#knotP)">${U('f5',x-12,y-12,24,24,`color:${YEL};--c2:${R}`)}</g>`});
     g+=K.render()+clothPanel(28,84,364,462,10)+post;
   }else{ /* 'h' hand-tied, detailed */
     g+=redCloth(0,0,420,630);
-    const discs=[[210,48,40],[210,582,40],[46,46,27],[374,46,27],[46,584,27],[374,584,27]];
+    const discs=[[210,48,36],[46,46,27],[374,46,27],[46,584,27],[374,584,27]];
     const blocked=(x,y)=>x<20||x>400||y<20||y>610||(x>=32&&x<=388&&y>=92&&y<=538)||((x<36||x>384)&&y>84&&y<546)||(y>26&&y<72&&((x>84&&x<152)||(x>268&&x<336)))||(y>558&&y<604&&((x>84&&x<152)||(x>268&&x<336)))||inDisc(discs,x,y);
     tileDots(K,0,0,420,630,blocked);
     /* the border is dots too: a ring of cream, yellow and green */
     sample('M9 9H411V621H9Z',9.2).forEach(([x,y],i)=>K.dot(x,y,i%4===1?2.5:2,['cream','cream','yel','cream','cream','grn'][i%6]==='yel'?'yel':(i%6===5?'grn':'cream')));
-    [48,582].forEach(y=>{post+=patch(210,y)});
+    post+=patch(210,48);
     stack(K,118,48,false);stack(K,302,48,false);stack(K,118,582,true);stack(K,302,582,true);
     [[46,46],[374,46],[46,584],[374,584]].forEach(([x,y])=>rosette(K,x,y,1));
     [24,396].forEach((x,k)=>{for(let i=0;i<7;i++){const y=118+i*60;if(i%2===0)paisley(K,x,y+8,.58,k?-8:8);else rosette(K,x,y+8,.52)}});
