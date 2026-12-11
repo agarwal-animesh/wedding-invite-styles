@@ -108,6 +108,7 @@ body{margin:0;background:var(--stage);color:var(--ink);font:15px/1.5 system-ui,"
     </filter>
     <filter id="knot" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".25"/></filter>
     <filter id="knotP" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="1" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".9" result="d"/><feGaussianBlur in="d" stdDeviation=".2"/></filter>
+    <filter id="fadeb" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" result="d"/><feGaussianBlur in="d" stdDeviation="4.5"/></filter>
     <filter id="knotb" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="d"/><feGaussianBlur in="d" stdDeviation="1.3"/></filter>
     <filter id="mottle" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02 .028" numOctaves="4" seed="21"/><feColorMatrix values="0 0 0 0 .22  0 0 0 0 0  0 0 0 0 0  1.7 0 0 0 -.62"/></filter>
     <filter id="mottle2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="3" seed="8"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .42  0 0 0 0 .36  0 1.6 0 0 -.7"/></filter>
@@ -253,6 +254,7 @@ function emb(cx,cy,s,o){
   const shape=(f,ex)=>`<path d="${hooks}" fill="${f}" stroke="${f}" stroke-width="${ex}" stroke-linejoin="round"/><path d="${bars}" fill="none" stroke="${f}" stroke-width="${w+ex}" stroke-linecap="round"/><g fill="${f}">${caps.replace(/r="([\d.]+)"/g,(m,r)=>`r="${(+r+ex/2).toFixed(2)}"`)}</g>`;
   return `<g transform="translate(${cx-s/2} ${cy-s/2}) scale(${s/100})" filter="url(#thread)">${shape(under,2.6)}${shape(fill,0)}<path d="${bars}" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.4" stroke-linecap="round" transform="translate(-1.5 -1.7)"/>${dots.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7.8" fill="${under}"/><circle cx="${x}" cy="${y}" r="6.5" fill="${fillD}"/>`).join('')}</g>`;
 }
+const fade=(cx,cy,r)=>`<g fill="#D44A48" opacity=".6" filter="url(#fadeb)"><path d="${dmd(cx,cy,r)}"/></g>`;
 const dmd=(cx,cy,r)=>`M${cx} ${cy-r}L${cx+r} ${cy}L${cx} ${cy+r}L${cx-r} ${cy}Z`;
 const diaMotif=(K,cx,cy,ro,ri)=>{sample(dmd(cx,cy,ro),7).forEach(([x,y])=>K.dot(x,y,2.1,'cream'));sample(dmd(cx,cy,ri),7).forEach(([x,y])=>K.dot(x,y,2,'yel'))};
 /* ---- motif engine: tied dots along outlines / fills ---- */
@@ -409,7 +411,7 @@ function deco(edge,pg=0){
       tileDots(K,0,0,W,630,(x,y)=>x>W-4||Math.abs(x-cx)+Math.abs(y-56)<52);
       diaMotif(K,cx,56,38,30);post+=emb(cx,56,30,{tw:10.4,cream:true});
     }
-    g+=K.render()+`<rect x="${W-9}" y="0" width="9" height="630" fill="url(#shade)"/>`+post;
+    g+=fade(cx,56,50)+K.render()+`<rect x="${W-9}" y="0" width="9" height="630" fill="url(#shade)"/>`+post;
     if(edge==='a'){g+=thread(100,3,R)+thread(107,1,R)}
     else{g+=thread(88,3.5,R)+indigoCloth(96,0,18,630)+thread(100,.9,CREAM,.9)+thread(109.2,.9,CREAM,.9)+thread(118,1,R)}
   }else if(edge==='c'){
@@ -439,7 +441,7 @@ function deco(edge,pg=0){
     stack(K,118,48,false);stack(K,302,48,false);stack(K,118,582,true);stack(K,302,582,true);
     [[46,46],[374,46],[46,584],[374,584]].forEach(([x,y])=>rosette(K,x,y,1));
     [24,396].forEach((x,k)=>{for(let i=0;i<7;i++){const y=118+i*60;if(i%2===0)paisley(K,x,y+8,.58,k?-8:8);else rosette(K,x,y+8,.52)}});
-    g+=K.render()+pre+clothPanel(34,102,352,426,9)+post;
+    g+=fade(210,63,63)+K.render()+pre+clothPanel(34,102,352,426,9)+post;
   }
   return HQ[KEY]=g;
 }
