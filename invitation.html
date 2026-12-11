@@ -109,6 +109,8 @@ body{margin:0;background:var(--stage);color:var(--ink);font:15px/1.5 system-ui,"
     <filter id="knotb" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="d"/><feGaussianBlur in="d" stdDeviation="1.3"/></filter>
     <filter id="mottle" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02 .028" numOctaves="4" seed="21"/><feColorMatrix values="0 0 0 0 .22  0 0 0 0 0  0 0 0 0 0  1.7 0 0 0 -.62"/></filter>
     <filter id="mottle2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="3" seed="8"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .42  0 0 0 0 .36  0 1.6 0 0 -.7"/></filter>
+    <filter id="mottleI" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".03 .02" numOctaves="4" seed="31"/><feColorMatrix values="0 0 0 0 .01  0 0 0 0 .02  0 0 0 0 .1  1.7 0 0 0 -.6"/></filter>
+    <filter id="mottleI2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".05 .03" numOctaves="3" seed="12"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .5  0 0 0 0 .78  0 1.6 0 0 -.75"/></filter>
     <filter id="lift" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="1.6" stdDeviation="2.2" flood-color="#2a0505" flood-opacity=".45"/></filter>
     <symbol id="swk" viewBox="0 0 100 100"><path d="M50 12V88M12 50H88M50 12H80M88 50V80M50 88H20M12 50V20" fill="none" stroke="currentColor" stroke-width="10"/></symbol>
     <symbol id="f5" viewBox="-20 -20 40 40"><g fill="currentColor"><ellipse cx="0" cy="-10" rx="5.4" ry="9.5"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(72)"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(144)"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(216)"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(288)"/></g><circle r="4.2" fill="var(--c2,#fff)"/></symbol>
@@ -197,89 +199,83 @@ const roundel=(x,y)=>`<circle cx="${x}" cy="${y}" r="35" fill="${PAPER}"/><circl
 const sash=(W)=>`<g filter="url(#ink)"><rect width="${W}" height="630" fill="${R}"/><rect width="${W}" height="630" fill="url(#bd)"/><rect width="${W}" height="630" fill="url(#wv)"/></g>`;
 
 
-/* ---------- hand-tied bandhani (detailed) ---------- */
+/* ---------- high-quality renderings ---------- */
 const NS='http://www.w3.org/2000/svg';
 const _pp=document.createElementNS(NS,'path');document.querySelector('svg defs').appendChild(_pp);
 const sample=(d,step)=>{_pp.setAttribute('d',d);const L=_pp.getTotalLength(),n=Math.max(2,Math.round(L/step)),a=[];for(let i=0;i<n;i++){const q=_pp.getPointAtLength(L*i/n);a.push([q.x,q.y])}return a};
 const mulberry=(a)=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-let handCache=null;
-function handDeco(){
-  if(handCache)return handCache;
-  const rnd=mulberry(7);
-  const B={halo:'',cream:'',yel:'',grn:'',knot:'',pan:''};
-  const f=v=>v.toFixed(1);
+const f1=v=>v.toFixed(1);
+function kit(seed){
+  const rnd=mulberry(seed);const B={halo:'',cream:'',yel:'',grn:'',knot:''};
   const dot=(x,y,r,k)=>{x+=(rnd()-.5)*.9;y+=(rnd()-.5)*.9;const rr=r*(.9+rnd()*.22);
-    B.halo+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(rr+2.3)}"/>`;
-    B[k]+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(rr)}"/>`;
-    if(k==='cream')B.knot+=`<circle cx="${f(x+.3)}" cy="${f(y+.25)}" r="${(rr*.33).toFixed(2)}"/>`};
-  const keep=[]; /* discs where the lattice is cleared */
-  [[210,48,40],[210,582,40],[46,46,27],[374,46,27],[46,584,27],[374,584,27]].forEach(c=>keep.push(c));
-  const blocked=(x,y)=>{
-    if(x>=32&&x<=388&&y>=92&&y<=538)return true;               /* panel + margin */
-    if(x<34||x>386){if(y>84&&y<546)return true}                  /* side motif columns */
-    if(y>26&&y<72&&((x>84&&x<152)||(x>268&&x<336)))return true;  /* top stacks */
-    if(y>558&&y<604&&((x>84&&x<152)||(x>268&&x<336)))return true;/* bottom stacks */
-    return keep.some(([cx,cy,r])=>(x-cx)**2+(y-cy)**2<r*r)};
-  /* lattice, tied dot by dot */
-  for(let ty=-1;ty<16;ty++)for(let tx=-1;tx<11;tx++){const ox=tx*42,oy=ty*42;
-    [[21,3],[12,12],[30,12],[3,21],[39,21],[12,30],[30,30],[21,39]].forEach(([a,b])=>{const x=ox+a,y=oy+b;if(x>-4&&x<424&&y>-4&&y<634&&!blocked(x,y))dot(x,y,2.6,'cream')});
-    [[21,12],[12,21],[30,21],[21,30]].forEach(([a,b])=>{const x=ox+a,y=oy+b;if(x>-4&&x<424&&y>-4&&y<634&&!blocked(x,y))dot(x,y,2,'grn')});
-    {const x=ox+21,y=oy+21;if(x>-4&&x<424&&y>-4&&y<634&&!blocked(x,y))dot(x,y,3.4,'yel')}}
-  /* dotted swastik */
-  const swastik=(cx,cy,S)=>{const segs=[[0,-S,0,S],[-S,0,S,0],[0,-S,.66*S,-S],[S,0,S,.66*S],[0,S,-.66*S,S],[-S,0,-S,-.66*S]];
-    segs.forEach(([x1,y1,x2,y2])=>{const vert=x1===x2,len=Math.hypot(x2-x1,y2-y1),n=Math.round(len/6);for(let i=0;i<=n;i++){const x=x1+(x2-x1)*i/n,y=y1+(y2-y1)*i/n;[-3,3].forEach(o=>dot(cx+x+(vert?o:0),cy+y+(vert?0:o),2.05,'cream'))}});
-    dot(cx,cy,3.1,'yel');[[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]].forEach(([a,b])=>dot(cx+a*S,cy+b*S,1.9,'yel'))};
-  const roundel=(cx,cy)=>{for(let i=0;i<26;i++){const a=i/26*Math.PI*2;dot(cx+Math.cos(a)*30,cy+Math.sin(a)*30,2.2,i%2?'cream':'yel')}swastik(cx,cy,12.5)};
-  /* pyramid stacks of dots */
-  const stack=(cx,cy,flip)=>{[7,5,3,1].forEach((n,i)=>{for(let j=0;j<n;j++){const x=cx+(j-(n-1)/2)*8.6,y=cy+(flip?1:-1)*(i*7.4-10);dot(x,y,2.35,i%2?'yel':'cream')}})};
-  /* rosette */
-  const rosette=(cx,cy,s)=>{for(let i=0;i<10;i++){const a=i/10*Math.PI*2;dot(cx+Math.cos(a)*14*s,cy+Math.sin(a)*14*s,2.3*s,'cream')}for(let i=0;i<5;i++){const a=i/5*Math.PI*2+.3;dot(cx+Math.cos(a)*7.4*s,cy+Math.sin(a)*7.4*s,1.9*s,'yel')}dot(cx,cy,2.8*s,'grn')};
-  /* dotted paisley (ambi) */
-  const PAIS='M15 1C28 9 31 27 21 39C14 47 3 43 2 34C1 26 10 24 12 18C14 12 8 8 15 1Z';
-  const paisley=(cx,cy,s,rot)=>{const th=rot*Math.PI/180,c=Math.cos(th),sn=Math.sin(th),T=(x,y)=>[cx+s*((x-15)*c-(y-24)*sn),cy+s*((x-15)*sn+(y-24)*c)];
-    sample(PAIS,5.4).forEach(([x,y])=>{const [X,Y]=T(x,y);dot(X,Y,1.75*s,'cream')});
-    sample(PAIS,5.6).forEach(([x,y])=>{const X2=15+(x-15)*.55,Y2=27+(y-27)*.55;const [X,Y]=T(X2,Y2);dot(X,Y,1.45*s,'yel')});
-    const [X,Y]=T(14,33);dot(X,Y,2*s,'grn')};
-  /* compose */
-  roundel(210,48);roundel(210,582);
-  stack(118,48,false);stack(302,48,false);stack(118,582,true);stack(302,582,true);
-  rosette(46,46,1);rosette(374,46,1);rosette(46,584,1);rosette(374,584,1);
-  [18,402].forEach((x,k)=>{const items=[0,1,2,3,4,5,6];items.forEach(i=>{const y=118+i*60;if(i%2===0)paisley(x,y+8,.62,k?-8:8);else rosette(x,y+8,.58)})});
-  /* panel dotted border */
-  const pd='M48 108H372Q380 108 380 116V514Q380 522 372 522H48Q40 522 40 514V116Q40 108 48 108Z';
-  const PR=[];sample('M48 109H372Q379 109 379 116V514Q379 521 372 521H48Q41 521 41 514V116Q41 109 48 109Z',7.4).forEach(([x,y])=>{PR.push(`<circle cx="${f(x)}" cy="${f(y)}" r="1.9"/>`)});
-  const edge=`<rect x="5" y="5" width="410" height="620" fill="none" stroke="${CREAM}" stroke-width=".9"/><rect x="9" y="9" width="402" height="612" fill="none" stroke="${YEL}" stroke-width="1.6"/><rect x="13" y="13" width="394" height="604" fill="none" stroke="${GRN}" stroke-width=".9" stroke-dasharray="4 3"/>`;
-  let g=`<defs>${weave}<pattern id="wvc" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><path d="M0 .4H2.6M.4 0V2.6" stroke="#8a6a3a" stroke-width=".3" opacity=".22"/></pattern></defs>`;
-  g+=`<rect width="420" height="630" fill="${R}"/><rect width="420" height="630" fill="#000" filter="url(#mottle)" opacity=".55"/><rect width="420" height="630" fill="#000" filter="url(#mottle2)" opacity=".22"/><rect width="420" height="630" fill="url(#wv)"/>`;
-  g+=`<g fill="#CC3A3C" opacity=".5" filter="url(#knotb)">${B.halo}</g>`;
-  g+=`<g filter="url(#knot)"><g fill="#F3E3BC">${B.cream}</g><g fill="${YEL}">${B.yel}</g><g fill="#3A8055">${B.grn}</g></g><g fill="#CDB27A" opacity=".75" filter="url(#knot)">${B.knot}</g>`;
-  g+=edge;
-  g+=`<g filter="url(#lift)"><rect x="34" y="102" width="352" height="426" rx="9" fill="#FAF0D6"/></g><rect x="34" y="102" width="352" height="426" rx="9" fill="url(#wvc)"/><rect x="34.5" y="102.5" width="351" height="425" rx="9" fill="none" stroke="#E4D2A6" stroke-width="1"/>`;
-  g+=`<g fill="${R}" filter="url(#knotP)">${PR.join('')}</g>`;
-  return handCache=g}
-
+    B.halo+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(rr+2.3)}"/>`;
+    B[k]+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(rr)}"/>`;
+    if(k==='cream')B.knot+=`<circle cx="${f1(x+.3)}" cy="${f1(y+.25)}" r="${(rr*.33).toFixed(2)}"/>`};
+  const render=()=>`<g fill="#CC3A3C" opacity=".5" filter="url(#knotb)">${B.halo}</g><g filter="url(#knot)"><g fill="#F3E3BC">${B.cream}</g><g fill="${YEL}">${B.yel}</g><g fill="#3A8055">${B.grn}</g></g><g fill="#CDB27A" opacity=".75" filter="url(#knot)">${B.knot}</g>`;
+  return{dot,render};
+}
+const inDisc=(discs,x,y)=>discs.some(([cx,cy,r])=>(x-cx)**2+(y-cy)**2<r*r);
+const tileDots=(K,x0,y0,x1,y1,blocked)=>{
+  for(let ty=Math.floor(y0/42)-1;ty<=Math.ceil(y1/42);ty++)for(let tx=Math.floor(x0/42)-1;tx<=Math.ceil(x1/42);tx++){const ox=tx*42,oy=ty*42;
+    const ok=(x,y)=>x>=x0&&x<=x1&&y>=y0&&y<=y1&&!blocked(x,y);
+    [[21,3],[12,12],[30,12],[3,21],[39,21],[12,30],[30,30],[21,39]].forEach(([a,b])=>{if(ok(ox+a,oy+b))K.dot(ox+a,oy+b,2.6,'cream')});
+    [[21,12],[12,21],[30,21],[21,30]].forEach(([a,b])=>{if(ok(ox+a,oy+b))K.dot(ox+a,oy+b,2,'grn')});
+    if(ok(ox+21,oy+21))K.dot(ox+21,oy+21,3.4,'yel')}};
+const ringDots=(K,cx,cy,r,n,cols,dr=2.2)=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2;K.dot(cx+Math.cos(a)*r,cy+Math.sin(a)*r,dr,cols[i%cols.length])}};
+const solidSwk=(cx,cy,s)=>`<g filter="url(#knotP)">${SW(cx,cy,s,'#F6E8C4')}</g>`;
+const rosette=(K,cx,cy,s)=>{for(let i=0;i<10;i++){const a=i/10*Math.PI*2;K.dot(cx+Math.cos(a)*14*s,cy+Math.sin(a)*14*s,2.3*s,'cream')}for(let i=0;i<5;i++){const a=i/5*Math.PI*2+.3;K.dot(cx+Math.cos(a)*7.4*s,cy+Math.sin(a)*7.4*s,1.9*s,'yel')}K.dot(cx,cy,2.8*s,'grn')};
+const stack=(K,cx,cy,flip)=>{[7,5,3,1].forEach((n,i)=>{for(let j=0;j<n;j++){K.dot(cx+(j-(n-1)/2)*8.6,cy+(flip?1:-1)*(i*7.4-10),2.35,i%2?'yel':'cream')}})};
+const PAIS='M15 1C28 9 31 27 21 39C14 47 3 43 2 34C1 26 10 24 12 18C14 12 8 8 15 1Z';
+const paisley=(K,cx,cy,s,rot)=>{const th=rot*Math.PI/180,c=Math.cos(th),sn=Math.sin(th),T=(x,y)=>[cx+s*((x-15)*c-(y-24)*sn),cy+s*((x-15)*sn+(y-24)*c)];
+  sample(PAIS,5.4).forEach(([x,y])=>{const [X,Y]=T(x,y);K.dot(X,Y,1.75*s,'cream')});
+  sample(PAIS,5.6).forEach(([x,y])=>{const [X,Y]=T(15+(x-15)*.55,27+(y-27)*.55);K.dot(X,Y,1.45*s,'yel')});
+  const [X,Y]=T(14,33);K.dot(X,Y,2*s,'grn')};
+const rrPath=(x,y,w,h,r)=>`M${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h-r}Q${x+w} ${y+h} ${x+w-r} ${y+h}H${x+r}Q${x} ${y+h} ${x} ${y+h-r}V${y+r}Q${x} ${y} ${x+r} ${y}Z`;
+const clothPanel=(x,y,w,h,rx)=>{const PR=sample(rrPath(x+8,y+8,w-16,h-16,5),7.4).map(([a,b])=>`<circle cx="${f1(a)}" cy="${f1(b)}" r="1.9"/>`).join('');
+  return `<g filter="url(#lift)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="#FAF0D6"/></g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="url(#wvc)"/><g fill="${R}" filter="url(#knotP)">${PR}</g>`};
+const redCloth=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${R}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#000" filter="url(#mottle)" opacity=".55"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#000" filter="url(#mottle2)" opacity=".22"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#wv)"/>`;
+const indigoCloth=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${IND}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#000" filter="url(#mottleI)" opacity=".6"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#000" filter="url(#mottleI2)" opacity=".28"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#wvi)"/>`;
+const thread=(x,w,c,op=1)=>`<g filter="url(#knotP)"><rect x="${x}" y="-2" width="${w}" height="634" fill="${c}" opacity="${op}"/></g>`;
+const HQDEFS=`<defs>${weave}<pattern id="wvc" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><path d="M0 .4H2.6M.4 0V2.6" stroke="#8a6a3a" stroke-width=".3" opacity=".24"/></pattern><pattern id="wvi" width="2.4" height="2.4" patternUnits="userSpaceOnUse"><path d="M0 .3H2.4" stroke="#a9b8d6" stroke-width=".3" opacity=".35"/><path d="M.3 0V2.4" stroke="#000" stroke-width=".3" opacity=".25"/></pattern><linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#400" stop-opacity="0"/><stop offset="1" stop-color="#400" stop-opacity=".3"/></linearGradient></defs>`;
+const HQ={};
 function deco(edge){
-  if(edge==='h')return handDeco();
-  let g=`<defs>${dotPat('bd')}${weave}</defs>`;
-  if(edge==='o'){
-    g+=sash(420);
-    g+=`<rect x="28" y="84" width="364" height="462" rx="10" fill="#FBF1DA"/><rect x="37" y="93" width="346" height="444" rx="6" fill="none" stroke="${R}" stroke-width="3.4" stroke-dasharray="0 7.4" stroke-linecap="round"/>`;
-    [[60,42],[360,42],[60,588],[360,588]].forEach(([x,y])=>g+=`<circle cx="${x}" cy="${y}" r="21" fill="${PAPER}"/><circle cx="${x}" cy="${y}" r="18" fill="${R}"/>`+U('f5',x-13,y-13,26,26,`color:${YEL};--c2:${R}`));
-    g+=roundel(210,42)+roundel(210,588);
-  }else if(edge==='a'){
-    g+=sash(100)+`<rect x="100" width="3" height="630" fill="${R}"/><rect x="107" width="1" height="630" fill="${R}"/>`;
-    g+=roundel(50,56)+roundel(50,574);
-  }else if(edge==='b'){
-    g+=sash(88)+`<rect x="88" width="3.5" height="630" fill="${R}"/>`;
-    g+=`<rect x="96" width="18" height="630" fill="${IND}"/><rect x="100" width=".9" height="630" fill="${CREAM}" opacity=".9"/><rect x="109.2" width=".9" height="630" fill="${CREAM}" opacity=".9"/>`;
-    g+=`<rect x="118" width="1" height="630" fill="${R}"/>`;
-    g+=roundel(44,56)+roundel(44,574);
-  }else{
-    g+=`<g filter="url(#ink)"><rect width="52" height="630" fill="${IND}"/><rect x="58" width="2.4" height="630" fill="${MAD}"/><rect x="64" width="1" height="630" fill="${IND}"/>`;
-    range(22,586,30).forEach((y,i)=>g+=U('pais',17,y,18,26,`color:${i%2?TUR:CREAM};--c2:${IND}`,i%2?98:82));
-    g+=`</g>`;
+  if(HQ[edge])return HQ[edge];
+  const K=kit(edge.charCodeAt(0)*13+5);let g=HQDEFS,post='';
+  if(edge==='a'||edge==='b'){
+    const W=edge==='a'?100:88,cx=W/2;
+    g+=`<rect width="420" height="630" fill="url(#wvc)" opacity=".8"/>`+redCloth(0,0,W,630);
+    const discs=[[cx,56,40],[cx,574,40]];
+    tileDots(K,0,0,W,630,(x,y)=>x>W-4||inDisc(discs,x,y));
+    [56,574].forEach(y=>{ringDots(K,cx,y,30,24,['cream','yel']);post+=solidSwk(cx,y,36)});
+    g+=K.render()+`<rect x="${W-9}" y="0" width="9" height="630" fill="url(#shade)"/>`+post;
+    if(edge==='a'){g+=thread(100,3,R)+thread(107,1,R)}
+    else{g+=thread(88,3.5,R)+indigoCloth(96,0,18,630)+thread(100,.9,CREAM,.9)+thread(109.2,.9,CREAM,.9)+thread(118,1,R)}
+  }else if(edge==='c'){
+    g+=`<rect width="420" height="630" fill="url(#wvc)" opacity=".8"/>`+indigoCloth(0,0,52,630);
+    g+=`<g filter="url(#ink)">`;
+    range(22,586,30).forEach((y,i)=>{const col=i%2?TUR:CREAM;g+=U('pais',17.8,y+.8,18,26,`color:${MAD};--c2:${IND}`,i%2?98:82)+'';g+=U('pais',17,y,18,26,`color:${col};--c2:${IND}`,i%2?98:82)});
+    g+=`</g>`+thread(58,2.4,MAD)+thread(64,1,IND);
+  }else if(edge==='o'){
+    g+=redCloth(0,0,420,630);
+    const discs=[[210,42,40],[210,588,40],[60,42,24],[360,42,24],[60,588,24],[360,588,24]];
+    tileDots(K,0,0,420,630,(x,y)=>(x>22&&x<398&&y>76&&y<554)||inDisc(discs,x,y));
+    [42,588].forEach(y=>{ringDots(K,210,y,30,24,['cream','yel']);post+=solidSwk(210,y,36)});
+    [[60,42],[360,42],[60,588],[360,588]].forEach(([x,y])=>{ringDots(K,x,y,18,12,['cream'],1.9);post+=`<g filter="url(#knotP)">${U('f5',x-12,y-12,24,24,`color:${YEL};--c2:${R}`)}</g>`});
+    g+=K.render()+clothPanel(28,84,364,462,10)+post;
+  }else{ /* 'h' hand-tied, detailed */
+    g+=redCloth(0,0,420,630);
+    const discs=[[210,48,40],[210,582,40],[46,46,27],[374,46,27],[46,584,27],[374,584,27]];
+    const blocked=(x,y)=>x<20||x>400||y<20||y>610||(x>=32&&x<=388&&y>=92&&y<=538)||((x<36||x>384)&&y>84&&y<546)||(y>26&&y<72&&((x>84&&x<152)||(x>268&&x<336)))||(y>558&&y<604&&((x>84&&x<152)||(x>268&&x<336)))||inDisc(discs,x,y);
+    tileDots(K,0,0,420,630,blocked);
+    /* the border is dots too: a ring of cream, yellow and green */
+    sample('M9 9H411V621H9Z',9.2).forEach(([x,y],i)=>K.dot(x,y,i%4===1?2.5:2,['cream','cream','yel','cream','cream','grn'][i%6]==='yel'?'yel':(i%6===5?'grn':'cream')));
+    [48,582].forEach(y=>{ringDots(K,210,y,30,26,['cream','yel']);post+=solidSwk(210,y,38)});
+    stack(K,118,48,false);stack(K,302,48,false);stack(K,118,582,true);stack(K,302,582,true);
+    [[46,46],[374,46],[46,584],[374,584]].forEach(([x,y])=>rosette(K,x,y,1));
+    [24,396].forEach((x,k)=>{for(let i=0;i<7;i++){const y=118+i*60;if(i%2===0)paisley(K,x,y+8,.58,k?-8:8);else rosette(K,x,y+8,.52)}});
+    g+=K.render()+clothPanel(34,102,352,426,9)+post;
   }
-  return g;
+  return HQ[edge]=g;
 }
 
 const pagesEl=document.getElementById('pages');
