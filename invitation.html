@@ -404,7 +404,7 @@ function deco(edge,pg=0){
     if(edge==='a'&&pg>0){
       
       tileDots(K,0,0,W,630,(x,y)=>x>W-4||Math.abs(x-cx)+Math.abs(y-56)<53);
-      frameDia(K,cx,56,47);post+=pg===1?BP(cx,57,44,'peacock','#6BBF84'):pg===2?BP(cx,57,46,'star','#EDB93C'):BP(cx,56,32,'swastik','#F3E6C6',1);
+      frameDia(K,cx,56,47);post+=pg===1?BP(cx,57,44,'peacock','#1E8A4A'):pg===2?BP(cx,57,46,'star','#EDB93C'):BP(cx,56,32,'swastik','#F3E6C6',1);
     }else{
       tileDots(K,0,0,W,630,(x,y)=>x>W-4||Math.abs(x-cx)+Math.abs(y-56)<52);
       diaMotif(K,cx,56,38,30);post+=emb(cx,56,30,{tw:10.4,cream:true});
