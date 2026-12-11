@@ -52,7 +52,9 @@ body{margin:0;background:var(--stage);color:var(--ink);font:15px/1.5 system-ui,"
 .t .venue{font-weight:600;margin-top:.9em;color:var(--R)}
 .t .look{font-style:italic;margin-top:.65em}
 .t .dress{font-size:.9em;margin-top:.6em}
-.t .rsvp{font-size:.92em;margin-top:.6em}
+.t .rsvp{font-size:.92em;margin-top:1.5em}
+.t .bl{font-size:.8em;font-style:italic;color:#5b4036;margin-bottom:.15em}
+.t .bl+.gp+.gp+.host{margin-top:.9em}
 .t .comp{font-size:.74em;letter-spacing:.1em;text-transform:uppercase;margin-top:.9em;color:#5b4036}
 .t .date{font-family:"Yatra One",Georgia,serif;font-size:calc(var(--nm)*.95cqw);line-height:1.1;color:var(--R)}
 .t .day{letter-spacing:.34em;text-transform:uppercase;font-size:.82em;margin-top:.5em;color:#5b4036}
@@ -124,17 +126,9 @@ body{margin:0;background:var(--stage);color:var(--ink);font:15px/1.5 system-ui,"
 
 <div class="ui">
   <h1>Sonakshi &amp; Divyansh — the invitation</h1>
-  <p>Four pages in the bandhani dot-lattice: the original red field with a cream panel, or the pallu sash with an indigo selvedge stripe (switch below). All wording is from the approved wireframe; placeholders in [brackets] are as in the wireframe.</p>
+  <p>Four pages in the bandhani dot-lattice: a hand-tied bandhani cover, and the pallu sash for the event pages. All wording is from the approved wireframe; placeholders in [brackets] are as in the wireframe.</p>
 </div>
 <div class="ctl"><div>
-  <label>Design</label>
-  <div class="seg" id="seg">
-    <button data-e="h">Hand-tied bandhani · detailed</button>
-    <button data-e="o">Original panel</button>
-    <button data-e="b" class="on">Pallu + indigo selvedge</button>
-    <button data-e="a">Pallu only</button>
-    <button data-e="c">Indigo selvedge only</button>
-  </div>
   <span class="sp"></span>
   <button class="btn" onclick="window.print()">Print / save as PDF (5 × 7.5 in)</button>
 </div></div>
@@ -146,11 +140,12 @@ const R='#B01E23',CREAM='#F4E6C4',YEL='#EDB93C',GRN='#2F7048',IND='#1F3557',MAD=
 
 const PAGES=[
 {cap:'Page 1 · Cover',html:`
+<p class="bl">With the blessings of</p>
+<p class="gp">Late Shri Krishna Murari Lal &amp; Late Smt. Satyavati Agarwal</p>
+<p class="gp">Late Shri Brij Bihari Lal Garg &amp; Late Smt. Kusum Lata Garg</p>
 <p class="host">Brij Kumar Agarwal <i>and</i> Sadhana Agarwal</p>
 <p class="req">request the pleasure of your company at the<br>wedding celebrations of their daughter</p>
 <h3 class="nm">Sonakshi</h3>
-<p class="gp">(Granddaughter of Late Shri Krishna Murari Lal &amp; Late Smt. Satyavati Agarwal</p>
-<p class="gp">Late Shri Brij Bihari Lal Garg &amp; Late Smt. Kusum Lata Garg)</p>
 <p class="with">with</p>
 <h3 class="nm">Divyansh</h3>
 <p class="gp">son of Sh. Mahesh Ameta &amp; Smt. Seema Ameta</p>
@@ -158,8 +153,7 @@ const PAGES=[
 <p class="venue">at Bamboo Saa Resort &amp; Spa, Udaipur</p>
 <p class="look">We look forward to your gracious presence<br>on this auspicious occasion</p>
 <p class="dress">No dress code. Wear whatever you feel wonderful in.</p>
-<p class="rsvp"><b>R.S.V.P.</b> Animesh Agarwal &amp; Filomena De Riso</p>
-<p class="comp">With best compliments from all our family</p>`},
+<p class="rsvp"><b>R.S.V.P.</b> Animesh Agarwal &amp; Filomena De Riso</p>`},
 {cap:'Page 2 · Mehendi',html:`
 <p class="date">26 February 2027</p><p class="day">Friday</p>
 <div class="evs">
@@ -305,12 +299,11 @@ function deco(edge){
 }
 
 const pagesEl=document.getElementById('pages');
-let edge='b';
+const EDGE=i=>i===0?'h':'a';
 function build(){
-  pagesEl.innerHTML=PAGES.map(p=>`<figure><div class="card" data-edge="${edge}"><svg class="deco" viewBox="0 0 420 630" preserveAspectRatio="xMidYMid slice">${deco(edge)}</svg><div class="paper"></div><div class="fibre"></div><div class="vig"></div><div class="t ${p.cap.startsWith('Page 1')?'cv':'dy'}">${p.html}</div></div><figcaption>${p.cap}</figcaption></figure>`).join('');
+  pagesEl.innerHTML=PAGES.map((p,i)=>{const edge=EDGE(i);return `<figure><div class="card" data-edge="${edge}"><svg class="deco" viewBox="0 0 420 630" preserveAspectRatio="xMidYMid slice">${deco(edge)}</svg><div class="paper"></div><div class="fibre"></div><div class="vig"></div><div class="t ${p.cap.startsWith('Page 1')?'cv':'dy'}">${p.html}</div></div><figcaption>${p.cap}</figcaption></figure>`}).join('');
 }
 build();
-document.getElementById('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;edge=b.dataset.e;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));build()});
 
 /* lightbox with arrows */
 let cur=0;const lb=document.getElementById('lb'),lbc=document.getElementById('lbc');
