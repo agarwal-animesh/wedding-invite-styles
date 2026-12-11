@@ -111,6 +111,10 @@ body{margin:0;background:var(--stage);color:var(--ink);font:15px/1.5 system-ui,"
     <filter id="mottle2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="3" seed="8"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .42  0 0 0 0 .36  0 1.6 0 0 -.7"/></filter>
     <filter id="mottleI" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".03 .02" numOctaves="4" seed="31"/><feColorMatrix values="0 0 0 0 .01  0 0 0 0 .02  0 0 0 0 .1  1.7 0 0 0 -.6"/></filter>
     <filter id="mottleI2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".05 .03" numOctaves="3" seed="12"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .5  0 0 0 0 .78  0 1.6 0 0 -.75"/></filter>
+    <filter id="patchSh" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.4" flood-color="#200303" flood-opacity=".6"/></filter>
+    <filter id="thread" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="1.3 .7" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1"/></filter>
+    <pattern id="sat" width="2.8" height="2.8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><rect width="2.8" height="1.4" fill="#E3303A"/><rect y="1.4" width="2.8" height="1.4" fill="#AE1119"/></pattern>
+    <pattern id="satD" width="2.8" height="2.8" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)"><rect width="2.8" height="1.4" fill="#E3303A"/><rect y="1.4" width="2.8" height="1.4" fill="#AE1119"/></pattern>
     <filter id="lift" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="1.6" stdDeviation="2.2" flood-color="#2a0505" flood-opacity=".45"/></filter>
     <symbol id="swk" viewBox="0 0 100 100"><path d="M50 12V88M12 50H88M50 12H80M88 50V80M50 88H20M12 50V20" fill="none" stroke="currentColor" stroke-width="10"/></symbol>
     <symbol id="f5" viewBox="-20 -20 40 40"><g fill="currentColor"><ellipse cx="0" cy="-10" rx="5.4" ry="9.5"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(72)"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(144)"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(216)"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(288)"/></g><circle r="4.2" fill="var(--c2,#fff)"/></symbol>
@@ -237,6 +241,13 @@ const redCloth=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fi
 const indigoCloth=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${IND}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#000" filter="url(#mottleI)" opacity=".6"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#000" filter="url(#mottleI2)" opacity=".28"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#wvi)"/>`;
 const thread=(x,w,c,op=1)=>`<g filter="url(#knotP)"><rect x="${x}" y="-2" width="${w}" height="634" fill="${c}" opacity="${op}"/></g>`;
 const HQDEFS=`<defs>${weave}<pattern id="wvc" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><path d="M0 .4H2.6M.4 0V2.6" stroke="#8a6a3a" stroke-width=".3" opacity=".24"/></pattern><pattern id="wvi" width="2.4" height="2.4" patternUnits="userSpaceOnUse"><path d="M0 .3H2.4" stroke="#a9b8d6" stroke-width=".3" opacity=".35"/><path d="M.3 0V2.4" stroke="#000" stroke-width=".3" opacity=".25"/></pattern><linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#400" stop-opacity="0"/><stop offset="1" stop-color="#400" stop-opacity=".3"/></linearGradient></defs>`;
+/* embroidered swastik (satin stitch) on a sewn, merrow-edged patch */
+const SWK_D='M50 50V18Q50 12 56 12H84M50 50H82Q88 50 88 56V84M50 50V82Q50 88 44 88H16M50 50H18Q12 50 12 44V16';
+const SWK_DOTS=[[30,30],[70,30],[70,70],[30,70]];
+const embSwk=`<g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${SWK_D}" stroke="#6E0C12" stroke-width="13.4"/><path d="${SWK_D}" stroke="url(#sat)" stroke-width="10.6"/><path d="${SWK_D}" stroke="#fff" stroke-opacity=".2" stroke-width="2.6" transform="translate(-1.6 -1.8)"/></g>${SWK_DOTS.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7.6" fill="#6E0C12"/><circle cx="${x}" cy="${y}" r="6.4" fill="url(#satD)"/><circle cx="${x-1.8}" cy="${y-2}" r="2.2" fill="#fff" opacity=".2"/>`).join('')}`;
+const PATCH=(()=>{const r=mulberry(99);let m='';for(let i=0;i<120;i++){const a=i/120*Math.PI*2+(r()-.5)*.02,r1=28+r()*1.2,r2=34+r()*1.6;m+=`<path d="M${(Math.cos(a)*r1).toFixed(2)} ${(Math.sin(a)*r1).toFixed(2)}L${(Math.cos(a)*r2).toFixed(2)} ${(Math.sin(a)*r2).toFixed(2)}" stroke="${i%2?'#9E161C':'#6A0B10'}" stroke-width="1.7" stroke-linecap="round"/>`}
+  return `<g filter="url(#patchSh)"><circle r="35.5" fill="#6A0B10"/>${m}<circle r="28.6" fill="#F3E4BF"/><circle r="28.6" fill="url(#wvc)" opacity=".45"/><circle r="28.6" fill="none" stroke="#B8872A" stroke-width=".8"/></g><circle r="39.5" fill="none" stroke="#F3E4BF" stroke-width="1.1" stroke-dasharray="3.4 2.6" opacity=".9" filter="url(#thread)"/><g filter="url(#thread)" transform="scale(.5) translate(-50 -50)">${embSwk}</g>`})();
+const patch=(cx,cy)=>`<g transform="translate(${cx} ${cy})">${PATCH}</g>`;
 const HQ={};
 function deco(edge){
   if(HQ[edge])return HQ[edge];
@@ -246,7 +257,7 @@ function deco(edge){
     g+=`<rect width="420" height="630" fill="url(#wvc)" opacity=".8"/>`+redCloth(0,0,W,630);
     const discs=[[cx,56,40],[cx,574,40]];
     tileDots(K,0,0,W,630,(x,y)=>x>W-4||inDisc(discs,x,y));
-    [56,574].forEach(y=>{ringDots(K,cx,y,30,24,['cream','yel']);post+=solidSwk(cx,y,36)});
+    [56,574].forEach(y=>{post+=patch(cx,y)});
     g+=K.render()+`<rect x="${W-9}" y="0" width="9" height="630" fill="url(#shade)"/>`+post;
     if(edge==='a'){g+=thread(100,3,R)+thread(107,1,R)}
     else{g+=thread(88,3.5,R)+indigoCloth(96,0,18,630)+thread(100,.9,CREAM,.9)+thread(109.2,.9,CREAM,.9)+thread(118,1,R)}
@@ -259,7 +270,7 @@ function deco(edge){
     g+=redCloth(0,0,420,630);
     const discs=[[210,42,40],[210,588,40],[60,42,24],[360,42,24],[60,588,24],[360,588,24]];
     tileDots(K,0,0,420,630,(x,y)=>(x>22&&x<398&&y>76&&y<554)||inDisc(discs,x,y));
-    [42,588].forEach(y=>{ringDots(K,210,y,30,24,['cream','yel']);post+=solidSwk(210,y,36)});
+    [42,588].forEach(y=>{post+=patch(210,y)});
     [[60,42],[360,42],[60,588],[360,588]].forEach(([x,y])=>{ringDots(K,x,y,18,12,['cream'],1.9);post+=`<g filter="url(#knotP)">${U('f5',x-12,y-12,24,24,`color:${YEL};--c2:${R}`)}</g>`});
     g+=K.render()+clothPanel(28,84,364,462,10)+post;
   }else{ /* 'h' hand-tied, detailed */
@@ -269,7 +280,7 @@ function deco(edge){
     tileDots(K,0,0,420,630,blocked);
     /* the border is dots too: a ring of cream, yellow and green */
     sample('M9 9H411V621H9Z',9.2).forEach(([x,y],i)=>K.dot(x,y,i%4===1?2.5:2,['cream','cream','yel','cream','cream','grn'][i%6]==='yel'?'yel':(i%6===5?'grn':'cream')));
-    [48,582].forEach(y=>{ringDots(K,210,y,30,26,['cream','yel']);post+=solidSwk(210,y,38)});
+    [48,582].forEach(y=>{post+=patch(210,y)});
     stack(K,118,48,false);stack(K,302,48,false);stack(K,118,582,true);stack(K,302,582,true);
     [[46,46],[374,46],[46,584],[374,584]].forEach(([x,y])=>rosette(K,x,y,1));
     [24,396].forEach((x,k)=>{for(let i=0;i<7;i++){const y=118+i*60;if(i%2===0)paisley(K,x,y+8,.58,k?-8:8);else rosette(K,x,y+8,.52)}});
