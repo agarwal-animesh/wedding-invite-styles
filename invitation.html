@@ -75,6 +75,10 @@ body{margin:0;background:var(--stage);color:var(--ink);font:15px/1.5 system-ui,"
 .card[data-edge="o"] .t{align-items:center;text-align:center}
 .card[data-edge="o"] .t .evs{text-align:left}
 .card[data-edge="o"] .t .vl::before{content:"";flex:1;border-top:1px solid var(--R);opacity:.55}
+.card[data-edge="h"]{--pl:14.5%;--pr:14.5%;--pt:18%;--pb:17.5%;--fs:2.2;--nm:8.6}
+.card[data-edge="h"] .t{align-items:center;text-align:center}
+.card[data-edge="h"] .t .evs{text-align:left}
+.card[data-edge="h"] .t .vl::before{content:"";flex:1;border-top:1px solid var(--R);opacity:.55}
 #lb{position:fixed;inset:0;background:rgba(15,12,10,.9);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:20px}
 #lb.on{display:flex}
 #lb .card{width:min(92vw,calc((100vh - 40px)*2/3),680px);cursor:zoom-out}
@@ -100,6 +104,12 @@ body{margin:0;background:var(--stage);color:var(--ink);font:15px/1.5 system-ui,"
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="n"/>
       <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
+    <filter id="knot" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".25"/></filter>
+    <filter id="knotP" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="1" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".9" result="d"/><feGaussianBlur in="d" stdDeviation=".2"/></filter>
+    <filter id="knotb" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3" result="d"/><feGaussianBlur in="d" stdDeviation="1.3"/></filter>
+    <filter id="mottle" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02 .028" numOctaves="4" seed="21"/><feColorMatrix values="0 0 0 0 .22  0 0 0 0 0  0 0 0 0 0  1.7 0 0 0 -.62"/></filter>
+    <filter id="mottle2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="3" seed="8"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .42  0 0 0 0 .36  0 1.6 0 0 -.7"/></filter>
+    <filter id="lift" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="1.6" stdDeviation="2.2" flood-color="#2a0505" flood-opacity=".45"/></filter>
     <symbol id="swk" viewBox="0 0 100 100"><path d="M50 12V88M12 50H88M50 12H80M88 50V80M50 88H20M12 50V20" fill="none" stroke="currentColor" stroke-width="10"/></symbol>
     <symbol id="f5" viewBox="-20 -20 40 40"><g fill="currentColor"><ellipse cx="0" cy="-10" rx="5.4" ry="9.5"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(72)"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(144)"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(216)"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(288)"/></g><circle r="4.2" fill="var(--c2,#fff)"/></symbol>
     <symbol id="pais" viewBox="0 0 30 46"><path d="M15 1C28 9 31 27 21 39C14 47 3 43 2 34C1 26 10 24 12 18C14 12 8 8 15 1Z" fill="currentColor"/><circle cx="14" cy="32" r="3.2" fill="var(--c2,#fff)"/><path d="M12 24C16 24 19 27 18 31" fill="none" stroke="var(--c2,#fff)" stroke-width="1.3"/></symbol>
@@ -113,6 +123,7 @@ body{margin:0;background:var(--stage);color:var(--ink);font:15px/1.5 system-ui,"
 <div class="ctl"><div>
   <label>Design</label>
   <div class="seg" id="seg">
+    <button data-e="h">Hand-tied bandhani · detailed</button>
     <button data-e="o">Original panel</button>
     <button data-e="b" class="on">Pallu + indigo selvedge</button>
     <button data-e="a">Pallu only</button>
@@ -185,7 +196,70 @@ const weave=`<pattern id="wv" width="3" height="3" patternUnits="userSpaceOnUse"
 const roundel=(x,y)=>`<circle cx="${x}" cy="${y}" r="35" fill="${PAPER}"/><circle cx="${x}" cy="${y}" r="31" fill="${R}"/><circle cx="${x}" cy="${y}" r="27.5" fill="none" stroke="${CREAM}" stroke-width=".9" opacity=".8"/>`+SW(x,y,38,CREAM);
 const sash=(W)=>`<g filter="url(#ink)"><rect width="${W}" height="630" fill="${R}"/><rect width="${W}" height="630" fill="url(#bd)"/><rect width="${W}" height="630" fill="url(#wv)"/></g>`;
 
+
+/* ---------- hand-tied bandhani (detailed) ---------- */
+const NS='http://www.w3.org/2000/svg';
+const _pp=document.createElementNS(NS,'path');document.querySelector('svg defs').appendChild(_pp);
+const sample=(d,step)=>{_pp.setAttribute('d',d);const L=_pp.getTotalLength(),n=Math.max(2,Math.round(L/step)),a=[];for(let i=0;i<n;i++){const q=_pp.getPointAtLength(L*i/n);a.push([q.x,q.y])}return a};
+const mulberry=(a)=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+let handCache=null;
+function handDeco(){
+  if(handCache)return handCache;
+  const rnd=mulberry(7);
+  const B={halo:'',cream:'',yel:'',grn:'',knot:'',pan:''};
+  const f=v=>v.toFixed(1);
+  const dot=(x,y,r,k)=>{x+=(rnd()-.5)*.9;y+=(rnd()-.5)*.9;const rr=r*(.9+rnd()*.22);
+    B.halo+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(rr+2.3)}"/>`;
+    B[k]+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(rr)}"/>`;
+    if(k==='cream')B.knot+=`<circle cx="${f(x+.3)}" cy="${f(y+.25)}" r="${(rr*.33).toFixed(2)}"/>`};
+  const keep=[]; /* discs where the lattice is cleared */
+  [[210,48,40],[210,582,40],[46,46,27],[374,46,27],[46,584,27],[374,584,27]].forEach(c=>keep.push(c));
+  const blocked=(x,y)=>{
+    if(x>=32&&x<=388&&y>=92&&y<=538)return true;               /* panel + margin */
+    if(x<34||x>386){if(y>84&&y<546)return true}                  /* side motif columns */
+    if(y>26&&y<72&&((x>84&&x<152)||(x>268&&x<336)))return true;  /* top stacks */
+    if(y>558&&y<604&&((x>84&&x<152)||(x>268&&x<336)))return true;/* bottom stacks */
+    return keep.some(([cx,cy,r])=>(x-cx)**2+(y-cy)**2<r*r)};
+  /* lattice, tied dot by dot */
+  for(let ty=-1;ty<16;ty++)for(let tx=-1;tx<11;tx++){const ox=tx*42,oy=ty*42;
+    [[21,3],[12,12],[30,12],[3,21],[39,21],[12,30],[30,30],[21,39]].forEach(([a,b])=>{const x=ox+a,y=oy+b;if(x>-4&&x<424&&y>-4&&y<634&&!blocked(x,y))dot(x,y,2.6,'cream')});
+    [[21,12],[12,21],[30,21],[21,30]].forEach(([a,b])=>{const x=ox+a,y=oy+b;if(x>-4&&x<424&&y>-4&&y<634&&!blocked(x,y))dot(x,y,2,'grn')});
+    {const x=ox+21,y=oy+21;if(x>-4&&x<424&&y>-4&&y<634&&!blocked(x,y))dot(x,y,3.4,'yel')}}
+  /* dotted swastik */
+  const swastik=(cx,cy,S)=>{const segs=[[0,-S,0,S],[-S,0,S,0],[0,-S,.66*S,-S],[S,0,S,.66*S],[0,S,-.66*S,S],[-S,0,-S,-.66*S]];
+    segs.forEach(([x1,y1,x2,y2])=>{const vert=x1===x2,len=Math.hypot(x2-x1,y2-y1),n=Math.round(len/6);for(let i=0;i<=n;i++){const x=x1+(x2-x1)*i/n,y=y1+(y2-y1)*i/n;[-3,3].forEach(o=>dot(cx+x+(vert?o:0),cy+y+(vert?0:o),2.05,'cream'))}});
+    dot(cx,cy,3.1,'yel');[[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]].forEach(([a,b])=>dot(cx+a*S,cy+b*S,1.9,'yel'))};
+  const roundel=(cx,cy)=>{for(let i=0;i<26;i++){const a=i/26*Math.PI*2;dot(cx+Math.cos(a)*30,cy+Math.sin(a)*30,2.2,i%2?'cream':'yel')}swastik(cx,cy,12.5)};
+  /* pyramid stacks of dots */
+  const stack=(cx,cy,flip)=>{[7,5,3,1].forEach((n,i)=>{for(let j=0;j<n;j++){const x=cx+(j-(n-1)/2)*8.6,y=cy+(flip?1:-1)*(i*7.4-10);dot(x,y,2.35,i%2?'yel':'cream')}})};
+  /* rosette */
+  const rosette=(cx,cy,s)=>{for(let i=0;i<10;i++){const a=i/10*Math.PI*2;dot(cx+Math.cos(a)*14*s,cy+Math.sin(a)*14*s,2.3*s,'cream')}for(let i=0;i<5;i++){const a=i/5*Math.PI*2+.3;dot(cx+Math.cos(a)*7.4*s,cy+Math.sin(a)*7.4*s,1.9*s,'yel')}dot(cx,cy,2.8*s,'grn')};
+  /* dotted paisley (ambi) */
+  const PAIS='M15 1C28 9 31 27 21 39C14 47 3 43 2 34C1 26 10 24 12 18C14 12 8 8 15 1Z';
+  const paisley=(cx,cy,s,rot)=>{const th=rot*Math.PI/180,c=Math.cos(th),sn=Math.sin(th),T=(x,y)=>[cx+s*((x-15)*c-(y-24)*sn),cy+s*((x-15)*sn+(y-24)*c)];
+    sample(PAIS,5.4).forEach(([x,y])=>{const [X,Y]=T(x,y);dot(X,Y,1.75*s,'cream')});
+    sample(PAIS,5.6).forEach(([x,y])=>{const X2=15+(x-15)*.55,Y2=27+(y-27)*.55;const [X,Y]=T(X2,Y2);dot(X,Y,1.45*s,'yel')});
+    const [X,Y]=T(14,33);dot(X,Y,2*s,'grn')};
+  /* compose */
+  roundel(210,48);roundel(210,582);
+  stack(118,48,false);stack(302,48,false);stack(118,582,true);stack(302,582,true);
+  rosette(46,46,1);rosette(374,46,1);rosette(46,584,1);rosette(374,584,1);
+  [18,402].forEach((x,k)=>{const items=[0,1,2,3,4,5,6];items.forEach(i=>{const y=118+i*60;if(i%2===0)paisley(x,y+8,.62,k?-8:8);else rosette(x,y+8,.58)})});
+  /* panel dotted border */
+  const pd='M48 108H372Q380 108 380 116V514Q380 522 372 522H48Q40 522 40 514V116Q40 108 48 108Z';
+  const PR=[];sample('M48 109H372Q379 109 379 116V514Q379 521 372 521H48Q41 521 41 514V116Q41 109 48 109Z',7.4).forEach(([x,y])=>{PR.push(`<circle cx="${f(x)}" cy="${f(y)}" r="1.9"/>`)});
+  const edge=`<rect x="5" y="5" width="410" height="620" fill="none" stroke="${CREAM}" stroke-width=".9"/><rect x="9" y="9" width="402" height="612" fill="none" stroke="${YEL}" stroke-width="1.6"/><rect x="13" y="13" width="394" height="604" fill="none" stroke="${GRN}" stroke-width=".9" stroke-dasharray="4 3"/>`;
+  let g=`<defs>${weave}<pattern id="wvc" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><path d="M0 .4H2.6M.4 0V2.6" stroke="#8a6a3a" stroke-width=".3" opacity=".22"/></pattern></defs>`;
+  g+=`<rect width="420" height="630" fill="${R}"/><rect width="420" height="630" fill="#000" filter="url(#mottle)" opacity=".55"/><rect width="420" height="630" fill="#000" filter="url(#mottle2)" opacity=".22"/><rect width="420" height="630" fill="url(#wv)"/>`;
+  g+=`<g fill="#CC3A3C" opacity=".5" filter="url(#knotb)">${B.halo}</g>`;
+  g+=`<g filter="url(#knot)"><g fill="#F3E3BC">${B.cream}</g><g fill="${YEL}">${B.yel}</g><g fill="#3A8055">${B.grn}</g></g><g fill="#CDB27A" opacity=".75" filter="url(#knot)">${B.knot}</g>`;
+  g+=edge;
+  g+=`<g filter="url(#lift)"><rect x="34" y="102" width="352" height="426" rx="9" fill="#FAF0D6"/></g><rect x="34" y="102" width="352" height="426" rx="9" fill="url(#wvc)"/><rect x="34.5" y="102.5" width="351" height="425" rx="9" fill="none" stroke="#E4D2A6" stroke-width="1"/>`;
+  g+=`<g fill="${R}" filter="url(#knotP)">${PR.join('')}</g>`;
+  return handCache=g}
+
 function deco(edge){
+  if(edge==='h')return handDeco();
   let g=`<defs>${dotPat('bd')}${weave}</defs>`;
   if(edge==='o'){
     g+=sash(420);
