@@ -254,7 +254,7 @@ function emb(cx,cy,s,o){
   const shape=(f,ex)=>`<path d="${hooks}" fill="${f}" stroke="${f}" stroke-width="${ex}" stroke-linejoin="round"/><path d="${bars}" fill="none" stroke="${f}" stroke-width="${w+ex}" stroke-linecap="round"/><g fill="${f}">${caps.replace(/r="([\d.]+)"/g,(m,r)=>`r="${(+r+ex/2).toFixed(2)}"`)}</g>`;
   return `<g transform="translate(${cx-s/2} ${cy-s/2}) scale(${s/100})" filter="url(#thread)">${shape(under,2.6)}${shape(fill,0)}<path d="${bars}" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2.4" stroke-linecap="round" transform="translate(-1.5 -1.7)"/>${dots.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7.8" fill="${under}"/><circle cx="${x}" cy="${y}" r="6.5" fill="${fillD}"/>`).join('')}</g>`;
 }
-const fade=(cx,cy,r)=>`<g fill="#D44A48" opacity=".6" filter="url(#fadeb)"><path d="${dmd(cx,cy,r)}"/></g>`;
+const fade=(cx,cy,r)=>`<g fill="#D44A48" opacity=".28" filter="url(#fadeb)"><path d="${dmd(cx,cy,r)}"/></g>`;
 const dmd=(cx,cy,r)=>`M${cx} ${cy-r}L${cx+r} ${cy}L${cx} ${cy+r}L${cx-r} ${cy}Z`;
 const diaMotif=(K,cx,cy,ro,ri)=>{sample(dmd(cx,cy,ro),7).forEach(([x,y])=>K.dot(x,y,2.1,'cream'));sample(dmd(cx,cy,ri),7).forEach(([x,y])=>K.dot(x,y,2,'yel'))};
 /* ---- motif engine: tied dots along outlines / fills ---- */
