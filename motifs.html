@@ -134,9 +134,12 @@ const GB=[
  {f:head,g:4.8,ex:[[42,42,4.6],[58,42,4.6],[50,33,4.2]]},{f:earLc,g:5,k:'yel'},{f:earRc,g:5,k:'yel'},
  {f:crown,g:4.6,k:'yel'},{p:[[42,42],[58,42]],k:'grn',r:2.5},{p:[[50,31],[50,35]],k:'grn',r:1.8},
  {rb:trunk,w:3.3,st:4.2}];
-const handD='M36 94L34 74C30 66 22 58 16 50C12 45 17 40 22 44L32 56L30 30C29 24 37 24 37 30L39 52L42 16C42 9 51 9 51 16L52 50L56 24C57 18 65 19 64 25L62 52L68 36C70 31 77 33 75 38L68 66C66 76 66 86 64 94Z';
-const MH1=[{o:handD,st:5.2},{c:[50,74],R:8,n:6,k:'yel',a0:.5},{p:[[50,74]],k:'cream',r:2.6},{c:[50,74],R:15,n:11,k:'cream',r:1.5},
- {p:[[34.5,36],[34.5,42],[34.5,48],[46.5,24],[46.5,30],[46.5,36],[46.5,42],[59,34],[59,40],[59,46],[71,44],[70,50],[69,56],[24,50],[28,54]],k:'yel',r:1.5},{p:[[40,88],[50,90],[58,88]],k:'yel',r:1.5}];
+const palm='M32 52C30 64 32 80 40 92H62C68 82 70 66 68 54C60 47 40 47 32 52Z';
+const fing=[['M36 50L31 17',2.5],['M46 48L46 8',2.6],['M56 50L61 14',2.5],['M65 55L74 29',2.3],['M31 66L14 45',2.5]];
+const patt=[[50,66],[50,59],[44,64],[56,64],[44,71],[56,71],[50,73],[40,82],[50,85],[60,82],[40,58],[60,58]];
+const MH1=[{f:palm,g:4.6,ex:patt.map(([x,y])=>[x,y,3.6])},...fing.map(([d,w])=>({rb:d,w,st:4.6})),
+ {p:patt.slice(0,1),k:'yel',r:2.6},{p:patt.slice(1,7),k:'grn',r:1.7},{p:patt.slice(7),k:'yel',r:1.6},
+ {p:[[34,38],[33.5,28],[46,36],[46,26],[46,16],[58,36],[59,26],[69,43],[72,35],[24,56]],k:'yel',r:1.4}];
 const MH2=[{o:'M60 8L90 24L24 86Z',st:5.4},{o:'M68 17L82 30',open:1,k:'yel',st:4.6,r:1.5},{o:'M24 86C20 96 42 100 54 92C66 84 72 94 80 88C88 82 82 72 74 76',open:1,k:'yel',st:4.6,r:1.6},
  {c:[60,94],R:5,n:5,k:'cream',r:1.3},{p:[[60,94]],k:'yel',r:2},{c:[84,70],R:5,n:5,k:'cream',r:1.3},{p:[[84,70]],k:'yel',r:2},{p:[[44,98],[30,98],[70,96]],k:'grn',r:1.8}];
 const pa=(sc,ox,oy,rot)=>xfm(ox,oy,sc,rot);
@@ -153,10 +156,39 @@ const HM3=[{o:'M10 20C30 58 70 58 90 20',open:1,st:5.6},{o:'M24 40C38 70 62 70 7
  {p:[[10,14],[90,14],[10,8],[90,8]],k:'grn',r:1.8},{p:()=>samp('M24 40C38 70 62 70 76 40',13,true).slice(1,-1).map(([x,y])=>[x,y+6,2.4,'cream'])}];
 const SD1=[{o:'M22 34C40 30 60 30 78 34',open:1},{o:'M22 66C40 70 60 70 78 66',open:1},{o:'M22 34A5 16 0 1 0 22 66A5 16 0 1 0 22 34Z',k:'yel',st:4.4},{o:'M78 34A5 16 0 1 0 78 66A5 16 0 1 0 78 34Z',k:'yel',st:4.4},
  {o:'M28 34L40 66L52 34L64 66L74 40',open:1,k:'yel',st:5,r:1.5},{o:'M30 72C34 92 66 92 70 72',open:1,st:5}];
-const feath='M0 0C-10 -10 -10 -32 0 -46C10 -32 10 -10 0 0Z';
-const SD2=[...[-60,-30,0,30,60].map(a=>({o:feath,xf:(x,y)=>xfm(50,82,1,a)(x,y),st:6.6,r:1.7})),
- ...[-60,-30,0,30,60].map(a=>({p:[[0,-30]],xf:(x,y)=>xfm(50,82,1,a)(x,y),k:'yel',r:2.4})),
- {rb:'M50 90C50 80 51 70 50 62',w:2.3,st:4.6,k:'yel'},{p:[[50,58]],k:'cream',r:3},{p:[[46,52],[50,50],[54,52]],k:'yel',r:1.5}];
+const feath='M0 0C-11 -12 -11 -34 0 -48C11 -34 11 -12 0 0Z';
+const PA=[-18,12,42,72],PV=[50,86];
+const SD2=[...PA.map(a=>({o:feath,xf:(x,y)=>xfm(PV[0],PV[1],.85,a)(x,y),st:7,r:1.7})),
+ ...PA.map(a=>({p:[[0,-32]],xf:(x,y)=>xfm(PV[0],PV[1],.85,a)(x,y),k:'yel',r:2.6})),
+ ...PA.map(a=>({p:[[0,-32]],xf:(x,y)=>xfm(PV[0],PV[1],.85,a)(x,y),k:'grn',r:1.3})),
+ ...PA.map(a=>({p:[[0,-20],[0,-12]],xf:(x,y)=>xfm(PV[0],PV[1],.85,a)(x,y),k:'yel',r:1.2})),
+ {f:'M22 84C24 72 36 70 46 74C56 78 62 88 58 98C48 100 30 98 22 84Z',g:4.4},{rb:'M28 78C22 66 20 56 22 46',w:2.3,st:4.4},
+ {p:[[22,42]],k:'cream',r:3.3},{p:[[18,34],[22,32],[26,34]],k:'yel',r:1.5},{p:[[16,45]],k:'yel',r:1.7},{p:[[40,86],[48,92]],k:'yel',r:1.5}];
+const gHead='M39 25A11 10 0 1 1 61 25A11 10 0 1 1 39 25Z',gCrown='M40 16L41 6L46 11L50 2L54 11L59 6L60 16Z',
+ gEL='M39 21C32 14 22 18 22 28C22 38 31 42 39 35',gER='M61 21C68 14 78 18 78 28C78 38 69 42 61 35',gTr='M50 30C50 38 49 43 47 48C45 53 40 53 40 49',
+ gBody='M40 35C26 44 24 68 36 78M60 35C74 44 76 68 64 78',gLeg='M20 84C32 74 68 74 80 84C68 94 32 94 20 84Z',gLot='M16 97Q25 89 34 97Q42 89 50 97Q58 89 66 97Q75 89 84 97';
+const GS_A=[{o:gHead,st:4.6},{o:gCrown,k:'yel',st:4.4},{o:gEL,open:1,st:4.8},{o:gER,open:1,st:4.8},{p:[[46,25],[54,25]],k:'yel',r:1.8},{rb:gTr,w:1.9,st:4.2},
+ {o:gBody,open:1,st:4.8},{c:[50,60],R:15,n:18},{c:[50,60],R:8,n:9,k:'yel'},{p:[[50,60]],k:'cream',r:2.2},
+ {o:'M36 44C27 48 22 56 24 62',open:1,st:4.4},{c:[24,67],R:4.6,n:7,k:'yel',r:1.4},{p:[[24,67]],k:'cream',r:1.8},
+ {o:'M64 44C74 44 80 38 80 30',open:1,st:4.4},{c:[80,23],R:4.6,n:7,k:'cream',r:1.4},{p:[[80,23]],k:'yel',r:1.8},
+ {o:gLeg,k:'yel',st:5},{p:[[50,85]],k:'cream',r:2},{o:gLot,open:1,k:'grn',st:4.8,r:1.6}];
+const GS_B=[{f:gHead,g:4.2,ex:[[46,25,3.4],[54,25,3.4],[50,31,2.6]]},{f:gCrown,g:3.8,k:'yel'},{f:gEL+'Z',g:4.2,k:'yel'},{f:gER+'Z',g:4.2,k:'yel'},{p:[[46,25],[54,25]],k:'grn',r:1.9},
+ {rb:gTr,w:2,st:3.8},{f:'M40 35C26 44 24 68 36 78L64 78C76 68 74 44 60 35Z',g:4.8,ex:[[50,60,9.5]]},{c:[50,60],R:8,n:9,k:'yel'},{p:[[50,60]],k:'grn',r:2.2},
+ {o:'M36 44C27 48 22 56 24 62',open:1,st:4,k:'yel'},{f:'M24 67m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z',g:3.6,k:'cream'},
+ {o:'M64 44C74 44 80 38 80 30',open:1,st:4,k:'yel'},{f:'M80 23m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z',g:3.6,k:'cream'},
+ {f:gLeg,g:4.6,k:'yel',ex:[[50,85,3]]},{p:[[50,85]],k:'grn',r:2},{o:gLot,open:1,k:'grn',st:4.4,r:1.7}];
+const RT=a=>(x,y)=>xfm(50,50,1,a)(x-50,y-50);
+const IN_DAMRU=[{o:'M26 18C38 34 46 44 46 50C46 56 38 66 26 82',open:1,st:5},{o:'M74 18C62 34 54 44 54 50C54 56 62 66 74 82',open:1,st:5},
+ {o:'M26 18A24 6 0 1 1 74 18A24 6 0 1 1 26 18Z',k:'yel',st:5},{o:'M26 82A24 6 0 1 1 74 82A24 6 0 1 1 26 82Z',k:'yel',st:5},{p:[[50,50]],k:'yel',r:2.5},
+ {o:'M46 50C30 54 20 62 20 74',open:1,st:4.6,r:1.5},{o:'M54 50C70 54 80 62 80 74',open:1,st:4.6,r:1.5},{p:[[20,79],[80,79]],k:'yel',r:3.3},{p:[[38,32],[62,32],[38,68],[62,68]],k:'grn',r:1.6}];
+const IN_SHEHNAI=[{o:'M45 4L45 56C45 70 34 80 24 92H76C66 80 55 70 55 56L55 4Z',xf:RT(24),st:5},{p:[[50,14],[50,24],[50,34],[50,44],[50,54]],xf:RT(24),k:'yel',r:1.8},{p:[[50,6]],xf:RT(24),k:'grn',r:2},{p:[[50,88]],xf:RT(24),k:'yel',r:2}];
+const IN_BANSURI=[{rb:'M8 74L92 26',w:3,st:5.2},{p:()=>[.3,.4,.5,.6,.7].map(t=>[8+84*t,74-48*t]),k:'yel',r:1.9},{p:[[8,74]],k:'cream',r:2.8},{p:[[93,25],[96,20],[99,15]],k:'yel',r:1.6},{p:[[14,88],[22,92],[30,88]],k:'grn',r:1.5}];
+const IN_TABLA=[{o:'M18 46A18 7 0 1 1 54 46A18 7 0 1 1 18 46Z',st:5},{o:'M18 46C18 70 26 84 36 84C46 84 54 70 54 46',open:1,st:5},{c:[36,46],R:6,n:7,k:'yel',r:1.5},{p:[[36,46]],k:'cream',r:2},
+ {o:'M61 34A11 5 0 1 1 83 34A11 5 0 1 1 61 34Z',st:5},{o:'M61 34L64 84H80L83 34',open:1,st:5},{c:[72,34],R:3.6,n:5,k:'yel',r:1.3},{p:[[72,34]],k:'cream',r:1.6},{p:[[30,66],[42,66],[36,74],[70,50],[72,60],[74,70]],k:'yel',r:1.5}];
+const IN_TANPURA=[{c:[50,74],R:17,n:19},{c:[50,74],R:10,n:10,k:'yel'},{p:[[50,74]],k:'cream',r:2.2},{rb:'M50 58L50 14',w:2.2,st:5},{p:[[42,10],[58,10],[42,20],[58,20]],k:'yel',r:1.7},{p:[[50,6]],k:'grn',r:2},{p:[[43,68],[57,68]],k:'cream',r:1.4}];
+const TR_EK=[{p:[[50,50]],k:'cream',r:6}],TR_TK=[{p:[[50,36],[39,58],[61,58]],k:'cream',r:4}],TR_SB=[{c:[50,50],R:14,n:6,k:'cream',r:3.2},{p:[[50,50]],k:'yel',r:3.4}],
+ TR_KO=[{o:'M50 20C70 20 78 36 78 50C78 64 70 80 50 80C30 80 22 64 22 50C22 36 30 20 50 20Z',st:5},{o:'M50 30L50 70',open:1,k:'yel',st:5}],
+ TR_SH=[{o:'M14 80L50 24L86 80Z',st:5},{o:'M30 80L50 48L70 80Z',k:'yel',st:5},{p:[[50,66],[44,74],[56,74]],k:'cream',r:1.8}];
 const arc='M12 28C30 62 70 62 88 28';
 const SD3=[{o:arc,open:1,st:4.4,r:1.5},{o:'M12 28C8 22 6 18 8 14',open:1,k:'yel',st:4.4,r:1.5},{o:'M88 28C92 22 94 18 92 14',open:1,k:'yel',st:4.4,r:1.5},
  {p:()=>samp(arc,10.6,true).slice(1,-1).flatMap(([x,y])=>[[x,y+4.5,1.3,'cream'],[x,y+9.5,3,'yel'],[x,y+16,1.4,'cream']])}];
@@ -166,10 +198,11 @@ const JM2=[{o:'M22 80H78L72 92H28Z',st:5},{o:'M50 8C40 26 30 38 36 56C40 66 44 7
 const JM3=[{o:'M12 40C30 38 40 24 50 10C60 24 70 38 88 40Z',st:5.2},{p:[[50,3]],k:'yel',r:2.5},{o:'M22 44V88',open:1,st:5},{o:'M78 44V88',open:1,st:5},{o:'M40 46V84',open:1,k:'yel',st:5,r:1.5},{o:'M60 46V84',open:1,k:'yel',st:5,r:1.5},
  {o:'M14 91H86',open:1,k:'yel',st:5},{o:'M22 46C36 58 64 58 78 46',open:1,k:'grn',st:5},{p:[[50,70],[46,76],[54,76],[50,81]],k:'yel',r:1.9}];
 const GROUPS=[
- {h:'Cover — Ganesha',rec:'Ganesha is the one fixed choice. Two ways to make him: line-drawn in tied dots, or filled (like bandhani animals). The large tiles show the cover, where the diamond of dots can slide behind the cream panel so he can be bigger.',cover:true,items:[['Ganesha — outline','Tied dots follow the head, ears, crown and a curled trunk.',GA],['Ganesha — filled','Solid dotted shapes: cream face, gold ears and crown, green eyes.',GB]]},
- {h:'Page 2 — Mehendi',rec:'Top pick: the palm — instantly “mehendi”, and a hand motif is traditional in tied-dye. The cone is playful; the paisley is the quietest.',items:[['Mehendi hand','Open palm with a flower at the centre and dotted fingers.',MH1],['Mehendi cone & vine','The cone with a curling vine and two small flowers.',MH2],['Mehendi paisley','Large paisley with an inner gold paisley — the classic henna shape.',MH3]]},
- {h:'Page 3 — Haldi & Sangeet',rec:'Two events share the page. Either pick one motif, or stack a small Haldi motif and a small Sangeet motif. Top pick: marigold (Haldi) + dholak (Sangeet).',items:[['Marigold (Haldi)','Concentric rings of petals in turmeric yellow.',HM1],['Mangal kalash (Haldi)','Pot with mango leaves and a coconut.',HM2],['Marigold toran (Haldi)','Two hanging flower garlands with pendants.',HM3],['Dholak (Sangeet)','Barrel drum with its criss-cross lacing and strap.',SD1],['Peacock (Sangeet)','Fanned peacock — the classic bandhani bird, and a dancer.',SD2],['Ghungroo (Sangeet)','A string of dancing bells.',SD3]]},
- {h:'Page 4 — Jaimaal & Panigrahan (Phere)',rec:'Top pick: the two garlands — it is the jaimaal moment itself. The fire and the mandap speak to the phere.',items:[['Jaimaal garlands','Two interlocked garlands of cream and gold blossoms.',JM1],['Sacred fire (agni)','Havan kund with three flames — witness of the seven vows.',JM2],['Mandap','Canopy, pillars and a small flame beneath.',JM3]]}];
+ {h:'Cover — Ganesha',rec:'Ganesha is the one fixed choice. Now also seated in full: crown, trunk curling to the belly, a laddu in one hand, the other raised in blessing, on a lotus seat. The face-only versions are kept for comparison. The wide tiles show the cover, where the diamond slides behind the cream panel.',cover:true,items:[['Ganesha — seated, outline','Full figure in tied dots; cream outline, gold legs, green lotus.',GS_A],['Ganesha — seated, filled','Same figure as solid dotted shapes — reads best at small size.',GS_B],['Ganesha — face, outline','Face only, line drawn.',GA],['Ganesha — face, filled','Face only, solid.',GB]]},
+ {h:'Page 2 — Mehendi',rec:'The hand is redrawn as a solid cream palm with five separate fingers, and a gold-and-green henna pattern. Top pick: the hand.',items:[['Mehendi hand','Solid dotted palm, five fingers, henna flower and finger lines.',MH1],['Mehendi cone & vine','The cone with a curling vine and two small flowers.',MH2],['Mehendi paisley','Large paisley with an inner gold paisley — the classic henna shape.',MH3]]},
+ {h:'Page 3 — Haldi & Sangeet',rec:'Two events share the page: either one motif, or a small Haldi motif stacked over a small Sangeet one. Instruments added: damru, shehnai, bansuri, tabla, tanpura. The peacock is redrawn in profile with a fanned eye-feather tail.',items:[['Marigold (Haldi)','Concentric rings of petals in turmeric yellow.',HM1],['Mangal kalash (Haldi)','Pot with mango leaves and a coconut.',HM2],['Marigold toran (Haldi)','Two hanging flower garlands with pendants.',HM3],['Dholak (Sangeet)','Barrel drum with its criss-cross lacing and strap.',SD1],['Damru (Sangeet)','Hourglass hand-drum with its two swinging beads.',IN_DAMRU],['Shehnai (Sangeet)','The wedding oboe, tilted, with finger holes and a flared bell.',IN_SHEHNAI],['Bansuri (Sangeet)','Bamboo flute with six holes and a small tassel.',IN_BANSURI],['Tabla (Sangeet)','The pair of drums, with their black centres.',IN_TABLA],['Tanpura (Sangeet)','Round gourd, long neck, pegs.',IN_TANPURA],['Peacock (Sangeet)','Profile peacock, neck and crest, with a fanned eye-feather tail.',SD2],['Ghungroo (Sangeet)','A string of dancing bells.',SD3]]},
+ {h:'Page 4 — Jaimaal & Panigrahan (Phere)',rec:'Top pick: the two garlands — it is the jaimaal moment itself. The fire and the mandap speak to the phere.',items:[['Jaimaal garlands','Two interlocked garlands of cream and gold blossoms.',JM1],['Sacred fire (agni)','Havan kund with three flames — witness of the seven vows.',JM2],['Mandap','Canopy, pillars and a small flame beneath.',JM3]]},
+ {h:'Reference — the traditional bandhani vocabulary',rec:'What the craft itself uses. Basic dot forms are named: <i>ekdali</i> (single dot), <i>trikunti</i> (three knots), <i>satbandi</i> (seven dots), <i>kori</i> (cowrie), <i>shikargah</i> (mountains), <i>laddu</i> (sweet). Figures in the squares of a Gujarati <i>gharchola</i> are: dancing lady, parrot (<i>popat</i>), elephant (<i>hathi</i>), peacock (<i>mor</i>) and flowering shrub; Mewar adds <i>kalash</i>; named layouts include <i>sikharibhat</i> (jungle scene) and <i>ambaa dal</i> (mango orchard). A bridal odhani at RISD carries elephants for a fortunate marriage and a ring of dancers (the rasa lila). I found <b>no</b> source showing Ganesha or musical instruments in bandhani — so those here are adaptations in the same dot language. The elephant is Ganesha’s closest traditional relative, and the peacock, kalash, laddu and dancers are traditional.<br>Sources: <a href="https://en.wikipedia.org/wiki/Bandhani" style="color:#D4A64A">Wikipedia — Bandhani</a> · <a href="https://gujarattourism.com/handicrafts/bandhani.html" style="color:#D4A64A">Gujarat Tourism</a> · <a href="https://risdmuseum.org/art-design/collection/odhani-womans-head-covering-55309" style="color:#D4A64A">RISD odhani</a> · <a href="https://www.globalinch.org/craft/gharchola-craft-of-gujarat/" style="color:#D4A64A">Gharchola craft</a>',items:[['Ekdali','One tied dot.',TR_EK],['Trikunti','Three knots.',TR_TK],['Satbandi','Seven dots.',TR_SB],['Kori','Cowrie shell.',TR_KO],['Shikargah','Mountains.',TR_SH]]}];
 let FR='none';
 const dmdP=(cx,cy,r)=>`M${cx} ${cy-r}L${cx+r} ${cy}L${cx} ${cy+r}L${cx-r} ${cy}Z`;
 function sceneSash(M,fr){
@@ -182,10 +215,10 @@ function sceneSash(M,fr){
   return `<svg viewBox="0 0 150 140">${g}</svg>`}
 function sceneCover(M,fr){
   const K=kit(9);let g=HQDEFS+redCloth(0,0,240,130)+'';
-  const cx=120,cy=54,dia=fr==='dia';
+  const cx=120,cy=52,dia=fr==='dia';
   tileDots(K,0,0,240,130,(x,y)=>dia?Math.abs(x-cx)+Math.abs(y-cy)<66:Math.abs(x-cx)<56&&y<122);
   if(dia){sample(dmdP(cx,cy,64),7).forEach(([x,y])=>K.dot(x,y,2.1,'cream'));sample(dmdP(cx,cy,56),7).forEach(([x,y])=>K.dot(x,y,2,'yel'))}
-  put(K,M,cx,cy,dia?.86:1);
+  put(K,M,cx,cy,dia?.8:.95);
   g+=K.render()+clothPanel(14,100,212,60,8);
   return `<svg viewBox="0 0 240 130">${g}</svg>`}
 function render(){
