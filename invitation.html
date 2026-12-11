@@ -254,15 +254,127 @@ function emb(cx,cy,s,o){
 }
 const dmd=(cx,cy,r)=>`M${cx} ${cy-r}L${cx+r} ${cy}L${cx} ${cy+r}L${cx-r} ${cy}Z`;
 const diaMotif=(K,cx,cy,ro,ri)=>{sample(dmd(cx,cy,ro),7).forEach(([x,y])=>K.dot(x,y,2.1,'cream'));sample(dmd(cx,cy,ri),7).forEach(([x,y])=>K.dot(x,y,2,'yel'))};
+/* ---- motif engine: tied dots along outlines / fills ---- */
+const samp=(d,step,open)=>{_pp.setAttribute('d',d);const L=_pp.getTotalLength(),n=Math.max(2,Math.round(L/step)),a=[];for(let i=0;i<=(open?n:n-1);i++){const q=_pp.getPointAtLength(L*i/n);a.push([q.x,q.y])}return a};
+const rotp=(a,cx,cy)=>{const t=a*Math.PI/180,c=Math.cos(t),s=Math.sin(t);return(x,y)=>[cx+(x-cx)*c-(y-cy)*s,cy+(x-cx)*s+(y-cy)*c]};
+const xfm=(ox,oy,sc,rot)=>{const r=rotp(rot||0,0,0);return(x,y)=>{const q=r(x*sc,y*sc);return[ox+q[0],oy+q[1]]}};
+function put(K,M,cx,cy,S){
+  const tr=(x,y)=>[cx+(x-50)*S,cy+(y-50)*S];
+  M.forEach(L=>{
+    const k=L.k||'cream',r=L.r||1.75,xf=L.xf||((x,y)=>[x,y]);
+    const dot=(x,y,kk,rr)=>{const q=tr(...xf(x,y));K.dot(q[0],q[1],rr||r,kk||k)};
+    if(L.o){samp(L.o,(L.st||5.4)/S,!!L.open).forEach(([x,y])=>dot(x,y))}
+    else if(L.f){_pp.setAttribute('d',L.f);const g=(L.g||5.4)/S;let row=0;
+      for(let y=0;y<=100;y+=g*.87,row++)for(let x=(row%2)*g/2;x<=100;x+=g){
+        if(!_pp.isPointInFill(new DOMPoint(x,y)))continue;
+        if((L.ex||[]).some(([a,b,rad])=>Math.hypot(a-x,b-y)<rad))continue;dot(x,y)}}
+    else if(L.p){(typeof L.p==='function'?L.p():L.p).forEach(([x,y,rr,kk])=>dot(x,y,kk,rr))}
+    else if(L.c){const[cx0,cy0]=L.c;for(let i=0;i<L.n;i++){const a=(L.a0||0)+i/L.n*Math.PI*2;dot(cx0+Math.cos(a)*L.R,cy0+Math.sin(a)*L.R,L.ks?L.ks[i%L.ks.length]:k)}}
+    else if(L.rb){const pts=samp(L.rb,(L.st||5)/S,true);pts.forEach(([x,y],i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];let nx=-(b[1]-a[1]),ny=b[0]-a[0];const m=Math.hypot(nx,ny)||1;nx/=m;ny/=m;const w=L.w||2.8;dot(x+nx*w,y+ny*w);dot(x-nx*w,y-ny*w)})}
+  })}
+const mir=(d)=>d.replace(/(-?\d*\.?\d+)\s*,?\s*(-?\d*\.?\d+)/g,(m,x,y)=>(100-x)+' '+y); // only for pure coordinate-pair paths
+/* ---- the motifs (100 x 100 box) ---- */
+const earL='M33 34C22 22 7 28 7 46C7 62 20 70 33 60', earR='M67 34C78 22 93 28 93 46C93 62 80 70 67 60';
+const earLc=earL+'Z', earRc=earR+'Z';
+const head='M32 44A18 16 0 1 1 68 44A18 16 0 1 1 32 44Z';
+const crown='M34 31L36 15L44 21L50 4L56 21L64 15L66 31Z';
+const trunk='M50 48C50 60 50 68 49 76C48 86 40 92 34 88C31 84 35 79 40 82';
+const GA=[
+ {o:head},{o:earL,open:1},{o:earR,open:1},
+ {o:crown,k:'yel',st:5},{p:[[42,42],[58,42]],k:'yel',r:2.4},{p:[[50,31],[50,35]],k:'yel',r:1.7},
+ {rb:trunk,w:3.2,st:5},{o:'M42 60C38 66 36 72 38 76',open:1,st:4.4,r:1.5},{o:'M58 60C62 66 64 72 62 76',open:1,st:4.4,r:1.5}];
+const GB=[
+ {f:head,g:4.8,ex:[[42,42,4.6],[58,42,4.6],[50,33,4.2]]},{f:earLc,g:5,k:'yel'},{f:earRc,g:5,k:'yel'},
+ {f:crown,g:4.6,k:'yel'},{p:[[42,42],[58,42]],k:'grn',r:2.5},{p:[[50,31],[50,35]],k:'grn',r:1.8},
+ {rb:trunk,w:3.3,st:4.2}];
+const palm='M32 52C30 64 32 80 40 92H62C68 82 70 66 68 54C60 47 40 47 32 52Z';
+const fing=[['M36 50L31 17',2.5],['M46 48L46 8',2.6],['M56 50L61 14',2.5],['M65 55L74 29',2.3],['M31 66L14 45',2.5]];
+const patt=[[50,66],[50,59],[44,64],[56,64],[44,71],[56,71],[50,73],[40,82],[50,85],[60,82],[40,58],[60,58]];
+const MH1=[{f:palm,g:4.6,ex:patt.map(([x,y])=>[x,y,3.6])},...fing.map(([d,w])=>({rb:d,w,st:4.6})),
+ {p:patt.slice(0,1),k:'yel',r:2.6},{p:patt.slice(1,7),k:'grn',r:1.7},{p:patt.slice(7),k:'yel',r:1.6},
+ {p:[[34,38],[33.5,28],[46,36],[46,26],[46,16],[58,36],[59,26],[69,43],[72,35],[24,56]],k:'yel',r:1.4}];
+const MH2=[{o:'M60 8L90 24L24 86Z',st:5.4},{o:'M68 17L82 30',open:1,k:'yel',st:4.6,r:1.5},{o:'M24 86C20 96 42 100 54 92C66 84 72 94 80 88C88 82 82 72 74 76',open:1,k:'yel',st:4.6,r:1.6},
+ {c:[60,94],R:5,n:5,k:'cream',r:1.3},{p:[[60,94]],k:'yel',r:2},{c:[84,70],R:5,n:5,k:'cream',r:1.3},{p:[[84,70]],k:'yel',r:2},{p:[[44,98],[30,98],[70,96]],k:'grn',r:1.8}];
+const pa=(sc,ox,oy,rot)=>xfm(ox,oy,sc,rot);
+const MH3=[{o:PAIS,xf:(x,y)=>pa(2.6,50,50,-18)(x-15,y-23),st:5.4},{o:PAIS,xf:(x,y)=>pa(1.6,51,54,-18)(x-15,y-23),k:'yel',st:5,r:1.6},
+ {p:[[44,70],[50,60],[56,50],[60,38]],k:'yel',r:1.6},{c:[44,68],R:5,n:5,k:'cream',r:1.4},{p:[[44,68]],k:'yel',r:2},{p:[[62,16],[70,22],[76,30]],k:'cream',r:1.5}];
+const HM1=[{c:[50,50],R:38,n:20,k:'yel'},{c:[50,50],R:30,n:16,k:'cream',a0:.2},{c:[50,50],R:22,n:12,k:'yel'},{c:[50,50],R:14,n:8,k:'cream',a0:.4},{p:[[50,50]],k:'yel',r:2.6},
+ {p:[[50,8],[50,92],[8,50],[92,50]],k:'grn',r:1.9}];
+const leaf='M0 0C-6 -8 -4 -20 0 -26C4 -20 6 -8 0 0Z';
+const HM2=[{o:'M36 38H64',open:1},{o:'M40 38L38 48M60 38L62 48',open:1,st:4.5},{o:'M38 48C22 54 20 76 36 86C44 91 56 91 64 86C80 76 78 54 62 48',open:1},{o:'M42 90L40 96H60L58 90',open:1,st:4.6},
+ ...[-64,-32,32,64].map(a=>({o:leaf,xf:(x,y)=>xfm(50,36,1.05,a)(x,y),k:'grn',st:4.6,r:1.6})),{o:'M50 36L50 10',open:1,k:'grn',st:5,r:1.6},{o:'M43 14A7 7 0 1 1 57 14A7 7 0 1 1 43 14Z',k:'yel',st:4.4},
+ {p:[[34,66],[42,70],[50,66],[58,70],[66,66],[38,76],[50,78],[62,76]],k:'yel',r:1.7}];
+const HM3=[{o:'M10 20C30 58 70 58 90 20',open:1,st:5.6},{o:'M24 40C38 70 62 70 76 40',open:1,k:'yel',st:5.6},
+ {p:()=>{const a=samp('M10 20C30 58 70 58 90 20',9,true);return a.slice(1,-1).flatMap(([x,y])=>[[x,y+5,3,'yel'],[x,y+11,1.5,'cream']])}},
+ {p:[[10,14],[90,14],[10,8],[90,8]],k:'grn',r:1.8},{p:()=>samp('M24 40C38 70 62 70 76 40',13,true).slice(1,-1).map(([x,y])=>[x,y+6,2.4,'cream'])}];
+const SD1=[{o:'M22 34C40 30 60 30 78 34',open:1},{o:'M22 66C40 70 60 70 78 66',open:1},{o:'M22 34A5 16 0 1 0 22 66A5 16 0 1 0 22 34Z',k:'yel',st:4.4},{o:'M78 34A5 16 0 1 0 78 66A5 16 0 1 0 78 34Z',k:'yel',st:4.4},
+ {o:'M28 34L40 66L52 34L64 66L74 40',open:1,k:'yel',st:5,r:1.5},{o:'M30 72C34 92 66 92 70 72',open:1,st:5}];
+const feath='M0 0C-11 -12 -11 -34 0 -48C11 -34 11 -12 0 0Z';
+const PA=[-18,12,42,72],PV=[50,86];
+const SD2=[...PA.map(a=>({o:feath,xf:(x,y)=>xfm(PV[0],PV[1],.85,a)(x,y),st:7,r:1.7})),
+ ...PA.map(a=>({p:[[0,-32]],xf:(x,y)=>xfm(PV[0],PV[1],.85,a)(x,y),k:'yel',r:2.6})),
+ ...PA.map(a=>({p:[[0,-32]],xf:(x,y)=>xfm(PV[0],PV[1],.85,a)(x,y),k:'grn',r:1.3})),
+ ...PA.map(a=>({p:[[0,-20],[0,-12]],xf:(x,y)=>xfm(PV[0],PV[1],.85,a)(x,y),k:'yel',r:1.2})),
+ {f:'M22 84C24 72 36 70 46 74C56 78 62 88 58 98C48 100 30 98 22 84Z',g:4.4},{rb:'M28 78C22 66 20 56 22 46',w:2.3,st:4.4},
+ {p:[[22,42]],k:'cream',r:3.3},{p:[[18,34],[22,32],[26,34]],k:'yel',r:1.5},{p:[[16,45]],k:'yel',r:1.7},{p:[[40,86],[48,92]],k:'yel',r:1.5}];
+const gHead='M39 25A11 10 0 1 1 61 25A11 10 0 1 1 39 25Z',gCrown='M40 16L41 6L46 11L50 2L54 11L59 6L60 16Z',
+ gEL='M39 21C32 14 22 18 22 28C22 38 31 42 39 35',gER='M61 21C68 14 78 18 78 28C78 38 69 42 61 35',gTr='M50 30C50 38 49 43 47 48C45 53 40 53 40 49',
+ gBody='M40 35C26 44 24 68 36 78M60 35C74 44 76 68 64 78',gLeg='M20 84C32 74 68 74 80 84C68 94 32 94 20 84Z',gLot='M16 97Q25 89 34 97Q42 89 50 97Q58 89 66 97Q75 89 84 97';
+const GS_A=[{o:gHead,st:4.6},{o:gCrown,k:'yel',st:4.4},{o:gEL,open:1,st:4.8},{o:gER,open:1,st:4.8},{p:[[46,25],[54,25]],k:'yel',r:1.8},{rb:gTr,w:1.9,st:4.2},
+ {o:gBody,open:1,st:4.8},{c:[50,60],R:15,n:18},{c:[50,60],R:8,n:9,k:'yel'},{p:[[50,60]],k:'cream',r:2.2},
+ {o:'M36 44C27 48 22 56 24 62',open:1,st:4.4},{c:[24,67],R:4.6,n:7,k:'yel',r:1.4},{p:[[24,67]],k:'cream',r:1.8},
+ {o:'M64 44C74 44 80 38 80 30',open:1,st:4.4},{c:[80,23],R:4.6,n:7,k:'cream',r:1.4},{p:[[80,23]],k:'yel',r:1.8},
+ {o:gLeg,k:'yel',st:5},{p:[[50,85]],k:'cream',r:2},{o:gLot,open:1,k:'grn',st:4.8,r:1.6}];
+const GS_B=[{f:gHead,g:4.2,ex:[[46,25,3.4],[54,25,3.4],[50,31,2.6]]},{f:gCrown,g:3.8,k:'yel'},{f:gEL+'Z',g:4.2,k:'yel'},{f:gER+'Z',g:4.2,k:'yel'},{p:[[46,25],[54,25]],k:'grn',r:1.9},
+ {rb:gTr,w:2,st:3.8},{f:'M40 35C26 44 24 68 36 78L64 78C76 68 74 44 60 35Z',g:4.8,ex:[[50,60,9.5]]},{c:[50,60],R:8,n:9,k:'yel'},{p:[[50,60]],k:'grn',r:2.2},
+ {o:'M36 44C27 48 22 56 24 62',open:1,st:4,k:'yel'},{f:'M24 67m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z',g:3.6,k:'cream'},
+ {o:'M64 44C74 44 80 38 80 30',open:1,st:4,k:'yel'},{f:'M80 23m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z',g:3.6,k:'cream'},
+ {f:gLeg,g:4.6,k:'yel',ex:[[50,85,3]]},{p:[[50,85]],k:'grn',r:2},{o:gLot,open:1,k:'grn',st:4.4,r:1.7}];
+const RT=a=>(x,y)=>xfm(50,50,1,a)(x-50,y-50);
+const IN_DAMRU=[{o:'M26 18C38 34 46 44 46 50C46 56 38 66 26 82',open:1,st:5},{o:'M74 18C62 34 54 44 54 50C54 56 62 66 74 82',open:1,st:5},
+ {o:'M26 18A24 6 0 1 1 74 18A24 6 0 1 1 26 18Z',k:'yel',st:5},{o:'M26 82A24 6 0 1 1 74 82A24 6 0 1 1 26 82Z',k:'yel',st:5},{p:[[50,50]],k:'yel',r:2.5},
+ {o:'M46 50C30 54 20 62 20 74',open:1,st:4.6,r:1.5},{o:'M54 50C70 54 80 62 80 74',open:1,st:4.6,r:1.5},{p:[[20,79],[80,79]],k:'yel',r:3.3},{p:[[38,32],[62,32],[38,68],[62,68]],k:'grn',r:1.6}];
+const IN_SHEHNAI=[{o:'M45 4L45 56C45 70 34 80 24 92H76C66 80 55 70 55 56L55 4Z',xf:RT(24),st:5},{p:[[50,14],[50,24],[50,34],[50,44],[50,54]],xf:RT(24),k:'yel',r:1.8},{p:[[50,6]],xf:RT(24),k:'grn',r:2},{p:[[50,88]],xf:RT(24),k:'yel',r:2}];
+const IN_BANSURI=[{rb:'M8 74L92 26',w:3,st:5.2},{p:()=>[.3,.4,.5,.6,.7].map(t=>[8+84*t,74-48*t]),k:'yel',r:1.9},{p:[[8,74]],k:'cream',r:2.8},{p:[[93,25],[96,20],[99,15]],k:'yel',r:1.6},{p:[[14,88],[22,92],[30,88]],k:'grn',r:1.5}];
+const IN_TABLA=[{o:'M18 46A18 7 0 1 1 54 46A18 7 0 1 1 18 46Z',st:5},{o:'M18 46C18 70 26 84 36 84C46 84 54 70 54 46',open:1,st:5},{c:[36,46],R:6,n:7,k:'yel',r:1.5},{p:[[36,46]],k:'cream',r:2},
+ {o:'M61 34A11 5 0 1 1 83 34A11 5 0 1 1 61 34Z',st:5},{o:'M61 34L64 84H80L83 34',open:1,st:5},{c:[72,34],R:3.6,n:5,k:'yel',r:1.3},{p:[[72,34]],k:'cream',r:1.6},{p:[[30,66],[42,66],[36,74],[70,50],[72,60],[74,70]],k:'yel',r:1.5}];
+const IN_TANPURA=[{c:[50,74],R:17,n:19},{c:[50,74],R:10,n:10,k:'yel'},{p:[[50,74]],k:'cream',r:2.2},{rb:'M50 58L50 14',w:2.2,st:5},{p:[[42,10],[58,10],[42,20],[58,20]],k:'yel',r:1.7},{p:[[50,6]],k:'grn',r:2},{p:[[43,68],[57,68]],k:'cream',r:1.4}];
+const TR_EK=[{p:[[50,50]],k:'cream',r:6}],TR_TK=[{p:[[50,36],[39,58],[61,58]],k:'cream',r:4}],TR_SB=[{c:[50,50],R:14,n:6,k:'cream',r:3.2},{p:[[50,50]],k:'yel',r:3.4}],
+ TR_KO=[{o:'M50 20C70 20 78 36 78 50C78 64 70 80 50 80C30 80 22 64 22 50C22 36 30 20 50 20Z',st:5},{o:'M50 30L50 70',open:1,k:'yel',st:5}],
+ TR_SH=[{o:'M14 80L50 24L86 80Z',st:5},{o:'M30 80L50 48L70 80Z',k:'yel',st:5},{p:[[50,66],[44,74],[56,74]],k:'cream',r:1.8}];
+const arc='M12 28C30 62 70 62 88 28';
+const SD3=[{o:arc,open:1,st:4.4,r:1.5},{o:'M12 28C8 22 6 18 8 14',open:1,k:'yel',st:4.4,r:1.5},{o:'M88 28C92 22 94 18 92 14',open:1,k:'yel',st:4.4,r:1.5},
+ {p:()=>samp(arc,10.6,true).slice(1,-1).flatMap(([x,y])=>[[x,y+4.5,1.3,'cream'],[x,y+9.5,3,'yel'],[x,y+16,1.4,'cream']])}];
+const JM1=[{c:[38,48],R:24,n:24,ks:['cream','yel']},{c:[62,48],R:24,n:24,ks:['yel','cream'],a0:.13},{p:[[38,76],[38,82],[62,76],[62,82]],k:'yel',r:2.2},{p:[[38,88],[62,88]],k:'grn',r:1.8}];
+const JM2=[{o:'M22 80H78L72 92H28Z',st:5},{o:'M50 8C40 26 30 38 36 56C40 66 44 70 50 72C56 70 60 66 64 56C70 38 60 26 50 8Z',k:'yel',st:5},{o:'M50 34C45 44 42 52 46 62C48 66 52 66 54 62C58 52 55 44 50 34Z',st:4.6,r:1.5},
+ {o:'M28 40C24 52 28 66 38 74',open:1,k:'yel',st:5},{o:'M72 40C76 52 72 66 62 74',open:1,k:'yel',st:5},{o:'M30 76L70 72',open:1,k:'grn',st:5},{p:[[32,24],[72,18],[66,6],[22,52]],k:'cream',r:1.6}];
+const JM3=[{o:'M12 40C30 38 40 24 50 10C60 24 70 38 88 40Z',st:5.2},{p:[[50,3]],k:'yel',r:2.5},{o:'M22 44V88',open:1,st:5},{o:'M78 44V88',open:1,st:5},{o:'M40 46V84',open:1,k:'yel',st:5,r:1.5},{o:'M60 46V84',open:1,k:'yel',st:5,r:1.5},
+ {o:'M14 91H86',open:1,k:'yel',st:5},{o:'M22 46C36 58 64 58 78 46',open:1,k:'grn',st:5},{p:[[50,70],[46,76],[54,76],[50,81]],k:'yel',r:1.9}];
+
+const DAMRU2=[
+ {o:'M26 18C38 34 46 44 46 50C46 56 38 66 26 82',open:1,st:5},{o:'M74 18C62 34 54 44 54 50C54 56 62 66 74 82',open:1,st:5},
+ {o:'M26 18A24 6 0 1 1 74 18A24 6 0 1 1 26 18Z',k:'yel',st:5},{o:'M26 82A24 6 0 1 1 74 82A24 6 0 1 1 26 82Z',k:'yel',st:5},{p:[[50,50]],k:'yel',r:2.5},
+ {o:'M46 50C26 54 14 68 18 86',open:1,st:4.6,r:1.5},{p:[[18,90]],k:'yel',r:3.4},
+ {o:'M54 50C68 48 80 52 84 62',open:1,st:4.6,r:1.5},{p:[[85,66]],k:'yel',r:3},
+ {p:[[38,32],[62,32],[38,68],[62,68]],k:'grn',r:1.6}].map(L=>({...L,xf:RT(-22)}));
+const frameLoz=(K,cx,cy,rx,ry)=>{const d=(a,b)=>`M${cx} ${cy-b}L${cx+a} ${cy}L${cx} ${cy+b}L${cx-a} ${cy}Z`;sample(d(rx,ry),7).forEach(([x,y])=>K.dot(x,y,2.1,'cream'));sample(d(rx-7,ry-15),7).forEach(([x,y])=>K.dot(x,y,2,'yel'))};
+const frameDia=(K,cx,cy,ro)=>{sample(dmd(cx,cy,ro),7).forEach(([x,y])=>K.dot(x,y,2.1,'cream'));sample(dmd(cx,cy,ro-7),7).forEach(([x,y])=>K.dot(x,y,2,'yel'))};
 const HQ={};
-function deco(edge){
-  if(HQ[edge])return HQ[edge];
+function deco(edge,pg=0){
+  const KEY=edge+pg;if(HQ[KEY])return HQ[KEY];
   const K=kit(edge.charCodeAt(0)*13+5);let g=HQDEFS,post='';
   if(edge==='a'||edge==='b'){
     const W=edge==='a'?100:88,cx=W/2;
     g+=`<rect width="420" height="630" fill="url(#wvc)" opacity=".8"/>`+redCloth(0,0,W,630);
-    tileDots(K,0,0,W,630,(x,y)=>x>W-4||Math.abs(x-cx)+Math.abs(y-56)<52);
-    diaMotif(K,cx,56,38,30);post+=emb(cx,56,30,{tw:10.4,cream:true});
+    if(edge==='a'&&pg>0){
+      const pl=pg===2?[[60,HM2],[168,DAMRU2]]:pg===3?[[56,JM2]]:[[56,MH1]],ro=47;
+      if(pg===2){tileDots(K,0,0,W,630,(x,y)=>x>W-4||pl.some(([cy])=>Math.abs(x-cx)<48&&Math.abs(y-cy)<49));pl.forEach(([cy,M])=>put(K,M,cx,cy,.8))}
+      else{tileDots(K,0,0,W,630,(x,y)=>x>W-4||pl.some(([cy])=>Math.abs(x-cx)+Math.abs(y-cy)<ro+5));
+      pl.forEach(([cy,M])=>{frameDia(K,cx,cy,ro);put(K,M,cx,cy,.68)})}
+    }else{
+      tileDots(K,0,0,W,630,(x,y)=>x>W-4||Math.abs(x-cx)+Math.abs(y-56)<52);
+      diaMotif(K,cx,56,38,30);post+=emb(cx,56,30,{tw:10.4,cream:true});
+    }
     g+=K.render()+`<rect x="${W-9}" y="0" width="9" height="630" fill="url(#shade)"/>`+post;
     if(edge==='a'){g+=thread(100,3,R)+thread(107,1,R)}
     else{g+=thread(88,3.5,R)+indigoCloth(96,0,18,630)+thread(100,.9,CREAM,.9)+thread(109.2,.9,CREAM,.9)+thread(118,1,R)}
@@ -285,23 +397,23 @@ function deco(edge){
   }else{ /* 'h' hand-tied, detailed */
     g+=redCloth(0,0,420,630);
     const discs=[[46,46,27],[374,46,27],[46,584,27],[374,584,27]];
-    const blocked=(x,y)=>x<20||x>400||y<20||y>610||(x>=32&&x<=388&&y>=92&&y<=538)||((x<36||x>384)&&y>84&&y<546)||(y>26&&y<72&&((x>84&&x<152)||(x>268&&x<336)))||(y>558&&y<604&&((x>84&&x<152)||(x>268&&x<336)))||Math.abs(x-210)+Math.abs(y-48)<54||inDisc(discs,x,y);
+    const blocked=(x,y)=>x<20||x>400||y<20||y>610||(x>=32&&x<=388&&y>=92&&y<=538)||((x<36||x>384)&&y>84&&y<546)||(y>26&&y<72&&((x>84&&x<152)||(x>268&&x<336)))||(y>558&&y<604&&((x>84&&x<152)||(x>268&&x<336)))||Math.abs(x-210)+Math.abs(y-66)<64||inDisc(discs,x,y);
     tileDots(K,0,0,420,630,blocked);
     /* the border is dots too: a ring of cream, yellow and green */
     sample('M9 9H411V621H9Z',9.2).forEach(([x,y],i)=>K.dot(x,y,i%4===1?2.5:2,['cream','cream','yel','cream','cream','grn'][i%6]==='yel'?'yel':(i%6===5?'grn':'cream')));
-    diaMotif(K,210,48,40,32);post+=emb(210,48,32,{tw:10.4,cream:true});
+    frameDia(K,210,66,58);put(K,GB,210,66,.9);
     stack(K,118,48,false);stack(K,302,48,false);stack(K,118,582,true);stack(K,302,582,true);
     [[46,46],[374,46],[46,584],[374,584]].forEach(([x,y])=>rosette(K,x,y,1));
     [24,396].forEach((x,k)=>{for(let i=0;i<7;i++){const y=118+i*60;if(i%2===0)paisley(K,x,y+8,.58,k?-8:8);else rosette(K,x,y+8,.52)}});
     g+=K.render()+clothPanel(34,102,352,426,9)+post;
   }
-  return HQ[edge]=g;
+  return HQ[KEY]=g;
 }
 
 const pagesEl=document.getElementById('pages');
 const EDGE=i=>i===0?'h':'a';
 function build(){
-  pagesEl.innerHTML=PAGES.map((p,i)=>{const edge=EDGE(i);return `<figure><div class="card" data-edge="${edge}"><svg class="deco" viewBox="0 0 420 630" preserveAspectRatio="xMidYMid slice">${deco(edge)}</svg><div class="paper"></div><div class="fibre"></div><div class="vig"></div><div class="t ${p.cap.startsWith('Page 1')?'cv':'dy'}">${p.html}</div></div><figcaption>${p.cap}</figcaption></figure>`}).join('');
+  pagesEl.innerHTML=PAGES.map((p,i)=>{const edge=EDGE(i);return `<figure><div class="card" data-edge="${edge}"><svg class="deco" viewBox="0 0 420 630" preserveAspectRatio="xMidYMid slice">${deco(edge,i)}</svg><div class="paper"></div><div class="fibre"></div><div class="vig"></div><div class="t ${p.cap.startsWith('Page 1')?'cv':'dy'}">${p.html}</div></div><figcaption>${p.cap}</figcaption></figure>`}).join('');
 }
 build();
 
