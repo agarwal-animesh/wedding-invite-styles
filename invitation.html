@@ -71,6 +71,10 @@ body{margin:0;background:var(--stage);color:var(--ink);font:15px/1.5 system-ui,"
 .card[data-edge="b"]{--pl:31.5%;--pr:8%;--pt:9%;--pb:8%;--fs:2.75;--nm:10}
 .card[data-edge="c"]{--pl:19.5%;--pr:8%;--pt:8%;--pb:8%;--fs:3;--nm:10.8}
 
+.card[data-edge="o"]{--pl:15%;--pr:15%;--pt:14.5%;--pb:15.5%;--fs:2.5;--nm:9.6}
+.card[data-edge="o"] .t{align-items:center;text-align:center}
+.card[data-edge="o"] .t .evs{text-align:left}
+.card[data-edge="o"] .t .vl::before{content:"";flex:1;border-top:1px solid var(--R);opacity:.55}
 #lb{position:fixed;inset:0;background:rgba(15,12,10,.9);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:20px}
 #lb.on{display:flex}
 #lb .card{width:min(92vw,calc((100vh - 40px)*2/3),680px);cursor:zoom-out}
@@ -97,17 +101,19 @@ body{margin:0;background:var(--stage);color:var(--ink);font:15px/1.5 system-ui,"
       <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
     <symbol id="swk" viewBox="0 0 100 100"><path d="M50 12V88M12 50H88M50 12H80M88 50V80M50 88H20M12 50V20" fill="none" stroke="currentColor" stroke-width="10"/></symbol>
+    <symbol id="f5" viewBox="-20 -20 40 40"><g fill="currentColor"><ellipse cx="0" cy="-10" rx="5.4" ry="9.5"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(72)"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(144)"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(216)"/><ellipse cx="0" cy="-10" rx="5.4" ry="9.5" transform="rotate(288)"/></g><circle r="4.2" fill="var(--c2,#fff)"/></symbol>
     <symbol id="pais" viewBox="0 0 30 46"><path d="M15 1C28 9 31 27 21 39C14 47 3 43 2 34C1 26 10 24 12 18C14 12 8 8 15 1Z" fill="currentColor"/><circle cx="14" cy="32" r="3.2" fill="var(--c2,#fff)"/><path d="M12 24C16 24 19 27 18 31" fill="none" stroke="var(--c2,#fff)" stroke-width="1.3"/></symbol>
   </defs>
 </svg>
 
 <div class="ui">
   <h1>Sonakshi &amp; Divyansh — the invitation</h1>
-  <p>Four pages. Bandhani dot-lattice pallu with an indigo selvedge stripe. All wording is from the approved wireframe; placeholders in [brackets] are as in the wireframe.</p>
+  <p>Four pages in the bandhani dot-lattice: the original red field with a cream panel, or the pallu sash with an indigo selvedge stripe (switch below). All wording is from the approved wireframe; placeholders in [brackets] are as in the wireframe.</p>
 </div>
 <div class="ctl"><div>
-  <label>Edge</label>
+  <label>Design</label>
   <div class="seg" id="seg">
+    <button data-e="o">Original panel</button>
     <button data-e="b" class="on">Pallu + indigo selvedge</button>
     <button data-e="a">Pallu only</button>
     <button data-e="c">Indigo selvedge only</button>
@@ -181,7 +187,12 @@ const sash=(W)=>`<g filter="url(#ink)"><rect width="${W}" height="630" fill="${R
 
 function deco(edge){
   let g=`<defs>${dotPat('bd')}${weave}</defs>`;
-  if(edge==='a'){
+  if(edge==='o'){
+    g+=sash(420);
+    g+=`<rect x="28" y="84" width="364" height="462" rx="10" fill="#FBF1DA"/><rect x="37" y="93" width="346" height="444" rx="6" fill="none" stroke="${R}" stroke-width="3.4" stroke-dasharray="0 7.4" stroke-linecap="round"/>`;
+    [[60,42],[360,42],[60,588],[360,588]].forEach(([x,y])=>g+=`<circle cx="${x}" cy="${y}" r="21" fill="${PAPER}"/><circle cx="${x}" cy="${y}" r="18" fill="${R}"/>`+U('f5',x-13,y-13,26,26,`color:${YEL};--c2:${R}`));
+    g+=roundel(210,42)+roundel(210,588);
+  }else if(edge==='a'){
     g+=sash(100)+`<rect x="100" width="3" height="630" fill="${R}"/><rect x="107" width="1" height="630" fill="${R}"/>`;
     g+=roundel(50,56)+roundel(50,574);
   }else if(edge==='b'){
