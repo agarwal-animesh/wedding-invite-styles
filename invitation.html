@@ -420,11 +420,11 @@ function deco(edge,pg=0){
   }else{ /* 'h' hand-tied, detailed */
     g+=redCloth(0,0,420,630);
     const discs=[[46,46,27],[374,46,27],[46,584,27],[374,584,27]];
-    const blocked=(x,y)=>x<20||x>400||y<20||y>610||(x>=32&&x<=388&&y>=92&&y<=538)||((x<36||x>384)&&y>84&&y<546)||(y>26&&y<72&&((x>84&&x<152)||(x>268&&x<336)))||(y>558&&y<604&&((x>84&&x<152)||(x>268&&x<336)))||Math.abs(x-210)+Math.abs(y-62)<62||inDisc(discs,x,y);
+    const blocked=(x,y)=>x<20||x>400||y<20||y>610||(x>=32&&x<=388&&y>=92&&y<=538)||((x<36||x>384)&&y>84&&y<546)||(y>26&&y<72&&((x>84&&x<152)||(x>268&&x<336)))||(y>558&&y<604&&((x>84&&x<152)||(x>268&&x<336)))||Math.abs(x-210)+Math.abs(y-63)<66||inDisc(discs,x,y);
     tileDots(K,0,0,420,630,blocked);
     /* the border is dots too: a ring of cream, yellow and green */
     sample('M9 9H411V621H9Z',9.2).forEach(([x,y],i)=>K.dot(x,y,i%4===1?2.5:2,['cream','cream','yel','cream','cream','grn'][i%6]==='yel'?'yel':(i%6===5?'grn':'cream')));
-    frameDia(K,210,62,56);pre+=ganesha(210,60,64);
+    frameDia(K,210,63,60);pre+=ganesha(210,63,58);
     stack(K,118,48,false);stack(K,302,48,false);stack(K,118,582,true);stack(K,302,582,true);
     [[46,46],[374,46],[46,584],[374,584]].forEach(([x,y])=>rosette(K,x,y,1));
     [24,396].forEach((x,k)=>{for(let i=0;i<7;i++){const y=118+i*60;if(i%2===0)paisley(K,x,y+8,.58,k?-8:8);else rosette(K,x,y+8,.52)}});
