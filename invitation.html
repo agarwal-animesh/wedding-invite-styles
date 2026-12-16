@@ -53,6 +53,8 @@ body{margin:0;background:var(--stage);color:var(--ink);font:15px/1.5 system-ui,"
 .t .venue{font-weight:600;margin-top:.9em;color:var(--R)}
 .t .look{font-style:italic;margin-top:.65em}
 .t .dress{font-size:.78em;margin-top:2.6em;color:#8a7468;font-style:italic}
+.t .amp{font-size:.8em;font-weight:400;font-style:normal;opacity:.6}
+.t .rel{font-size:.82em;font-style:italic;opacity:.65}
 .t .rsvp{font-size:.92em;margin-top:1.2em}
 .t .bl{font-size:.8em;font-style:italic;color:#5b4036;margin-bottom:.15em}
 .t .bl+.gp+.gp+.host{margin-top:.9em}
@@ -144,18 +146,18 @@ const R='#B01E23',CREAM='#F4E6C4',YEL='#EDB93C',GRN='#2F7048',IND='#1F3557',MAD=
 const PAGES=[
 {cap:'Page 1 · Cover',html:`
 <p class="bl">With the blessings of</p>
-<p class="gp">Late Shri Krishna Murari Lal &amp; Late Shrimati Satyawati Agarwal</p>
-<p class="gp">Late Shri Brij Bihari Lal Garg &amp; Late Shrimati Kusum Lata Garg</p>
-<p class="host">Brij Kumar Agarwal <i>and</i> Sadhana Agarwal</p>
+<p class="gp">Lt. Sh. Krishna Murari Lal <span class="amp">&amp;</span> Lt. Smt. Satyawati Agarwal</p>
+<p class="gp">Lt. Sh. Brij Bihari Lal Garg <span class="amp">&amp;</span> Lt. Smt. Kusum Lata Garg</p>
+<p class="host">Brij Kumar Agarwal <span class="amp">&amp;</span> Sadhana Agarwal</p>
 <p class="req">request the pleasure of your company at the<br>wedding celebrations of their daughter</p>
 <h3 class="nm">Sonakshi</h3>
 <p class="with">with</p>
 <h3 class="nm">Divyansh</h3>
-<p class="gp">son of Shri Mahesh Ameta &amp; Shrimati Seema Ameta</p>
-<p class="gp">grandson of Shri Hira Lal Ji Ameta &amp; Shrimati Geeta Devi</p>
-<p class="venue">at Bamboo Saa Resort &amp; Spa, Udaipur</p>
+<p class="gp"><span class="rel">son of</span> Sh. Mahesh Ameta <span class="amp">&amp;</span> Smt. Seema Ameta</p>
+<p class="gp"><span class="rel">grandson of</span> Sh. Hira Lal Ji Ameta <span class="amp">&amp;</span> Smt. Geeta Devi</p>
+<p class="venue">at Bamboo Saa Resort <span class="amp">&amp;</span> Spa, Udaipur</p>
 <p class="look">We look forward to your gracious presence<br>on this auspicious occasion</p>
-<p class="rsvp"><i>With best compliments from</i><br><b>Animesh Agarwal &amp; Filomena De Riso</b></p>
+<p class="rsvp"><i>With best compliments from</i><br><b>Animesh Agarwal <span class="amp">&amp;</span> Filomena De Riso</b></p>
 <p class="dress">No dress code. Wear whatever you feel wonderful in.</p>`},
 {cap:'Page 2 · Mehendi',html:`
 <p class="date">26 February 2027</p><p class="day">Friday</p>
@@ -169,22 +171,22 @@ const PAGES=[
 {cap:'Page 3 · Haldi & Sangeet',html:`
 <p class="date">28 February 2027</p><p class="day">Sunday</p>
 <div class="evs">
-<div class="ev"><span>Lunch &amp; Haldi</span><span class="dots"></span><span>1:00 pm</span></div>
+<div class="ev"><span>Lunch <span class="amp">&amp;</span> Haldi</span><span class="dots"></span><span>1:00 pm</span></div>
 <p class="ds">[Two or three lines about this event.]</p>
-<div class="ev"><span>Sangeet &amp; Dinner</span><span class="dots"></span><span>8:00 pm</span></div>
+<div class="ev"><span>Sangeet <span class="amp">&amp;</span> Dinner</span><span class="dots"></span><span>8:00 pm</span></div>
 <p class="ds">[Two or three lines about this event.]</p>
 </div>
 <p class="vl">Venue</p>
-<p class="vn">Bamboo Saa Resort &amp; Spa, Udaipur</p>`},
+<p class="vn">Bamboo Saa Resort <span class="amp">&amp;</span> Spa, Udaipur</p>`},
 {cap:'Page 4 · Jaimal & Panigrahan (Phere)',html:`
 <p class="date">1 March 2027</p><p class="day">Monday</p>
 <div class="evs">
-<div class="ev"><span>Jaimaal &amp; Panigrahan (Phere)</span><span class="dots"></span><span>4:30 pm</span></div>
+<div class="ev"><span>Jaimaal <span class="amp">&amp;</span> Panigrahan (Phere)</span><span class="dots"></span><span>4:30 pm</span></div>
 <p class="ds">[Two or three lines about this event.]</p>
 <div class="ev"><span>Dinner</span><span class="dots"></span><span>[time]</span></div>
 </div>
 <p class="vl">Venue</p>
-<p class="vn">Bamboo Saa Resort &amp; Spa, Udaipur</p>`}
+<p class="vn">Bamboo Saa Resort <span class="amp">&amp;</span> Spa, Udaipur</p>`}
 ];
 
 /* ---------- drawing ---------- */
